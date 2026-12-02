@@ -1,55 +1,26 @@
 import { CONFIG } from "../config.js";
-import { supabase, supabaseConfigurado } from "./supabase.js";
+import { supabase } from "./supabase.js";
 import { $, el } from "./site.js";
+import { iniciaAcesso, iniciaTrocaSenha, geraSenha } from "./auth.js";
 
 const botao = (texto, onClick, classe = "") =>
   el("button", { type: "button", textContent: texto, className: classe, onclick: onClick });
 const dataBR = (iso) => new Date(iso).toLocaleDateString("pt-BR");
 
-// ---------- Login ----------
-if (!supabaseConfigurado) {
-  $("loginErro").textContent = "Preencha SUPABASE_URL e SUPABASE_ANON_KEY em config.js.";
-} else if (!supabase) {
-  $("loginErro").textContent = "Não foi possível carregar o Supabase (confira sua internet).";
-}
-
-$("formLogin").addEventListener("submit", async (ev) => {
-  ev.preventDefault();
-  $("loginErro").textContent = "";
-  if (!supabase) return;
-  const { error } = await supabase.auth.signInWithPassword({
-    email: $("loginEmail").value.trim(),
-    password: $("loginSenha").value,
-  });
-  if (error) { $("loginErro").textContent = "E-mail ou senha incorretos."; return; }
-  await iniciaPainel();
+// ---------- Login (só entra quem tem papel "casal" na tabela perfis) ----------
+iniciaTrocaSenha();
+iniciaAcesso({
+  papel: "casal",
+  aoEntrar: async (perfil) => {
+    $("linkPlanilha").href = CONFIG.PLANILHA_URL;
+    $("contaInfo").textContent = `Você entrou como ${perfil.nome} (${perfil.email}).`;
+    $("linkPadrinhos").textContent = new URL("../padrinhos/", location.href).href;
+    await Promise.all([
+      carregaPadrinhos(), carregaOrientacoes(), carregaIdeias(), carregaPresentes(),
+      carregaRsvp(), carregaRecados(), carregaAchados(),
+    ]);
+  },
 });
-
-$("btnSair").addEventListener("click", async () => {
-  await supabase.auth.signOut();
-  location.reload();
-});
-
-let painelAberto = false;
-async function iniciaPainel() {
-  if (painelAberto) return;
-  const { data } = await supabase.auth.getSession();
-  if (!data.session) return;
-
-  // Confere se é admin de verdade (a RLS também protege no servidor): rsvps só admin lê
-  const { error } = await supabase.from("ideias").select("id").limit(1);
-  if (error) {
-    $("loginErro").textContent = "Esse usuário não tem acesso ao painel.";
-    await supabase.auth.signOut();
-    return;
-  }
-
-  painelAberto = true;
-  $("telaLogin").hidden = true;
-  $("telaPainel").hidden = false;
-  $("linkPlanilha").href = CONFIG.PLANILHA_URL;
-  await Promise.all([carregaIdeias(), carregaPresentes(), carregaRsvp(), carregaRecados(), carregaAchados()]);
-}
 
 // ---------- Abas ----------
 document.querySelectorAll(".abas button").forEach((b) =>
@@ -58,6 +29,167 @@ document.querySelectorAll(".abas button").forEach((b) =>
     document.querySelectorAll(".aba").forEach((a) => (a.hidden = a.id !== `aba-${b.dataset.aba}`));
   })
 );
+
+// ---------- Padrinhos (criar e gerir acessos) ----------
+// Criar usuário exige a chave de administrador, que só existe no servidor:
+// por isso tudo passa pela Edge Function "gerir-usuarios" (supabase/functions/gerir-usuarios).
+async function gerir(acao, dados = {}) {
+  const { data, error } = await supabase.functions.invoke("gerir-usuarios", { body: { acao, ...dados } });
+  if (error) {
+    console.error(error);
+    return { ok: false, erro: "Não consegui falar com a função gerir-usuarios. Ela já foi publicada no Supabase? (veja o README)" };
+  }
+  return data ?? { ok: false, erro: "Resposta vazia do servidor." };
+}
+
+function mostraCredenciais(nome, email, senha) {
+  const link = new URL("../padrinhos/", location.href).href;
+  $("credenciaisTexto").textContent =
+    `Olá, ${nome}! Este é o seu acesso à área dos padrinhos:\nLink: ${link}\nE-mail: ${email}\nSenha: ${senha}\n(Depois de entrar, você pode trocar a senha.)`;
+  $("btnCopiar").textContent = "Copiar";
+  $("credenciais").hidden = false;
+  $("credenciais").scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+$("btnCopiar").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText($("credenciaisTexto").textContent);
+    $("btnCopiar").textContent = "Copiado!";
+  } catch {
+    $("btnCopiar").textContent = "Selecione o texto e copie à mão";
+  }
+});
+
+$("btnGerarSenha").addEventListener("click", () => { $("padSenha").value = geraSenha(); });
+
+$("formPadrinho").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  const msg = $("padMsg");
+  msg.textContent = "";
+  msg.className = "erro";
+  const enviar = ev.target.querySelector("button[type=submit]");
+  enviar.disabled = true;
+
+  const nome = $("padNome").value.trim();
+  const email = $("padEmail").value.trim().toLowerCase();
+  const senha = $("padSenha").value;
+  const r = await gerir("criar", { nome, email, senha });
+  enviar.disabled = false;
+  if (!r.ok) { msg.textContent = r.erro; return; }
+
+  ev.target.reset();
+  mostraCredenciais(nome, email, senha);
+  carregaPadrinhos();
+});
+
+async function carregaPadrinhos() {
+  const { data, error } = await supabase.from("perfis").select("*").eq("papel", "padrinho").order("nome");
+  if (error) return;
+  if (!data.length) {
+    $("listaPadrinhos").replaceChildren(el("li", {}, el("div", { textContent: "Nenhum acesso criado ainda." })));
+    return;
+  }
+  $("listaPadrinhos").replaceChildren(
+    ...data.map((p) =>
+      el("li", {},
+        el("div", {},
+          el("strong", { textContent: p.nome }),
+          " ",
+          el("span", { className: `badge ${p.ativo ? "ativo" : "inativo"}`, textContent: p.ativo ? "Ativo" : "Desativado" }),
+          el("p", { textContent: p.email }),
+          el("small", { textContent: `Criado em ${dataBR(p.created_at)}` })
+        ),
+        el("div", { className: "acoes" },
+          botao(p.ativo ? "Desativar" : "Reativar", async () => {
+            if (p.ativo && !confirm(`Desativar o acesso de ${p.nome}? A pessoa deixa de conseguir entrar (dá pra reativar depois).`)) return;
+            const r = await gerir("definir_ativo", { id: p.id, ativo: !p.ativo });
+            if (!r.ok) return alert(r.erro);
+            carregaPadrinhos();
+          }, "sec"),
+          botao("Nova senha", async () => {
+            const digitada = prompt(`Nova senha para ${p.nome} (mín. 8 caracteres).\nDeixe em branco para gerar uma automaticamente:`);
+            if (digitada === null) return;
+            const senha = digitada === "" ? geraSenha() : digitada;
+            const r = await gerir("redefinir_senha", { id: p.id, senha });
+            if (!r.ok) return alert(r.erro);
+            mostraCredenciais(p.nome, p.email, senha);
+          }, "sec"),
+          botao("Excluir", async () => {
+            if (!confirm(`Excluir o acesso de ${p.nome}? Isso não dá pra desfazer.`)) return;
+            const r = await gerir("excluir", { id: p.id });
+            if (!r.ok) return alert(r.erro);
+            carregaPadrinhos();
+          }, "sec")
+        )
+      )
+    )
+  );
+}
+
+// ---------- Orientações para os padrinhos ----------
+let orientacaoEditando = null; // id da orientação que está no formulário (null = nova)
+
+function limpaFormOrientacao() {
+  orientacaoEditando = null;
+  $("formOrientacao").reset();
+  $("oriSalvar").textContent = "Salvar rascunho";
+  $("oriCancelar").hidden = true;
+}
+$("oriCancelar").addEventListener("click", limpaFormOrientacao);
+
+async function carregaOrientacoes() {
+  const { data, error } = await supabase.from("orientacoes").select("*").order("ordem").order("created_at");
+  if (error) return;
+  const render = (publicado) =>
+    data.filter((o) => o.publicado === publicado).map((o) =>
+      el("li", {},
+        el("div", {},
+          el("strong", { textContent: o.titulo }),
+          el("p", { className: "texto-pre", textContent: o.texto || "" }),
+          el("small", { textContent: `Ordem ${o.ordem}` })
+        ),
+        el("div", { className: "acoes" },
+          botao(publicado ? "Despublicar" : "Publicar", async () => {
+            const { error: e } = await supabase.from("orientacoes").update({ publicado: !publicado }).eq("id", o.id);
+            if (e) return alert("Não foi possível alterar: " + e.message);
+            carregaOrientacoes();
+          }, publicado ? "sec" : "ok"),
+          botao("Editar", () => {
+            orientacaoEditando = o.id;
+            $("oriTitulo").value = o.titulo;
+            $("oriTexto").value = o.texto || "";
+            $("oriOrdem").value = o.ordem;
+            $("oriSalvar").textContent = "Salvar alterações";
+            $("oriCancelar").hidden = false;
+            $("formOrientacao").scrollIntoView({ behavior: "smooth", block: "center" });
+          }, "sec"),
+          botao("Excluir", async () => {
+            if (!confirm("Excluir esta orientação?")) return;
+            await supabase.from("orientacoes").delete().eq("id", o.id);
+            if (orientacaoEditando === o.id) limpaFormOrientacao();
+            carregaOrientacoes();
+          }, "sec")
+        )
+      )
+    );
+  $("listaOriRascunhos").replaceChildren(...render(false));
+  $("listaOriPublicadas").replaceChildren(...render(true));
+}
+
+$("formOrientacao").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  const campos = {
+    titulo: $("oriTitulo").value.trim(),
+    texto: $("oriTexto").value.trim() || null,
+    ordem: Number($("oriOrdem").value) || 0,
+  };
+  const { error } = orientacaoEditando
+    ? await supabase.from("orientacoes").update(campos).eq("id", orientacaoEditando)
+    : await supabase.from("orientacoes").insert({ ...campos, publicado: false });
+  if (error) return alert("Não foi possível salvar: " + error.message);
+  limpaFormOrientacao();
+  carregaOrientacoes();
+});
 
 // ---------- Ideias ----------
 async function carregaIdeias() {
@@ -247,6 +379,3 @@ $("formAchado").addEventListener("submit", async (ev) => {
   });
   if (!error) { ev.target.reset(); carregaAchados(); }
 });
-
-// ---------- Sessão já ativa ----------
-if (supabase) iniciaPainel();

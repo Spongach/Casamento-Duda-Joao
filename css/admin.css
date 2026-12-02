@@ -32,3 +32,29 @@ button.ok { background: #4c7a4c; }
 .resumo div { background: #fff; border-radius: var(--raio); padding: .8rem 1.2rem; box-shadow: var(--sombra); }
 .resumo strong { display: block; font-size: 1.6rem; color: var(--cor-destaque); }
 .linha-acoes { display: flex; gap: .75rem; align-items: center; flex-wrap: wrap; }
+
+/* Login / mensagens */
+.login p { margin-top: .5rem; }
+.login .voltar { margin-top: 1.5rem; font-size: .95rem; }
+.sucesso { color: var(--verde-floresta); min-height: 1.2em; }
+#padMsg, #senhaMsg { min-height: 1.2em; }
+.admin__topo .espaco { flex: 1; }
+
+/* Padrinhos: gestão de acessos */
+.linha-campo { display: flex; gap: .5rem; }
+.linha-campo input { flex: 1; min-width: 0; }
+.badge { display: inline-block; font-family: var(--fonte-menu); font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; padding: .1rem .5rem; border-radius: 999px; vertical-align: middle; }
+.badge.ativo { background: var(--verde-floresta); color: #f3ead6; }
+.badge.inativo { background: var(--cor-borda); color: var(--cor-texto); }
+.credenciais { background: var(--cor-card); border: 1px dashed var(--cor-secundaria); border-radius: var(--raio); padding: 1rem; margin: 1rem 0; display: grid; gap: .6rem; justify-items: start; }
+.credenciais pre { white-space: pre-wrap; overflow-wrap: anywhere; font-family: inherit; background: #fffdf6; border: 1px solid var(--cor-borda); border-radius: 3px; padding: .75rem; width: 100%; user-select: all; }
+
+/* Orientações */
+.texto-pre { white-space: pre-line; }
+.orientacoes { list-style: none; display: grid; gap: 1rem; margin-top: 1rem; }
+.orientacoes li { background: var(--cor-card); border: 1px solid var(--cor-borda); border-radius: var(--raio); padding: 1.1rem 1.25rem; box-shadow: var(--sombra); }
+.orientacoes h4 { font-family: var(--fonte-menu); font-weight: 600; letter-spacing: .05em; color: var(--bordo); margin-bottom: .4rem; }
+.orientacoes p { white-space: pre-line; overflow-wrap: anywhere; }
+details.conta { margin-top: 2.5rem; background: #fff; border-radius: var(--raio); padding: .9rem 1.1rem; box-shadow: var(--sombra); }
+details.conta summary { cursor: pointer; font-family: var(--fonte-menu); letter-spacing: .05em; }
+details.conta .form { margin: 1rem 0 0; }

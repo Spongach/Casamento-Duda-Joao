@@ -39,6 +39,8 @@ a { color: var(--cor-destaque); }
 .tem-sub { position: relative; display: flex; align-items: center; }
 .caret { background: none; border: 0; cursor: pointer; font-size: .9rem; padding: .3rem .4rem; color: var(--cor-texto); }
 .sub { display: none; list-style: none; position: absolute; top: 100%; left: 0; min-width: 220px; padding: .4rem; background: var(--cor-card); border: 1px solid var(--cor-borda); border-radius: var(--raio); box-shadow: var(--sombra); }
+.sub--direita { left: auto; right: 0; }
+.menu .rotulo-sub { background: none; color: var(--cor-texto); border: 0; padding: .45rem .75rem; border-radius: 999px; cursor: pointer; }
 .tem-sub.aberto > .sub { display: block; }
 @media (hover: hover) { .tem-sub:hover > .sub { display: block; } }
 .hamb { display: none; background: none; border: 1px solid var(--cor-borda); border-radius: 10px; font-size: 1.3rem; padding: .2rem .7rem; cursor: pointer; color: var(--cor-texto); }
@@ -49,6 +51,7 @@ a { color: var(--cor-destaque); }
   .topo.aberto .menu { display: flex; }
   .tem-sub { flex-wrap: wrap; }
   .tem-sub > a { flex: 1; }
+  .tem-sub > .rotulo-sub { flex: 1; text-align: left; }
   .sub { position: static; display: none; width: 100%; box-shadow: none; border: 0; background: var(--cor-suave); }
 }
 
@@ -151,6 +154,8 @@ a { color: var(--marsala); }
 .marca { font-family: var(--fonte-titulo); color: var(--bordo); letter-spacing: .05em; }
 .menu a { font-family: var(--fonte-menu); font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; border-radius: 3px; }
 .menu a:hover, .menu a[aria-current="page"] { background: transparent; color: var(--marsala); box-shadow: inset 0 -2px 0 var(--marsala); }
+.menu .rotulo-sub { font-family: var(--fonte-menu); font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; border-radius: 3px; }
+.menu .rotulo-sub:hover { background: transparent; color: var(--marsala); box-shadow: inset 0 -2px 0 var(--marsala); }
 .menu a.cta { background: var(--marsala); color: #f3ead6; box-shadow: none; }
 .menu a.cta:hover { background: var(--bordo); color: #f3ead6; }
 .sub { border-radius: 4px; background: var(--cor-card); }

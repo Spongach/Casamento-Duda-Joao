@@ -22,6 +22,7 @@
       <button type="submit">Entrar</button>
       <p id="loginErro" class="erro" role="alert"></p>
     </form>
+    <p class="voltar"><a href="../index.html">← Voltar ao site</a></p>
   </section>
 
   <!-- Painel -->
@@ -30,11 +31,14 @@
       <strong>Painel do casamento</strong>
       <nav class="abas">
         <button data-aba="planilha" class="ativa">Planilha</button>
+        <button data-aba="padrinhos">Padrinhos</button>
+        <button data-aba="orientacoes">Orientações</button>
         <button data-aba="ideias">Ideias</button>
         <button data-aba="presentes">Presentes</button>
         <button data-aba="rsvp">Confirmações</button>
         <button data-aba="recados">Recados</button>
         <button data-aba="achados">Achados</button>
+        <button data-aba="conta">Minha conta</button>
       </nav>
       <button id="btnSair" class="sec">Sair</button>
     </header>
@@ -47,6 +51,46 @@
           <strong>Planilha do casamento</strong>
           <small>Abrir no Google Sheets ↗</small>
         </a>
+      </section>
+
+      <!-- Padrinhos (gestão de acessos) -->
+      <section id="aba-padrinhos" class="aba" hidden>
+        <h2>Padrinhos e madrinhas</h2>
+        <p class="dica">Cada pessoa tem login próprio. Crie o acesso aqui e envie o link, o e-mail e a senha pra ela. Link da área: <b id="linkPadrinhos"></b></p>
+        <form id="formPadrinho" class="form">
+          <input id="padNome" placeholder="Nome (ex: Carlos Silva)" required maxlength="80" autocomplete="off">
+          <input id="padEmail" type="email" placeholder="E-mail da pessoa" required autocomplete="off">
+          <div class="linha-campo">
+            <input id="padSenha" type="text" placeholder="Senha (mín. 8 caracteres)" required minlength="8" maxlength="72" autocomplete="off">
+            <button type="button" id="btnGerarSenha" class="sec">Gerar senha</button>
+          </div>
+          <button type="submit">Criar acesso</button>
+          <p id="padMsg" role="alert"></p>
+        </form>
+        <div id="credenciais" class="credenciais" hidden>
+          <strong>Pronto! Envie estas informações pra pessoa:</strong>
+          <pre id="credenciaisTexto"></pre>
+          <button type="button" id="btnCopiar" class="sec">Copiar</button>
+        </div>
+        <h3>Acessos criados</h3>
+        <ul id="listaPadrinhos" class="lista"></ul>
+      </section>
+
+      <!-- Orientações para os padrinhos -->
+      <section id="aba-orientacoes" class="aba" hidden>
+        <h2>Orientações para os padrinhos</h2>
+        <p class="dica">Tudo entra como <b>rascunho</b>. Os padrinhos só veem depois de clicar em “Publicar”.</p>
+        <form id="formOrientacao" class="form">
+          <input id="oriTitulo" placeholder="Título (ex: Como se vestir no dia)" required maxlength="120">
+          <textarea id="oriTexto" placeholder="Texto" rows="6" maxlength="5000"></textarea>
+          <input id="oriOrdem" type="number" placeholder="Ordem (menor aparece primeiro)" step="1">
+          <button type="submit" id="oriSalvar">Salvar rascunho</button>
+          <button type="button" id="oriCancelar" class="sec" hidden>Cancelar edição</button>
+        </form>
+        <h3>Rascunhos</h3>
+        <ul id="listaOriRascunhos" class="lista"></ul>
+        <h3>Publicadas (visíveis aos padrinhos)</h3>
+        <ul id="listaOriPublicadas" class="lista"></ul>
       </section>
 
       <!-- Ideias -->
@@ -110,6 +154,18 @@
         <ul id="listaAchadosAbertos" class="lista"></ul>
         <h3>Entregues</h3>
         <ul id="listaAchadosEntregues" class="lista"></ul>
+      </section>
+
+      <!-- Minha conta -->
+      <section id="aba-conta" class="aba" hidden>
+        <h2>Minha conta</h2>
+        <p class="dica" id="contaInfo"></p>
+        <form id="formSenha" class="form">
+          <input type="password" id="senhaNova" placeholder="Nova senha (mín. 8 caracteres)" required minlength="8" maxlength="72" autocomplete="new-password">
+          <input type="password" id="senhaNova2" placeholder="Repita a nova senha" required minlength="8" maxlength="72" autocomplete="new-password">
+          <button type="submit">Trocar senha</button>
+          <p id="senhaMsg" role="alert"></p>
+        </form>
       </section>
     </main>
   </div>

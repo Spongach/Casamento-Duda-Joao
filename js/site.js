@@ -36,6 +36,14 @@ const MENU = [
   { id: "mural", rotulo: "Mural de recados", href: "mural.html", fases: AMBAS },
   { id: "fotos", rotulo: "Fotos", href: "fotos.html", fases: ["depois"] },
   { id: "achados", rotulo: "Achados e perdidos", href: "achados.html", fases: ["depois"] },
+  // Sem href: o rótulo vira um botão que só abre o submenu. A proteção das áreas é o login (RLS), não o link.
+  {
+    id: "acesso", rotulo: "Acesso", fases: AMBAS, subDireita: true,
+    sub: [
+      { rotulo: "Área dos padrinhos", href: "padrinhos/index.html" },
+      { rotulo: "Área dos noivos", href: "admin/index.html" },
+    ],
+  },
   { id: "rsvp", rotulo: "Confirmar presença", href: "rsvp.html", fases: ["antes"], cta: true },
 ];
 
@@ -47,15 +55,25 @@ function montaNav(paginaId) {
 
   for (const item of MENU.filter((m) => m.fases.includes(fase))) {
     const li = el("li", { className: item.sub ? "tem-sub" : "" });
-    const a = el("a", { href: item.href, textContent: item.rotulo, className: item.cta ? "cta" : "" });
-    if (item.id === paginaId) a.setAttribute("aria-current", "page");
-    li.append(a);
+    const abreSub = (ev) => { ev.stopPropagation(); li.classList.toggle("aberto"); };
+    const sub = item.sub
+      ? el("ul", { className: `sub${item.subDireita ? " sub--direita" : ""}` },
+          ...item.sub.map((s) => el("li", {}, el("a", { href: s.href, textContent: s.rotulo }))))
+      : null;
 
-    if (item.sub) {
-      const caret = el("button", { type: "button", className: "caret", textContent: "▾", "aria-label": `Abrir submenu ${item.rotulo}` });
-      const sub = el("ul", { className: "sub" }, ...item.sub.map((s) => el("li", {}, el("a", { href: s.href, textContent: s.rotulo }))));
-      caret.addEventListener("click", (ev) => { ev.stopPropagation(); li.classList.toggle("aberto"); });
-      li.append(caret, sub);
+    if (item.href) {
+      const a = el("a", { href: item.href, textContent: item.rotulo, className: item.cta ? "cta" : "" });
+      if (item.id === paginaId) a.setAttribute("aria-current", "page");
+      li.append(a);
+      if (sub) {
+        const caret = el("button", { type: "button", className: "caret", textContent: "▾", "aria-label": `Abrir submenu ${item.rotulo}` });
+        caret.addEventListener("click", abreSub);
+        li.append(caret, sub);
+      }
+    } else {
+      const rotulo = el("button", { type: "button", className: "rotulo-sub", textContent: `${item.rotulo} ▾`, "aria-haspopup": "true" });
+      rotulo.addEventListener("click", abreSub);
+      li.append(rotulo, sub);
     }
     ul.append(li);
   }

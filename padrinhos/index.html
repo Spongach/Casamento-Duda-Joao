@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Área dos padrinhos — Nosso Casamento</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="icon" href="../assets/logo.jpg">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="admin">
+  <!-- Login -->
+  <section id="telaLogin" class="login">
+    <h1>Área dos padrinhos</h1>
+    <p>Entre com o e-mail e a senha que os noivos enviaram.</p>
+    <form id="formLogin">
+      <input type="email" id="loginEmail" placeholder="E-mail" required autocomplete="username">
+      <input type="password" id="loginSenha" placeholder="Senha" required autocomplete="current-password">
+      <button type="submit">Entrar</button>
+      <p id="loginErro" class="erro" role="alert"></p>
+    </form>
+    <p class="voltar"><a href="../index.html">← Voltar ao site</a></p>
+  </section>
+
+  <!-- Área logada -->
+  <div id="telaPainel" hidden>
+    <header class="admin__topo">
+      <strong>Área dos padrinhos</strong>
+      <span class="espaco"></span>
+      <button id="btnSair" class="sec">Sair</button>
+    </header>
+
+    <main class="admin__corpo">
+      <h2 id="saudacao"></h2>
+
+      <section>
+        <h3>Orientações dos noivos</h3>
+        <p id="orientacoesStatus" class="dica"></p>
+        <ul id="listaOrientacoes" class="orientacoes"></ul>
+      </section>
+
+      <details class="conta">
+        <summary>Minha conta — trocar senha</summary>
+        <form id="formSenha" class="form">
+          <input type="password" id="senhaNova" placeholder="Nova senha (mín. 8 caracteres)" required minlength="8" maxlength="72" autocomplete="new-password">
+          <input type="password" id="senhaNova2" placeholder="Repita a nova senha" required minlength="8" maxlength="72" autocomplete="new-password">
+          <button type="submit">Trocar senha</button>
+          <p id="senhaMsg" role="alert"></p>
+        </form>
+      </details>
+    </main>
+  </div>
+
+  <script type="module" src="../js/padrinhos.js"></script>
+</body>
+</html>
