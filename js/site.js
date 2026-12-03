@@ -31,6 +31,10 @@ const MENU = [
     id: "homenagens", rotulo: "Homenagens", href: "homenagens.html", fases: AMBAS,
     sub: CONTENT.homenagens.grupos.map((g) => ({ rotulo: g.titulo, href: `homenagens.html#${g.id}` })),
   },
+  {
+    id: "galeria", rotulo: "Galeria", href: "galeria.html", fases: AMBAS,
+    sub: CONTENT.galeria.secoes.map((s) => ({ rotulo: s.titulo, href: `galeria.html#${s.id}` })),
+  },
   { id: "guia", rotulo: "Guia da cidade", href: "guia.html", fases: ["antes"] },
   { id: "presentes", rotulo: "Presentes", href: "presentes.html", fases: ["antes"] },
   { id: "mural", rotulo: "Mural de recados", href: "mural.html", fases: AMBAS },

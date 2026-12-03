@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Galeria de fotos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/logo.jpg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="nav"></div>
+  <main class="secao" id="conteudo">
+    <h1 id="titulo" class="titulo-pagina"></h1>
+    <p id="texto" class="texto-centro"></p>
+    <div id="secoes"></div>
+  </main>
+
+  <!-- Foto ampliada -->
+  <dialog id="lightbox" class="lightbox" aria-label="Foto ampliada">
+    <div class="lightbox__caixa">
+      <img id="lbImg" alt="">
+      <p id="lbLegenda" class="lightbox__legenda"></p>
+      <div class="lightbox__barra">
+        <button type="button" id="lbAnt" aria-label="Foto anterior">‹</button>
+        <span id="lbContador"></span>
+        <button type="button" id="lbProx" aria-label="Próxima foto">›</button>
+        <button type="button" id="lbFechar" class="sec" aria-label="Fechar">Fechar</button>
+      </div>
+    </div>
+  </dialog>
+
+  <footer id="rodape"></footer>
+  <script type="module" src="js/pages/galeria.js"></script>
+</body>
+</html>

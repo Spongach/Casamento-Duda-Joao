@@ -29,6 +29,7 @@ export const CONTENT = {
     { icone: "✉️", titulo: "Confirmar presença", texto: "Responda até [DATA LIMITE]", url: "rsvp.html", fases: ["antes"] },
     { icone: "🎁", titulo: "Lista de presentes", texto: "Sugestões de presentes", url: "presentes.html", fases: ["antes"] },
     { icone: "👔", titulo: "Traje", texto: "Veja o que vestir", url: "#traje", fases: ["antes"] },
+    { icone: "📷", titulo: "Galeria de fotos", texto: "Nossos momentos até aqui", url: "galeria.html", fases: ["antes", "depois"] },
     { icone: "🏙️", titulo: "Guia da cidade", texto: "Onde ficar, comer e passear", url: "guia.html", fases: ["antes"] },
     { icone: "💌", titulo: "Mural de recados", texto: "Deixe uma mensagem pra gente", url: "mural.html", fases: ["antes", "depois"] },
     { icone: "📸", titulo: "Fotos", texto: "Reviva a festa", url: "fotos.html", fases: ["depois"] },
@@ -88,6 +89,35 @@ export const CONTENT = {
         pessoas: [
           { nome: "[NOME]", relacao: "[Avó/Avô]", foto: "assets/homenagens/avo-1.jpg", texto: "[TEXTO]" },
         ],
+      },
+    ],
+  },
+
+  // Galeria: UMA página só, as seções aparecem uma depois da outra (de cima pra baixo, na ordem daqui).
+  // Como colocar fotos: copie os arquivos para a pasta da seção (assets/galeria/...) e liste o nome abaixo.
+  //   fotos: ["01.jpg", "02.jpg", { arquivo: "03.jpg", legenda: "Brinde com os padrinhos" }]
+  // Dica: reduza as fotos antes (≈1600 px de largura) pro site abrir rápido no celular.
+  // Quer outro evento? Copie um bloco { ... } de seção e mude id, título e pasta.
+  galeria: {
+    titulo: "Galeria de fotos",
+    texto: "[TEXTO: momentos especiais da nossa caminhada até o grande dia]",
+    vazio: "As fotos vão aparecer aqui em breve. 💛",
+    secoes: [
+      {
+        id: "jantar-noivado", // vira âncora (galeria.html#jantar-noivado)
+        titulo: "Jantar de noivado",
+        data: "[DATA DO JANTAR]",
+        texto: "[TEXTO CURTO SOBRE O JANTAR DE NOIVADO]",
+        pasta: "assets/galeria/jantar-noivado",
+        fotos: [],
+      },
+      {
+        id: "cha-de-panela",
+        titulo: "Chá de panela",
+        data: "[DATA DO CHÁ DE PANELA]",
+        texto: "[TEXTO CURTO SOBRE O CHÁ DE PANELA]",
+        pasta: "assets/galeria/cha-de-panela",
+        fotos: [],
       },
     ],
   },

@@ -12,6 +12,7 @@ guia.html           Guia da cidade
 presentes.html      Lista de presentes (vem do painel dos noivos)
 mural.html          Mural de recados (com aprovação)
 rsvp.html           Confirmação de presença (fecha sozinha na data limite)
+galeria.html        Galeria de fotos: jantar de noivado e, mais abaixo, chá de panela (página única)
 fotos.html          Pós-festa: álbum + QR Code
 achados.html        Pós-festa: achados e perdidos
 admin/index.html    ÁREA DOS NOIVOS: login + gestão (padrinhos, orientações, presentes, RSVP...)
@@ -100,6 +101,11 @@ logins mostram "Preencha SUPABASE_URL e SUPABASE_ANON_KEY em config.js".
   Na lista dá pra **Desativar** (impede o acesso, reversível), **Nova senha** e **Excluir** (definitivo).
 - **Orientações para os padrinhos**: painel > Orientações > escrever (entra como rascunho) > Publicar.
   Só as publicadas aparecem na área dos padrinhos. A "Ordem" define a sequência (menor primeiro).
+- **Galeria de fotos**: copie as fotos para `assets/galeria/jantar-noivado/` e `assets/galeria/cha-de-panela/`
+  e liste os nomes em `content.js` (bloco `galeria`), por exemplo
+  `fotos: ["01.jpg", { arquivo: "02.jpg", legenda: "Brinde" }]`. As seções aparecem na ordem do arquivo
+  (jantar primeiro, chá depois). Clicar numa foto amplia; setas do teclado navegam. Reduza as fotos
+  (≈1600 px de largura) antes de subir, senão o site fica pesado no celular.
 - Presentes: cadastra no painel (rascunho) → "Publicar" → aparece em presentes.html.
 - RSVP: convidado preenche em rsvp.html → painel > Confirmações (contagem + exportar CSV).
 - Recados: convidado envia → painel > Recados > Aprovar → aparece no mural.
