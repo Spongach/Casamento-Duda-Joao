@@ -8,8 +8,8 @@ export const CONTENT = {
   fase: "antes",
 
   noivos: "Maria & João",
-  dataISO: "2027-10-10T17:00:00-03:00", // [PLACEHOLDER] data e hora da cerimônia
-  dataTexto: "10 de outubro de 2027, às 17h",
+  dataISO: "2027-10-10T15:30:00-03:00", // data e hora da cerimônia (o contador conta até aqui, horário de Brasília)
+  dataTexto: "10 de outubro de 2027, às 15h30",
   frase: "[FRASE OU VERSÍCULO DE ABERTURA]",
   textoBoasVindas: "[TEXTO DE BOAS-VINDAS AOS CONVIDADOS]",
   textoAgradecimento: "[TEXTO DE AGRADECIMENTO PÓS-CASAMENTO]",
@@ -26,7 +26,7 @@ export const CONTENT = {
   // Caixinhas clicáveis da página principal. "fases" controla quando aparecem.
   caixinhas: [
     { icone: "📍", titulo: "Local", texto: "Como chegar", url: "[LINK_GOOGLE_MAPS]", fases: ["antes"] },
-    { icone: "✉️", titulo: "Confirmar presença", texto: "Responda até [DATA LIMITE]", url: "rsvp.html", fases: ["antes"] },
+    { icone: "✉️", titulo: "Confirmar presença", texto: "Responda até 10/09", url: "rsvp.html", fases: ["antes"] },
     { icone: "🎁", titulo: "Lista de presentes", texto: "Sugestões de presentes", url: "presentes.html", fases: ["antes"] },
     { icone: "👔", titulo: "Traje", texto: "Veja o que vestir", url: "#traje", fases: ["antes"] },
     { icone: "📷", titulo: "Galeria de fotos", texto: "Nossos momentos até aqui", url: "galeria.html", fases: ["antes", "depois"] },
@@ -55,7 +55,7 @@ export const CONTENT = {
   },
 
   homenagens: {
-    titulo: "Homenagens",
+    titulo: "Time do casamento",
     intro: "[TEXTO: pessoas especiais que fazem parte da nossa história]",
     // id vira âncora (homenagens.html#padrinhos). Adicione/remova pessoas à vontade.
     grupos: [
@@ -151,13 +151,26 @@ export const CONTENT = {
     textoPresencial:
       "[TEXTO: compra presencial também é muito bem-vinda — o link é só um facilitador pra quem preferir comprar online]",
     vazio: "Em breve, a nossa lista vai aparecer aqui. 💛",
+    botaoPresentear: "Presentear",
+    semOpcoes: "Em breve a gente coloca aqui as opções de compra. 💛",
+    // Aparece dentro do "Presentear" quando o presente tem links online (transparência sobre links de afiliados)
+    avisoAfiliados: "Alguns links são de afiliados: se você comprar por eles, a gente ganha uma pequena comissão, sem custo extra pra você. 💛",
+    // Duas abas na página: a lista e uma aba bem discreta com o que preferimos evitar
+    abas: { lista: "Lista de presentes", evitar: "Pra acertar em cheio" },
+    evitar: {
+      titulo: "O que já temos ou não combina com a gente",
+      texto:
+        "Cada gesto de carinho já nos deixa muito felizes! Só pra facilitar a sua escolha, deixamos aqui o que já temos ou o que não combina tanto com o nosso jeito de montar a casa. 💛",
+      // Lista geral (aparece em ordem alfabética). Dicas de um presente específico ficam no cadastro dele, no painel.
+      itens: ["[ITEM — ex: jogos de copos coloridos]", "[ITEM — ex: objetos de decoração grandes]"],
+    },
   },
 
   rsvp: {
     titulo: "Confirmar presença",
     texto: "[TEXTO: preencha o formulário até a data limite]",
-    dataLimiteISO: "2026-12-15T23:59:59-03:00", // [PLACEHOLDER] depois dessa data o formulário fecha sozinho
-    dataLimiteTexto: "[DATA LIMITE POR EXTENSO]",
+    dataLimiteISO: "2027-09-10T23:59:59-03:00", // depois dessa data o formulário fecha sozinho
+    dataLimiteTexto: "10 de setembro de 2027",
     maxAcompanhantes: 5,
     msgSucesso: "Presença registrada! Obrigado por celebrar com a gente. 💛",
     msgEncerrado: "As confirmações foram encerradas. Se precisar, fale diretamente com a gente.",
@@ -167,7 +180,7 @@ export const CONTENT = {
     titulo: "Mural de recados",
     texto: "[TEXTO: deixe uma mensagem de carinho pra gente]",
     msgEnviado: "Recado enviado! Ele aparece no mural depois que a gente aprovar. 💛",
-    vazio: "Seja o primeiro a deixar um recado!",
+    vazio: "", // texto quando ainda não há recados aprovados (vazio = não mostra nada)
   },
 
   fotos: {

@@ -15,10 +15,37 @@
   <main class="secao" id="conteudo">
     <h1 id="titulo" class="titulo-pagina"></h1>
     <p id="texto" class="texto-centro"></p>
-    <p id="presentesPresencial" class="destaque"></p>
-    <div class="grid-presentes" id="gridPresentes"></div>
-    <p id="vazio" class="texto-centro" hidden></p>
+
+    <div class="abas-pagina" id="abasPresentes" role="tablist"></div>
+
+    <!-- Aba 1: lista -->
+    <section id="painelLista" role="tabpanel">
+      <p id="presentesPresencial" class="destaque"></p>
+      <div class="grid-presentes" id="gridPresentes"></div>
+      <p id="vazio" class="texto-centro" hidden></p>
+    </section>
+
+    <!-- Aba 2: o que preferimos evitar (discreta) -->
+    <section id="painelEvitar" role="tabpanel" hidden>
+      <h2 id="evitarTitulo" class="texto-centro"></h2>
+      <p id="evitarTexto" class="texto-centro"></p>
+      <ul id="evitarLista" class="lista-evitar"></ul>
+      <div id="evitarPorPresente"></div>
+    </section>
   </main>
+
+  <!-- "Presentear": opções de compra de um presente -->
+  <dialog id="presentear" class="modal" aria-labelledby="pTitulo">
+    <div class="modal__caixa">
+      <button type="button" id="pFechar" class="modal__x" aria-label="Fechar">✕</button>
+      <h2 id="pTitulo"></h2>
+      <p id="pPreco" class="modal__preco"></p>
+      <p id="pMotivo" class="motivo" hidden></p>
+      <p id="pCor" class="modal__cor" hidden></p>
+      <p id="pDica" class="destaque" hidden></p>
+      <div id="pCorpo"></div>
+    </div>
+  </dialog>
 
   <footer id="rodape"></footer>
   <script type="module" src="js/pages/presentes.js"></script>

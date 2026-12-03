@@ -11,6 +11,7 @@
   <link rel="icon" href="../assets/logo.jpg">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="../css/financeiro.css">
 </head>
 <body class="admin">
   <!-- Login -->
@@ -31,6 +32,7 @@
       <strong>Painel do casamento</strong>
       <nav class="abas">
         <button data-aba="planilha" class="ativa">Planilha</button>
+        <button data-aba="financeiro">Financeiro</button>
         <button data-aba="padrinhos">Padrinhos</button>
         <button data-aba="orientacoes">Orientações</button>
         <button data-aba="ideias">Ideias</button>
@@ -51,6 +53,79 @@
           <strong>Planilha do casamento</strong>
           <small>Abrir no Google Sheets ↗</small>
         </a>
+      </section>
+
+      <!-- Financeiro (dashboard + fornecedores e parcelas) -->
+      <section id="aba-financeiro" class="aba" hidden>
+        <h2>Financeiro do casamento</h2>
+
+        <!-- Filtros: uma linha só, valem pra tudo que está abaixo -->
+        <div class="fin-filtros">
+          <label>Orçamento previsto (R$)
+            <span class="linha-campo">
+              <input id="finOrcamento" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00">
+              <button type="button" id="finSalvarOrcamento" class="sec">Salvar</button>
+            </span>
+          </label>
+          <label>Categoria
+            <select id="finFiltroCategoria"><option value="">Todas</option></select>
+          </label>
+          <label>Buscar fornecedor
+            <input id="finBusca" type="search" placeholder="nome">
+          </label>
+          <button type="button" id="finLimpar" class="sec">Limpar filtros</button>
+        </div>
+        <p id="finFiltroAtivo" class="dica" hidden></p>
+
+        <div class="fin-kpis" id="finKpis"></div>
+
+        <div class="fin-graficos">
+          <section class="fin-card" aria-labelledby="finTituloCat">
+            <h3 id="finTituloCat">Quanto cada categoria pesa</h3>
+            <p class="fin-sub">Clique numa barra para filtrar tudo por categoria.</p>
+            <div id="finCategorias" class="fin-cats"></div>
+            <details class="fin-tabela"><summary>Ver como tabela</summary><div id="finCategoriasTabela"></div></details>
+          </section>
+          <section class="fin-card" aria-labelledby="finTituloMes">
+            <h3 id="finTituloMes">Pagamentos mês a mês</h3>
+            <p class="fin-sub">Clique num mês para ver as parcelas dele.</p>
+            <div id="finMeses" class="fin-meses"></div>
+            <ul id="finLegenda" class="fin-legenda"></ul>
+            <p id="finSemParcelas" class="fin-sub" hidden></p>
+            <details class="fin-tabela"><summary>Ver como tabela</summary><div id="finMesesTabela"></div></details>
+          </section>
+        </div>
+
+        <section class="fin-card">
+          <h3 id="finTituloParcelas">Próximos vencimentos</h3>
+          <button type="button" id="finLimparMes" class="sec" hidden>Ver próximos vencimentos</button>
+          <ul id="finParcelas" class="lista fin-parcelas"></ul>
+        </section>
+
+        <h3>Fornecedores</h3>
+        <form id="formFornecedor" class="form fin-form">
+          <input id="forNome" placeholder="Fornecedor (ex: Buffet Sabor &amp; Arte)" required maxlength="120">
+          <div class="linha-campo">
+            <input id="forCategoria" list="finSugestoes" placeholder="Categoria (ex: Buffet)" required maxlength="60" autocomplete="off">
+            <input id="forValor" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Valor total contratado (R$)" required>
+          </div>
+          <datalist id="finSugestoes"></datalist>
+          <input id="forContato" placeholder="Contato (telefone ou e-mail) — opcional" maxlength="200">
+          <textarea id="forObs" rows="2" placeholder="Observações (o que está incluso, número do contrato...) — opcional" maxlength="1000"></textarea>
+          <fieldset class="repetidor" id="forParcelamento">
+            <legend>Parcelamento (opcional, dá pra fazer depois)</legend>
+            <div class="linha-campo">
+              <input id="forParcelas" type="number" min="1" max="60" step="1" placeholder="Nº de parcelas">
+              <input id="forEntrada" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Entrada (R$)">
+              <input id="forVenc" type="date" title="1º vencimento" aria-label="1º vencimento">
+            </div>
+            <small>Divide o valor total (menos a entrada) em parcelas mensais iguais, a partir do 1º vencimento.</small>
+          </fieldset>
+          <button type="submit" id="forSalvar">Cadastrar fornecedor</button>
+          <button type="button" id="forCancelar" class="sec" hidden>Cancelar edição</button>
+          <p id="forMsg" role="alert"></p>
+        </form>
+        <ul id="listaFornecedores" class="lista fin-fornecedores"></ul>
       </section>
 
       <!-- Padrinhos (gestão de acessos) -->
@@ -107,19 +182,34 @@
       <!-- Presentes -->
       <section id="aba-presentes" class="aba" hidden>
         <h2>Presentes</h2>
-        <p class="dica">Tudo entra como <b>rascunho</b>. Só aparece para os convidados depois de clicar em “Publicar”.</p>
+        <p class="dica">Ao cadastrar, o presente já entra na lista dos convidados (dá pra ocultar depois). Aqui embaixo aparecem <b>todos</b> os cadastrados, visíveis ou não.</p>
         <form id="formPresente" class="form">
-          <input id="presNome" placeholder="Nome do presente (ex: Chaleira elétrica)" required>
+          <input id="presNome" placeholder="Nome do presente (ex: Adega 28 Garrafas Termo)" required maxlength="120">
+          <div class="linha-campo">
+            <input id="presPreco" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Preço (R$)">
+            <input id="presCor" placeholder="Cor que queremos (ex: verde-oliva)" maxlength="80">
+          </div>
           <input id="presImagem" type="url" placeholder="Link da foto (URL da imagem)">
-          <input id="presLink" type="url" placeholder="Link de compra online">
-          <textarea id="presDescricao" placeholder="Descrição do produto" rows="2"></textarea>
-          <textarea id="presMotivo" placeholder="Por que queremos esse presente?" rows="2"></textarea>
-          <button type="submit">Salvar rascunho</button>
+          <textarea id="presDescricao" placeholder="Descrição do produto (opcional)" rows="2"></textarea>
+          <textarea id="presMotivo" placeholder="Por que queremos esse presente? (opcional)" rows="2"></textarea>
+          <textarea id="presNaoGostamos" placeholder="Dica delicada sobre este presente (opcional). Ex: preferimos o modelo liso, sem estampa" rows="2" maxlength="400"></textarea>
+          <fieldset class="repetidor">
+            <legend>Links de sites (afiliados)</legend>
+            <div id="presLinks"></div>
+            <button type="button" id="btnAddLink" class="sec">+ Adicionar link</button>
+          </fieldset>
+          <fieldset class="repetidor">
+            <legend>Lojas físicas</legend>
+            <div id="presLojas"></div>
+            <button type="button" id="btnAddLoja" class="sec">+ Adicionar loja</button>
+          </fieldset>
+          <label class="check"><input type="checkbox" id="presPublicado" checked> Mostrar na lista dos convidados</label>
+          <button type="submit" id="presSalvar">Cadastrar presente</button>
+          <button type="button" id="presCancelar" class="sec" hidden>Cancelar edição</button>
+          <p id="presMsg" role="alert"></p>
         </form>
-        <h3>Rascunhos</h3>
-        <ul id="listaRascunhos" class="lista"></ul>
-        <h3>Publicados (visíveis aos convidados)</h3>
-        <ul id="listaPublicados" class="lista"></ul>
+        <h3>Todos os presentes cadastrados <span id="presContagem"></span></h3>
+        <ul id="listaPresentes" class="lista"></ul>
       </section>
 
       <!-- Confirmações (RSVP) -->

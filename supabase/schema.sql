@@ -87,6 +87,16 @@ create table if not exists presentes (
   ordem int not null default 0,
   created_at timestamptz not null default now()
 );
+-- Campos extras (rode quantas vezes quiser: só cria o que ainda não existe)
+alter table presentes
+  add column if not exists preco numeric(12,2) check (preco is null or preco >= 0),
+  add column if not exists cor text check (cor is null or char_length(cor) <= 80),
+  add column if not exists nao_gostamos text check (nao_gostamos is null or char_length(nao_gostamos) <= 400),
+  add column if not exists links jsonb not null default '[]'::jsonb check (jsonb_typeof(links) = 'array' and jsonb_array_length(links) <= 20),
+  add column if not exists lojas_fisicas jsonb not null default '[]'::jsonb check (jsonb_typeof(lojas_fisicas) = 'array' and jsonb_array_length(lojas_fisicas) <= 20);
+-- links:         [{"loja": "Amazon", "url": "https://..."}]  (links de afiliados)
+-- lojas_fisicas: [{"nome": "Loja X", "endereco": "Shopping Y, Anápolis"}]
+-- link_url é o campo antigo (um link só): continua existindo, mas a página usa "links".
 alter table presentes enable row level security;
 drop policy if exists "ver presentes publicados" on presentes;
 create policy "ver presentes publicados" on presentes
@@ -166,3 +176,46 @@ create policy "admins editam achados" on achados
 drop policy if exists "admins excluem achados" on achados;
 create policy "admins excluem achados" on achados
   for delete using (is_admin());
+
+-- ============ FINANCEIRO (privado do casal) ============
+-- fornecedores: quem foi contratado e por quanto. parcelas: cada pagamento (pago ou a pagar).
+create table if not exists fornecedores (
+  id uuid primary key default gen_random_uuid(),
+  nome text not null check (char_length(nome) between 1 and 120),
+  categoria text not null default 'Outros' check (char_length(categoria) between 1 and 60),
+  valor_total numeric(12,2) not null default 0 check (valor_total >= 0),
+  contato text check (contato is null or char_length(contato) <= 200),
+  observacao text check (observacao is null or char_length(observacao) <= 1000),
+  created_at timestamptz not null default now()
+);
+alter table fornecedores enable row level security;
+drop policy if exists "admins gerenciam fornecedores" on fornecedores;
+create policy "admins gerenciam fornecedores" on fornecedores
+  for all using (is_admin()) with check (is_admin());
+
+create table if not exists parcelas (
+  id uuid primary key default gen_random_uuid(),
+  fornecedor_id uuid not null references fornecedores(id) on delete cascade,
+  descricao text not null default 'Parcela' check (char_length(descricao) between 1 and 80),
+  valor numeric(12,2) not null check (valor >= 0),
+  vencimento date not null,
+  pago boolean not null default false,
+  pago_em date,
+  created_at timestamptz not null default now()
+);
+create index if not exists parcelas_fornecedor_idx on parcelas (fornecedor_id);
+alter table parcelas enable row level security;
+drop policy if exists "admins gerenciam parcelas" on parcelas;
+create policy "admins gerenciam parcelas" on parcelas
+  for all using (is_admin()) with check (is_admin());
+
+-- Uma linha só: o orçamento total previsto para o casamento
+create table if not exists financeiro_config (
+  id int primary key default 1 check (id = 1),
+  orcamento_total numeric(12,2) not null default 0 check (orcamento_total >= 0)
+);
+insert into financeiro_config (id) values (1) on conflict do nothing;
+alter table financeiro_config enable row level security;
+drop policy if exists "admins gerenciam config financeira" on financeiro_config;
+create policy "admins gerenciam config financeira" on financeiro_config
+  for all using (is_admin()) with check (is_admin());

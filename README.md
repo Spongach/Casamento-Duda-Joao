@@ -7,7 +7,7 @@ HTML/CSS/JS puro, sem build. Publicação via GitHub Pages. Backend (login + dad
 ```
 index.html          Casamento (capa, contador, local, caixinhas, traje)
 historia.html       Nossa história (linha do tempo)
-homenagens.html     Padrinhos, pais, avós
+homenagens.html     Time do casamento (padrinhos, pais, avós)
 guia.html           Guia da cidade
 presentes.html      Lista de presentes (vem do painel dos noivos)
 mural.html          Mural de recados (com aprovação)
@@ -106,11 +106,30 @@ logins mostram "Preencha SUPABASE_URL e SUPABASE_ANON_KEY em config.js".
   `fotos: ["01.jpg", { arquivo: "02.jpg", legenda: "Brinde" }]`. As seções aparecem na ordem do arquivo
   (jantar primeiro, chá depois). Clicar numa foto amplia; setas do teclado navegam. Reduza as fotos
   (≈1600 px de largura) antes de subir, senão o site fica pesado no celular.
-- Presentes: cadastra no painel (rascunho) → "Publicar" → aparece em presentes.html.
-- RSVP: convidado preenche em rsvp.html → painel > Confirmações (contagem + exportar CSV).
+- **Presentes**: painel > Presentes > preencher nome, preço, imagem (URL), cor desejada, links de sites
+  (use seus links de afiliado), lojas físicas e, se quiser, uma "dica dos noivos". Ao cadastrar, o presente já
+  entra na lista pública (desmarque "Publicar" para guardar como rascunho). O painel mostra todos, com a marcação
+  "Na lista" ou "Oculto". No site, o card mostra foto, nome e preço; o botão **Presentear** abre links, lojas e cor.
+  A aba discreta **"Pra acertar em cheio"** traz o texto geral (`presentes.evitar` em `content.js`) e as dicas por produto.
+  Há um aviso de links de afiliado na janela do Presentear.
+- **Financeiro** (só noivos): painel > Financeiro. Defina o orçamento, cadastre fornecedores (categoria, valor,
+  contato) e, se quiser, gere as parcelas (nº de parcelas, entrada e 1º vencimento). Os cards e gráficos mostram
+  contratado, pago, a pagar, atrasado e sobra do orçamento. Clique numa categoria ou num mês para filtrar;
+  "Marcar pago" nas parcelas atualiza tudo. Dados protegidos por RLS: nem padrinhos nem convidados leem.
+- RSVP: convidado preenche em rsvp.html (prazo 10/09/2027 23:59) → painel > Confirmações (contagem + exportar CSV).
 - Recados: convidado envia → painel > Recados > Aprovar → aparece no mural.
 - Pós-casamento: em `content.js` troque `fase: "antes"` por `fase: "depois"`.
   Sai contador/RSVP/presentes/guia; entram agradecimento, fotos e achados e perdidos.
+
+## Ordem alfabética
+
+Presentes, lista de padrinhos/time, guia e achados são ordenados em A–Z automaticamente (função `ordena` em `js/site.js`).
+Menu, linha do tempo e seções da galeria seguem a ordem lógica de propósito.
+
+## Atualizou o código? Rode o schema de novo
+
+Sempre que o `supabase/schema.sql` mudar, cole ele inteiro no SQL Editor e rode (é seguro repetir).
+Esta versão adiciona colunas em `presentes` e as tabelas `fornecedores`, `parcelas` e `financeiro_config`.
 
 ## Segurança
 

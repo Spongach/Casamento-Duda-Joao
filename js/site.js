@@ -14,6 +14,10 @@ export function el(tag, props = {}, ...filhos) {
   return e;
 }
 
+// Ordem alfabética em português (ignora maiúsculas e acentos): ordena(lista, (x) => x.nome)
+export const ordena = (lista, chave = (x) => x) =>
+  [...lista].sort((a, b) => String(chave(a) ?? "").localeCompare(String(chave(b) ?? ""), "pt-BR", { sensitivity: "base", numeric: true }));
+
 // Link só vale se existir e não for placeholder [COLCHETES]
 export const linkOk = (url) => Boolean(url) && !String(url).startsWith("[");
 
@@ -28,7 +32,7 @@ const MENU = [
   { id: "casamento", rotulo: "Casamento", href: "index.html", fases: AMBAS },
   { id: "historia", rotulo: "Nossa história", href: "historia.html", fases: AMBAS },
   {
-    id: "homenagens", rotulo: "Homenagens", href: "homenagens.html", fases: AMBAS,
+    id: "homenagens", rotulo: "Time do casamento", href: "homenagens.html", fases: AMBAS,
     sub: CONTENT.homenagens.grupos.map((g) => ({ rotulo: g.titulo, href: `homenagens.html#${g.id}` })),
   },
   {

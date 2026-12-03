@@ -48,7 +48,6 @@ if (iniciaPagina("rsvp")) {
         vai,
         acompanhantes,
         restricao: $("rsvpRestricao").value.trim() || null,
-        recado: $("rsvpRecado").value.trim() || null,
       });
       btn.disabled = false;
 

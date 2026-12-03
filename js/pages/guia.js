@@ -1,5 +1,5 @@
 import { CONTENT } from "../../content.js";
-import { $, el, iniciaPagina, cabecalho, linkOk, linkExterno } from "../site.js";
+import { $, el, iniciaPagina, cabecalho, linkOk, linkExterno, ordena } from "../site.js";
 
 if (iniciaPagina("guia")) {
   const G = CONTENT.guia;
@@ -9,7 +9,7 @@ if (iniciaPagina("guia")) {
       el("section", { className: "grupo" },
         el("h2", { textContent: c.titulo }),
         el("div", { className: "caixinhas" },
-          ...c.itens.map((i) => {
+          ...ordena(c.itens, (i) => i.nome).map((i) => {
             const filhos = [
               el("h3", { textContent: i.nome }),
               el("p", { textContent: i.descricao }),

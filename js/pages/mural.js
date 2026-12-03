@@ -6,14 +6,16 @@ if (iniciaPagina("mural")) {
   const M = CONTENT.mural;
   cabecalho(M.titulo, M.texto);
 
+  const mostraVazio = () => { $("vazio").textContent = M.vazio || ""; $("vazio").hidden = !M.vazio; };
+
   async function carrega() {
-    if (!supabase) { $("vazio").textContent = M.vazio; $("vazio").hidden = false; return; }
+    if (!supabase) { mostraVazio(); return; }
     const { data, error } = await supabase
       .from("recados")
       .select("nome, mensagem, created_at")
       .eq("aprovado", true)
       .order("created_at", { ascending: false });
-    if (error || !data?.length) { $("vazio").textContent = M.vazio; $("vazio").hidden = false; return; }
+    if (error || !data?.length) { mostraVazio(); return; }
     $("vazio").hidden = true;
     $("listaRecados").replaceChildren(
       ...data.map((r) =>

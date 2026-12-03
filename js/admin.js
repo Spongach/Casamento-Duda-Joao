@@ -1,6 +1,7 @@
 import { CONFIG } from "../config.js";
 import { supabase } from "./supabase.js";
-import { $, el } from "./site.js";
+import { $, el, ordena } from "./site.js";
+import { iniciaFinanceiro, carregaFinanceiro } from "./financeiro.js";
 import { iniciaAcesso, iniciaTrocaSenha, geraSenha } from "./auth.js";
 
 const botao = (texto, onClick, classe = "") =>
@@ -17,10 +18,12 @@ iniciaAcesso({
     $("linkPadrinhos").textContent = new URL("../padrinhos/", location.href).href;
     await Promise.all([
       carregaPadrinhos(), carregaOrientacoes(), carregaIdeias(), carregaPresentes(),
-      carregaRsvp(), carregaRecados(), carregaAchados(),
+      carregaRsvp(), carregaRecados(), carregaAchados(), carregaFinanceiro(),
     ]);
   },
 });
+
+iniciaFinanceiro();
 
 // ---------- Abas ----------
 document.querySelectorAll(".abas button").forEach((b) =>
@@ -90,7 +93,7 @@ async function carregaPadrinhos() {
     return;
   }
   $("listaPadrinhos").replaceChildren(
-    ...data.map((p) =>
+    ...ordena(data, (p) => p.nome).map((p) =>
       el("li", {},
         el("div", {},
           el("strong", { textContent: p.nome }),
@@ -196,7 +199,7 @@ async function carregaIdeias() {
   const { data, error } = await supabase.from("ideias").select("*").order("created_at", { ascending: false });
   if (error) return;
   $("listaIdeias").replaceChildren(
-    ...data.map((i) =>
+    ...ordena(data, (i) => i.titulo).map((i) =>
       el("li", {},
         el("div", {}, el("strong", { textContent: i.titulo }), el("p", { textContent: i.descricao || "" }),
           el("small", { textContent: `${i.autor || ""} · ${dataBR(i.created_at)}` })),
@@ -222,43 +225,149 @@ $("formIdeia").addEventListener("submit", async (ev) => {
 });
 
 // ---------- Presentes ----------
+// Cadastrou = já aparece na lista dos convidados (a menos que desmarque "Mostrar na lista").
+// Aqui no painel aparecem todos, visíveis ou ocultos.
+let presenteEditando = null; // id do presente que está no formulário (null = novo)
+const urlHttp = (u) => /^https?:\/\//i.test(u);
+const nomeDoSite = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return "Loja"; } };
+const reais = (n) => Number(n).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+
+const CAMPOS_LINK = [
+  { classe: "rep-loja", chave: "loja", placeholder: "Loja (ex: Amazon)", max: 60 },
+  { classe: "rep-url", chave: "url", placeholder: "https://seu-link-de-afiliado", tipo: "url", max: 800 },
+];
+const CAMPOS_LOJA = [
+  { classe: "rep-nome", chave: "nome", placeholder: "Loja (ex: Magazine Luiza)", max: 80 },
+  { classe: "rep-endereco", chave: "endereco", placeholder: "Endereço, shopping ou cidade", max: 160 },
+];
+
+function linhaRepetidor(container, campos, valores = {}) {
+  const linha = el("div", { className: "linha-campo repetidor__linha" },
+    ...campos.map((c) => el("input", { className: c.classe, placeholder: c.placeholder, type: c.tipo || "text", maxLength: c.max, value: valores[c.chave] || "" })),
+    botao("✕", () => linha.remove(), "sec")
+  );
+  container.append(linha);
+}
+const leRepetidor = (container, campos) =>
+  [...container.querySelectorAll(".repetidor__linha")].map((l) =>
+    Object.fromEntries(campos.map((c) => [c.chave, l.querySelector(`.${c.classe}`).value.trim()]))
+  );
+
+function limpaFormPresente() {
+  presenteEditando = null;
+  $("formPresente").reset();
+  $("presLinks").replaceChildren();
+  $("presLojas").replaceChildren();
+  linhaRepetidor($("presLinks"), CAMPOS_LINK);
+  linhaRepetidor($("presLojas"), CAMPOS_LOJA);
+  $("presSalvar").textContent = "Cadastrar presente";
+  $("presCancelar").hidden = true;
+}
+$("btnAddLink").addEventListener("click", () => linhaRepetidor($("presLinks"), CAMPOS_LINK));
+$("btnAddLoja").addEventListener("click", () => linhaRepetidor($("presLojas"), CAMPOS_LOJA));
+$("presCancelar").addEventListener("click", () => { limpaFormPresente(); $("presMsg").textContent = ""; });
+limpaFormPresente();
+
+function editaPresente(p) {
+  limpaFormPresente();
+  presenteEditando = p.id;
+  $("presNome").value = p.nome;
+  $("presPreco").value = p.preco ?? "";
+  $("presCor").value = p.cor || "";
+  $("presImagem").value = p.imagem_url || "";
+  $("presDescricao").value = p.descricao || "";
+  $("presMotivo").value = p.motivo || "";
+  $("presNaoGostamos").value = p.nao_gostamos || "";
+  $("presPublicado").checked = p.publicado;
+  $("presLinks").replaceChildren();
+  $("presLojas").replaceChildren();
+  const links = p.links?.length ? p.links : p.link_url ? [{ loja: "", url: p.link_url }] : [{}];
+  links.forEach((l) => linhaRepetidor($("presLinks"), CAMPOS_LINK, l));
+  (p.lojas_fisicas?.length ? p.lojas_fisicas : [{}]).forEach((l) => linhaRepetidor($("presLojas"), CAMPOS_LOJA, l));
+  $("presSalvar").textContent = "Salvar alterações";
+  $("presCancelar").hidden = false;
+  $("presMsg").textContent = "";
+  $("formPresente").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
 async function carregaPresentes() {
-  const { data, error } = await supabase.from("presentes").select("*").order("ordem").order("created_at");
+  const { data, error } = await supabase.from("presentes").select("*");
   if (error) return;
-  const render = (publicado) =>
-    data.filter((p) => p.publicado === publicado).map((p) =>
-      el("li", {},
+  const visiveis = data.filter((p) => p.publicado).length;
+  $("presContagem").textContent = data.length ? `(${data.length}: ${visiveis} na lista, ${data.length - visiveis} ocultos)` : "";
+  if (!data.length) {
+    $("listaPresentes").replaceChildren(el("li", {}, el("div", { textContent: "Nenhum presente cadastrado ainda." })));
+    return;
+  }
+  $("listaPresentes").replaceChildren(
+    ...ordena(data, (p) => p.nome).map((p) => {
+      const detalhes = [
+        p.preco != null ? reais(p.preco) : null,
+        p.links?.length ? `${p.links.length} link${p.links.length > 1 ? "s" : ""}` : null,
+        p.lojas_fisicas?.length ? `${p.lojas_fisicas.length} loja${p.lojas_fisicas.length > 1 ? "s" : ""}` : null,
+        p.cor ? `cor: ${p.cor}` : null,
+      ].filter(Boolean).join(" · ");
+      return el("li", {},
         p.imagem_url ? el("img", { src: p.imagem_url, alt: "" }) : null,
-        el("div", {}, el("strong", { textContent: p.nome }), el("p", { textContent: p.descricao || "" }),
-          el("small", { textContent: p.motivo || "" })),
+        el("div", {},
+          el("strong", { textContent: p.nome }),
+          " ",
+          el("span", { className: `badge ${p.publicado ? "ativo" : "inativo"}`, textContent: p.publicado ? "Na lista" : "Oculto" }),
+          detalhes ? el("p", { textContent: detalhes }) : null,
+          p.nao_gostamos ? el("small", { textContent: `Dica: ${p.nao_gostamos}` }) : null
+        ),
         el("div", { className: "acoes" },
-          botao(publicado ? "Despublicar" : "Publicar", async () => {
-            await supabase.from("presentes").update({ publicado: !publicado }).eq("id", p.id);
+          botao("Editar", () => editaPresente(p), "sec"),
+          botao(p.publicado ? "Ocultar" : "Mostrar na lista", async () => {
+            const { error: e } = await supabase.from("presentes").update({ publicado: !p.publicado }).eq("id", p.id);
+            if (e) return alert("Não foi possível alterar: " + e.message);
             carregaPresentes();
-          }, publicado ? "sec" : "ok"),
+          }, p.publicado ? "sec" : "ok"),
           botao("Excluir", async () => {
-            if (!confirm("Excluir este presente?")) return;
+            if (!confirm(`Excluir o presente "${p.nome}"?`)) return;
             await supabase.from("presentes").delete().eq("id", p.id);
+            if (presenteEditando === p.id) limpaFormPresente();
             carregaPresentes();
           }, "sec")
         )
-      )
-    );
-  $("listaRascunhos").replaceChildren(...render(false));
-  $("listaPublicados").replaceChildren(...render(true));
+      );
+    })
+  );
 }
 
 $("formPresente").addEventListener("submit", async (ev) => {
   ev.preventDefault();
-  const { error } = await supabase.from("presentes").insert({
+  const msg = $("presMsg");
+  msg.className = "erro";
+  msg.textContent = "";
+
+  const links = leRepetidor($("presLinks"), CAMPOS_LINK).filter((l) => l.url);
+  const ruim = links.find((l) => !urlHttp(l.url));
+  if (ruim) { msg.textContent = `O link "${ruim.url}" precisa começar com http:// ou https://`; return; }
+  links.forEach((l) => { l.loja = l.loja || nomeDoSite(l.url); });
+  const lojas = leRepetidor($("presLojas"), CAMPOS_LOJA).filter((l) => l.nome);
+
+  const campos = {
     nome: $("presNome").value.trim(),
+    preco: $("presPreco").value === "" ? null : Number($("presPreco").value),
+    cor: $("presCor").value.trim() || null,
     imagem_url: $("presImagem").value.trim() || null,
-    link_url: $("presLink").value.trim() || null,
     descricao: $("presDescricao").value.trim() || null,
     motivo: $("presMotivo").value.trim() || null,
-    publicado: false,
-  });
-  if (!error) { ev.target.reset(); carregaPresentes(); }
+    nao_gostamos: $("presNaoGostamos").value.trim() || null,
+    links,
+    lojas_fisicas: lojas,
+    publicado: $("presPublicado").checked,
+  };
+  const { error } = presenteEditando
+    ? await supabase.from("presentes").update(campos).eq("id", presenteEditando)
+    : await supabase.from("presentes").insert(campos);
+  if (error) { msg.textContent = "Não foi possível salvar: " + error.message; return; }
+
+  limpaFormPresente();
+  msg.className = "sucesso";
+  msg.textContent = "Presente salvo! 💛";
+  carregaPresentes();
 });
 
 // ---------- Confirmações (RSVP) ----------
@@ -277,13 +386,12 @@ async function carregaRsvp() {
   );
 
   $("listaRsvp").replaceChildren(
-    ...data.map((r) =>
+    ...ordena(data, (r) => r.nome).map((r) =>
       el("li", {},
         el("div", {},
           el("strong", { textContent: `${r.vai ? "✅" : "❌"} ${r.nome}` }),
           r.acompanhantes.length ? el("p", { textContent: `Acompanhantes: ${r.acompanhantes.join(", ")}` }) : null,
           r.restricao ? el("p", { textContent: `Restrição: ${r.restricao}` }) : null,
-          r.recado ? el("p", { textContent: `Recado: ${r.recado}` }) : null,
           el("small", { textContent: dataBR(r.created_at) })
         ),
         botao("Excluir", async () => {
@@ -304,11 +412,11 @@ const celulaCsv = (v) => {
 };
 
 $("btnCsv").addEventListener("click", () => {
-  const linhas = [["Nome", "Vai?", "Acompanhantes", "Total de pessoas", "Restrição alimentar", "Recado", "Data"]];
-  for (const r of rsvpsCache) {
+  const linhas = [["Nome", "Vai?", "Acompanhantes", "Total de pessoas", "Restrição alimentar", "Data"]];
+  for (const r of ordena(rsvpsCache, (x) => x.nome)) {
     linhas.push([
       r.nome, r.vai ? "Sim" : "Não", r.acompanhantes.join(" | "),
-      r.vai ? 1 + r.acompanhantes.length : 0, r.restricao, r.recado, dataBR(r.created_at),
+      r.vai ? 1 + r.acompanhantes.length : 0, r.restricao, dataBR(r.created_at),
     ]);
   }
   // ; como separador e BOM pra abrir certinho no Excel em português
@@ -349,7 +457,7 @@ async function carregaAchados() {
   const { data, error } = await supabase.from("achados").select("*").order("created_at", { ascending: false });
   if (error) return;
   const render = (entregue) =>
-    data.filter((i) => i.entregue === entregue).map((i) =>
+    ordena(data.filter((i) => i.entregue === entregue), (i) => i.titulo).map((i) =>
       el("li", {},
         i.imagem_url ? el("img", { src: i.imagem_url, alt: "" }) : null,
         el("div", {}, el("strong", { textContent: i.titulo }), el("p", { textContent: i.descricao || "" })),

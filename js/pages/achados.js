@@ -1,5 +1,5 @@
 import { CONTENT } from "../../content.js";
-import { $, el, iniciaPagina, cabecalho } from "../site.js";
+import { $, el, iniciaPagina, cabecalho, ordena } from "../site.js";
 import { supabase } from "../supabase.js";
 
 if (iniciaPagina("achados")) {
@@ -20,7 +20,7 @@ if (iniciaPagina("achados")) {
     if (error || !data?.length) vazio();
     else {
       $("listaAchados").replaceChildren(
-        ...data.map((i) =>
+        ...ordena(data, (i) => i.titulo).map((i) =>
           el("div", { className: "presente" },
             i.imagem_url ? el("img", { src: i.imagem_url, alt: i.titulo, loading: "lazy" }) : null,
             el("div", {}, el("h3", { textContent: i.titulo }), i.descricao ? el("p", { textContent: i.descricao }) : null)
