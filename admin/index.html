@@ -37,7 +37,7 @@
         <button data-aba="orientacoes">Orientações</button>
         <button data-aba="ideias">Ideias</button>
         <button data-aba="presentes">Presentes</button>
-        <button data-aba="rsvp">Confirmações</button>
+        <button data-aba="rsvp">Confirmados</button>
         <button data-aba="recados">Recados</button>
         <button data-aba="achados">Achados</button>
         <button data-aba="conta">Minha conta</button>
@@ -214,12 +214,20 @@
 
       <!-- Confirmações (RSVP) -->
       <section id="aba-rsvp" class="aba" hidden>
-        <h2>Confirmações de presença</h2>
+        <h2>Lista de confirmados</h2>
         <div class="resumo" id="resumoRsvp"></div>
         <div class="linha-acoes">
+          <input id="rsvpBusca" type="search" placeholder="Buscar nome" aria-label="Buscar nome">
+          <button id="rsvpAtualizar" type="button" class="sec">Atualizar agora</button>
           <button id="btnCsv" type="button">Exportar CSV (Excel/Sheets)</button>
         </div>
+        <p id="rsvpAtualizado" class="dica"></p>
+        <h3 id="rsvpTituloVao">Confirmaram presença</h3>
         <ul id="listaRsvp" class="lista"></ul>
+        <details class="conta" id="rsvpNaoVaoBox">
+          <summary id="rsvpTituloNaoVao">Não vão</summary>
+          <ul id="listaRsvpNao" class="lista"></ul>
+        </details>
       </section>
 
       <!-- Recados -->

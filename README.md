@@ -116,7 +116,7 @@ logins mostram "Preencha SUPABASE_URL e SUPABASE_ANON_KEY em config.js".
   contato) e, se quiser, gere as parcelas (nº de parcelas, entrada e 1º vencimento). Os cards e gráficos mostram
   contratado, pago, a pagar, atrasado e sobra do orçamento. Clique numa categoria ou num mês para filtrar;
   "Marcar pago" nas parcelas atualiza tudo. Dados protegidos por RLS: nem padrinhos nem convidados leem.
-- RSVP: convidado preenche em rsvp.html (prazo 10/09/2027 23:59) → painel > Confirmações (contagem + exportar CSV).
+- RSVP: convidado preenche em rsvp.html (prazo 10/09/2027 23:59) → painel > Confirmados (lista de quem vai, busca, quem não vai, exportar CSV; atualiza sozinha).
 - Recados: convidado envia → painel > Recados > Aprovar → aparece no mural.
 - Pós-casamento: em `content.js` troque `fase: "antes"` por `fase: "depois"`.
   Sai contador/RSVP/presentes/guia; entram agradecimento, fotos e achados e perdidos.

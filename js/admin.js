@@ -372,11 +372,24 @@ $("formPresente").addEventListener("submit", async (ev) => {
 
 // ---------- Confirmações (RSVP) ----------
 let rsvpsCache = [];
-async function carregaRsvp() {
-  const { data, error } = await supabase.from("rsvps").select("*").order("created_at", { ascending: false });
-  if (error) return;
-  rsvpsCache = data;
+let rsvpBusca = "";
+const linhaRsvp = (r) =>
+  el("li", {},
+    el("div", {},
+      el("strong", { textContent: `${r.vai ? "✅" : "❌"} ${r.nome}` }),
+      r.acompanhantes.length ? el("p", { textContent: `Acompanhantes: ${r.acompanhantes.join(", ")}` }) : null,
+      r.restricao ? el("p", { textContent: `Restrição: ${r.restricao}` }) : null,
+      el("small", { textContent: `Respondeu em ${new Date(r.created_at).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" })}` })
+    ),
+    botao("Excluir", async () => {
+      if (!confirm(`Excluir a resposta de ${r.nome}?`)) return;
+      await supabase.from("rsvps").delete().eq("id", r.id);
+      carregaRsvp();
+    }, "sec")
+  );
 
+function desenhaRsvp() {
+  const data = rsvpsCache;
   const confirmados = data.filter((r) => r.vai);
   const pessoas = confirmados.reduce((n, r) => n + 1 + r.acompanhantes.length, 0);
   $("resumoRsvp").replaceChildren(
@@ -384,25 +397,28 @@ async function carregaRsvp() {
     el("div", {}, el("strong", { textContent: String(confirmados.length) }), "respostas “vou”"),
     el("div", {}, el("strong", { textContent: String(data.length - confirmados.length) }), "não vão")
   );
-
-  $("listaRsvp").replaceChildren(
-    ...ordena(data, (r) => r.nome).map((r) =>
-      el("li", {},
-        el("div", {},
-          el("strong", { textContent: `${r.vai ? "✅" : "❌"} ${r.nome}` }),
-          r.acompanhantes.length ? el("p", { textContent: `Acompanhantes: ${r.acompanhantes.join(", ")}` }) : null,
-          r.restricao ? el("p", { textContent: `Restrição: ${r.restricao}` }) : null,
-          el("small", { textContent: dataBR(r.created_at) })
-        ),
-        botao("Excluir", async () => {
-          if (!confirm(`Excluir a resposta de ${r.nome}?`)) return;
-          await supabase.from("rsvps").delete().eq("id", r.id);
-          carregaRsvp();
-        }, "sec")
-      )
-    )
-  );
+  const q = rsvpBusca.toLowerCase();
+  const passa = (r) => !q || [r.nome, ...r.acompanhantes].some((n) => n.toLowerCase().includes(q));
+  const vao = ordena(confirmados.filter(passa), (r) => r.nome);
+  const nao = ordena(data.filter((r) => !r.vai && passa(r)), (r) => r.nome);
+  const vazio = (t) => [el("li", {}, el("div", { textContent: t }))];
+  $("listaRsvp").replaceChildren(...(vao.length ? vao.map(linhaRsvp) : vazio(q ? "Ninguém com esse nome." : "Ainda ninguém confirmou.")));
+  $("listaRsvpNao").replaceChildren(...(nao.length ? nao.map(linhaRsvp) : vazio("Ninguém por aqui.")));
+  $("rsvpTituloVao").textContent = `Confirmaram presença (${vao.length})`;
+  $("rsvpTituloNaoVao").textContent = `Não vão (${nao.length})`;
 }
+
+async function carregaRsvp() {
+  const { data, error } = await supabase.from("rsvps").select("*").order("created_at", { ascending: false });
+  if (error) return;
+  rsvpsCache = data;
+  desenhaRsvp();
+  $("rsvpAtualizado").textContent = `Atualizado às ${new Date().toLocaleTimeString("pt-BR", { timeStyle: "short" })}. A lista se atualiza sozinha a cada 30 segundos.`;
+}
+$("rsvpBusca").addEventListener("input", (e) => { rsvpBusca = e.target.value.trim(); desenhaRsvp(); });
+$("rsvpAtualizar").addEventListener("click", carregaRsvp);
+// Novas confirmações aparecem sozinhas enquanto a aba está aberta
+setInterval(() => { if (!$("aba-rsvp").hidden && !document.hidden) carregaRsvp(); }, 30000);
 
 // Texto vindo de convidados pode começar com = + - @ (fórmula no Excel): neutraliza
 const celulaCsv = (v) => {
