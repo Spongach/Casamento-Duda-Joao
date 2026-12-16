@@ -132,6 +132,21 @@ drop policy if exists "admins excluem rsvp" on rsvps;
 create policy "admins excluem rsvp" on rsvps
   for delete using (is_admin());
 
+-- Acompanhantes: só aceita uma lista de nomes (texto de 1 a 100 letras).
+-- Sem isso, alguém mal-intencionado poderia mandar números, objetos ou textos
+-- gigantes direto pela API e travar a aba de confirmações do painel.
+create or replace function acompanhantes_ok(a jsonb) returns boolean
+language sql immutable set search_path = public as $$
+  select jsonb_typeof(a) = 'array'
+     and jsonb_array_length(a) <= 10
+     and not exists (
+       select 1 from jsonb_array_elements(a) e
+       where jsonb_typeof(e) <> 'string' or char_length(e #>> '{}') not between 1 and 100
+     )
+$$;
+alter table rsvps drop constraint if exists rsvps_acompanhantes_validos;
+alter table rsvps add constraint rsvps_acompanhantes_validos check (acompanhantes_ok(acompanhantes));
+
 -- ============ RECADOS (entram pendentes; só aprovados aparecem) ============
 create table if not exists recados (
   id uuid primary key default gen_random_uuid(),
@@ -153,6 +168,27 @@ create policy "admins aprovam recados" on recados
 drop policy if exists "admins excluem recados" on recados;
 create policy "admins excluem recados" on recados
   for delete using (is_admin());
+
+-- ============ FREIO ANTI-ROBÔ (RSVP e recados) ============
+-- Qualquer visitante pode enviar RSVP e recado (é o certo). Pra um robô não
+-- conseguir encher o banco, cada tabela aceita no máximo 30 envios por minuto,
+-- somando todo mundo. Convidado de verdade nunca chega perto disso.
+create or replace function freio_envios() returns trigger
+language plpgsql security definer set search_path = public as $$
+declare n int;
+begin
+  new.created_at := now(); -- o visitante não escolhe a data do envio
+  execute format('select count(*) from %I where created_at > now() - interval ''1 minute''', tg_table_name) into n;
+  if n >= 30 then
+    raise exception 'Muitos envios agora. Tente de novo em um minuto.';
+  end if;
+  return new;
+end
+$$;
+drop trigger if exists freio_rsvps on rsvps;
+create trigger freio_rsvps before insert on rsvps for each row execute function freio_envios();
+drop trigger if exists freio_recados on recados;
+create trigger freio_recados before insert on recados for each row execute function freio_envios();
 
 -- ============ ACHADOS E PERDIDOS ============
 create table if not exists achados (

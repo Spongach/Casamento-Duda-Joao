@@ -146,5 +146,9 @@ Esta versão adiciona as tabelas `convidados` e `cortejo_criancas` (lista de con
 - Padrinhos só leem as orientações publicadas e o próprio perfil; não leem RSVP, ideias nem nada dos noivos.
 - Ninguém altera `perfis` pelo navegador: só o SQL Editor e a função `gerir-usuarios`, que confere no servidor
   se quem chama é do casal e só mexe em padrinhos (nunca nos noivos).
+- RSVP e recados: o banco só aceita acompanhantes como lista de nomes (até 10, até 100 letras cada), ignora a data
+  enviada pelo visitante e trava acima de 30 envios por minuto (freio anti-robô).
+- O `PLANILHA_URL` fica no `config.js`, que é público. Deixe a planilha no Google com acesso **Restrito**
+  (só os e-mails dos noivos), nunca "qualquer pessoa com o link".
 - A anon key no front é pública por design. A chave de administrador (service role) nunca vai pro front nem pro repositório.
 - Em computador compartilhado, use "Sair": o navegador guarda uma sessão por vez (padrinho e noivos não ficam logados juntos).
