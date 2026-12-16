@@ -18,11 +18,11 @@ export const CONTENT = {
   textoAgradecimento: "[TEXTO DE AGRADECIMENTO PÓS-CASAMENTO]",
 
   local: {
-    nome: "[NOME DO LOCAL]",
-    endereco: "[ENDEREÇO COMPLETO]",
+    nome: "Recanto dos Anjos",
+    endereco: "Av. A - Chácara de Recreio Mansões do Planalto, Anápolis - GO, 75073-000",
     foto: "assets/local.jpg",
-    mapsUrl: "[LINK_GOOGLE_MAPS]",
-    wazeUrl: "[LINK_WAZE]",
+    mapsUrl: "https://maps.app.goo.gl/7MW7V4hc71U9BN9n8",
+    wazeUrl: "https://waze.com/ul?q=Recanto%20dos%20Anjos%2C%20Mans%C3%B5es%20do%20Planalto%2C%20An%C3%A1polis%20-%20GO&navigate=yes",
     aviso:
       "Nossa cerimônia será realizada ao ar livre, diretamente sobre o gramado, seguida pela recepção em salão com piso de mármore. Para que você aproveite cada momento com total conforto, sugerimos evitar saltos muito finos. Saltos bloco, anabelas ou sapatos baixos são ótimas escolhas!",
   },
@@ -30,7 +30,7 @@ export const CONTENT = {
   // Caixinhas clicáveis da página principal. "fases" controla quando aparecem.
   // "icone" é o nome de um desenho de js/icones.js: local, convite, presente, traje, camera, cidade, carta, fotos, lupa.
   caixinhas: [
-    { icone: "local", titulo: "Local", texto: "Como chegar", url: "[LINK_GOOGLE_MAPS]", fases: ["antes"] },
+    { icone: "local", titulo: "Local", texto: "Como chegar", url: "https://maps.app.goo.gl/7MW7V4hc71U9BN9n8", fases: ["antes"] },
     { icone: "convite", titulo: "Confirmar presença", texto: "Responda até 10/09", url: "rsvp.html", fases: ["antes"] },
     { icone: "presente", titulo: "Lista de presentes", texto: "Sugestões de presentes", url: "presentes.html", fases: ["antes"] },
     { icone: "traje", titulo: "Traje", texto: "Veja o que vestir", url: "#traje", fases: ["antes"] },
