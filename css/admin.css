@@ -115,3 +115,8 @@ label.check input { width: auto; }
 #telaPainel .lista li, #telaPainel .resumo div, #telaPainel .cartao-planilha, #telaPainel details.conta {
   border: 1px solid rgba(192, 138, 144, .55);
 }
+
+/* Avisos por e-mail */
+#avMsg, #avTesteMsg { min-height: 1.2em; }
+.aviso-teste { margin-top: 1.5rem; }
+#aba-avisos input[type="checkbox"] { accent-color: var(--bordo, #6b1622); }
