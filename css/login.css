@@ -1,0 +1,170 @@
+/* ============================================================
+   Tela de login das áreas restritas (noivos e padrinhos)
+   Fundo bordô com ramos florais nos cantos + cartão creme emoldurado.
+   Ornamentos em /assets/ornamentos/*.svg
+   ============================================================ */
+.login {
+  --login-fundo: #6b1622;
+  --login-creme: #f8f1e3;
+  --login-ouro: #b9975b;
+  --login-canto: clamp(130px, 28vw, 380px);
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 2.5rem 1rem;
+  overflow: hidden;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(140, 30, 45, .55), transparent 65%),
+    radial-gradient(ellipse at 15% 85%, rgba(40, 5, 12, .35), transparent 55%),
+    radial-gradient(ellipse at 85% 10%, rgba(40, 5, 12, .3), transparent 50%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    var(--login-fundo);
+}
+
+/* Ramos florais nos 4 cantos da página */
+.login__canto {
+  position: absolute;
+  width: var(--login-canto);
+  aspect-ratio: 1;
+  background: url("../assets/ornamentos/canto.svg") no-repeat center / contain;
+  pointer-events: none;
+}
+.login__canto--se { top: 0; left: 0; }
+.login__canto--sd { top: 0; right: 0; transform: scaleX(-1); }
+.login__canto--ie { bottom: 0; left: 0; transform: scaleY(-1); }
+.login__canto--id { bottom: 0; right: 0; transform: scale(-1, -1); }
+
+/* Cartão creme com moldura dupla */
+.login__cartao {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 560px);
+  padding: clamp(2.5rem, 7vw, 3.25rem) clamp(2rem, 9vw, 4.5rem) clamp(2.25rem, 6vw, 3rem);
+  background:
+    radial-gradient(ellipse at center, #fffaf0 0%, var(--login-creme) 60%, #f1e6d0 100%);
+  border: 1px solid var(--login-ouro);
+  outline: 1px solid rgba(185, 151, 91, .55);
+  outline-offset: -9px;
+  box-shadow:
+    0 0 0 5px var(--login-creme),
+    0 0 0 6px rgba(185, 151, 91, .8),
+    0 18px 50px rgba(20, 0, 5, .45);
+}
+
+/* Volutas nos cantos do cartão */
+.login__voluta {
+  position: absolute;
+  width: clamp(54px, 14vw, 84px);
+  aspect-ratio: 1;
+  background: url("../assets/ornamentos/voluta.svg") no-repeat center / contain;
+  pointer-events: none;
+}
+.login__voluta--se { top: 4px; left: 4px; }
+.login__voluta--sd { top: 4px; right: 4px; transform: scaleX(-1); }
+.login__voluta--ie { bottom: 4px; left: 4px; transform: scaleY(-1); }
+.login__voluta--id { bottom: 4px; right: 4px; transform: scale(-1, -1); }
+
+/* Ramos de folhas que abraçam as laterais do cartão */
+.login__folha {
+  position: absolute;
+  top: 50%;
+  width: 56px;
+  height: 82%;
+  background: url("../assets/ornamentos/folha-lateral.svg") no-repeat center / 100% 100%;
+  pointer-events: none;
+  opacity: .8;
+}
+.login__folha--e { left: -30px; transform: translateY(-50%); }
+.login__folha--d { right: -30px; transform: translateY(-50%) scaleX(-1); }
+
+/* Título */
+.login__arabesco { width: min(170px, 60%); height: auto; margin: 0 auto; opacity: .9; }
+.login__arabesco--baixo { transform: scaleY(-1); }
+.login h1 {
+  font-family: var(--fonte-menu);
+  font-weight: 400;
+  font-size: clamp(1.7rem, 7vw, 2.4rem);
+  line-height: 1.15;
+  letter-spacing: .03em;
+  color: var(--marsala);
+  margin: .5rem 0 .2rem;
+}
+.login__sub {
+  font-style: italic;
+  color: #7a5a3c;
+  font-size: 1.05rem;
+  margin-bottom: .55rem;
+}
+.login__intro { font-size: .98rem; color: #5a4030; margin: .9rem auto 0; max-width: 30ch; }
+
+/* Formulário */
+.login form {
+  display: grid;
+  gap: .8rem;
+  margin: 1.6rem auto 0;
+  max-width: 320px;
+  text-align: left;
+}
+.login input {
+  width: 100%;
+  font-size: 1.02rem;
+  padding: .7rem .9rem;
+  background: #fffcf5;
+  border: 1px solid #d4bf95;
+  border-radius: 6px;
+  box-shadow: inset 0 1px 2px rgba(45, 24, 16, .06);
+  transition: border-color .15s, box-shadow .15s;
+}
+.login input::placeholder { color: #8b7560; }
+.login input:focus {
+  outline: none;
+  border-color: var(--login-ouro);
+  box-shadow: 0 0 0 3px rgba(185, 151, 91, .25);
+}
+.login button[type="submit"] {
+  margin-top: .2rem;
+  padding: .75rem 1rem;
+  font-size: .9rem;
+  letter-spacing: .14em;
+  color: #f8ecd9;
+  background: linear-gradient(#7c1630, var(--marsala));
+  border: 1px solid #3f0814;
+  border-radius: 6px;
+  outline: 1px solid rgba(232, 200, 160, .55);
+  outline-offset: -5px;
+  box-shadow: 0 3px 8px rgba(70, 10, 20, .3);
+  transition: filter .15s, transform .15s;
+}
+.login button[type="submit"]:hover { filter: brightness(1.12); background: linear-gradient(#7c1630, var(--marsala)); }
+.login button[type="submit"]:active { transform: translateY(1px); }
+.login .erro { text-align: center; font-size: .95rem; margin: 0; }
+
+/* Botão "Voltar ao site" em forma de etiqueta */
+.login .voltar { margin-top: 1.1rem; }
+.login .voltar a {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .35rem 1.3rem;
+  font-size: .98rem;
+  color: #5a4030;
+  text-decoration: none;
+  border: 1px solid #d4bf95;
+  border-radius: 999px;
+  outline: 1px solid rgba(212, 191, 149, .6);
+  outline-offset: 3px;
+  transition: background .15s, color .15s;
+}
+.login .voltar a:hover { background: rgba(185, 151, 91, .14); color: var(--marsala); }
+
+/* Celular: cartão ocupa a largura e as folhas laterais encostam na borda */
+@media (max-width: 560px) {
+  .login { padding: 4.5rem .9rem; }
+  .login__folha { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .login * { transition: none !important; }
+}

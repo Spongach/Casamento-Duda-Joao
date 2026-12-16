@@ -24,7 +24,7 @@ async function carregaOrientacoes() {
     $("orientacoesStatus").textContent = "Não foi possível carregar as orientações agora. Tente recarregar a página.";
     return;
   }
-  $("orientacoesStatus").textContent = data.length ? "" : "Em breve os noivos vão colocar as orientações aqui. 💛";
+  $("orientacoesStatus").textContent = data.length ? "" : "Em breve os noivos vão colocar as orientações aqui.";
   $("listaOrientacoes").replaceChildren(
     ...data.map((o) =>
       el("li", {},

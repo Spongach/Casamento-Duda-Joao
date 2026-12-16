@@ -90,7 +90,7 @@ export function iniciaTrocaSenha() {
         : "Não foi possível trocar a senha. Saia, entre de novo e tente outra vez.");
     }
     form.reset();
-    msg("Senha alterada! 💛", true);
+    msg("Senha alterada!", true);
   });
 }
 

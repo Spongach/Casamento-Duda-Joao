@@ -113,7 +113,7 @@ function kpis(fs, ps) {
     tile("Contratado", reais(contratado), `${fs.length} fornecedor${fs.length === 1 ? "" : "es"}`),
     tile("Já pago", reais(pago), contratado ? `${pct}% do contratado` : ""),
     tile("Falta pagar", reais(contratado - pago), semParcelas ? `${reais(semParcelas)} ainda sem parcelas` : "tudo parcelado"),
-    tile("Atrasado", (atrasado ? "⚠ " : "") + reais(atrasado), atrasado ? "parcelas vencidas" : "nada atrasado", atrasado ? "fin-kpi--alerta" : ""),
+    tile("Atrasado", reais(atrasado), atrasado ? "parcelas vencidas" : "nada atrasado", atrasado ? "fin-kpi--alerta" : ""),
     tile(E.orcamento ? (saldo >= 0 ? "Sobra do orçamento" : "Estourou o orçamento") : "Orçamento", E.orcamento ? reais(Math.abs(saldo)) : "defina acima", E.orcamento ? `de ${reais(E.orcamento)} previstos` : "", saldo < 0 ? "fin-kpi--alerta" : "")
   );
   void aPagar;
@@ -211,7 +211,7 @@ function listaParcelas(ps) {
         el("small", { textContent: `${dataBR(p.vencimento)} · ${reais(p.valor)} ` }), chipStatus(p)),
       el("div", { className: "acoes" },
         el("button", { type: "button", className: p.pago ? "sec" : "ok", textContent: p.pago ? "Desfazer" : "Marcar pago", onclick: () => marcaPago(p, !p.pago) })))
-  ) : [el("li", {}, el("div", { textContent: E.mes ? "Sem parcelas neste mês." : "Nada pendente. 🎉" }))]));
+  ) : [el("li", {}, el("div", { textContent: E.mes ? "Sem parcelas neste mês." : "Nada pendente." }))]));
 }
 
 function listaFornecedores(fs) {
@@ -225,7 +225,7 @@ function listaFornecedores(fs) {
         el("strong", { textContent: f.nome }), " ", el("span", { className: "badge inativo", textContent: f.categoria }), el("br"),
         el("small", { textContent: `${reais(pago)} pagos de ${reais(f.valor_total)}` }),
         el("div", { className: "fin-prog", role: "img", "aria-label": `${Math.round(pct)}% pago` }, el("span", { style: `width:${pct}%` })),
-        f.contato ? el("small", { textContent: `📞 ${f.contato}` }) : null,
+        f.contato ? el("small", { textContent: `Contato: ${f.contato}` }) : null,
         f.observacao ? el("p", { className: "texto-pre", textContent: f.observacao }) : null,
         el("details", { className: "fin-parc" },
           el("summary", { textContent: `Parcelas (${ps.length})` }),
