@@ -9,7 +9,8 @@ if (iniciaPagina("guia")) {
   const G = CONTENT.guia;
   cabecalho(G.titulo, G.intro);
   $("categorias").replaceChildren(
-    ...G.categorias.map((c) =>
+    // Categoria só com exemplos [COLCHETES] fica escondida até ser preenchida
+    ...G.categorias.filter((c) => c.itens.some((i) => !String(i.nome).startsWith("["))).map((c) =>
       el("section", { className: "grupo" },
         el("h2", { textContent: c.titulo }),
         el("div", { className: "caixinhas" },

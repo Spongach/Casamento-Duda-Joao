@@ -13,8 +13,9 @@ export const CONTENT = {
   frase:
     "“Para que todos vejam, e saibam, e considerem, e juntamente entendam que a mão do SENHOR fez isso, e o Santo de Israel o criou.”",
   fraseReferencia: "Isaías 41:20", // aparece em uma linha menor, logo abaixo do versículo ("" = não mostra)
+  // Cada \n é uma quebra de linha; \n\n deixa uma linha em branco entre as partes
   textoBoasVindas:
-    "Maria Eduarda e João Vitor, juntamente com seus pais, têm a honra de te convidar para seu casamento, onde será celebrado o amor e as misericórdias do Senhor.",
+    "João Vitor Sponchiado & Maria Eduarda de Oliveira\njuntamente com seus pais, têm a honra e a alegria de convidá-los para a celebração de seu casamento,\n\nem que serão celebrados o amor e as misericórdias do Senhor.",
   textoAgradecimento: "[TEXTO DE AGRADECIMENTO PÓS-CASAMENTO]",
 
   // Botão "Adicionar à agenda" (logo abaixo da data, na capa).
@@ -212,9 +213,17 @@ export const CONTENT = {
           {
             nome: "La Trattoria Di Lana",
             busca: "La Trattoria Di Lana Anápolis",
-            descricao: "",
+            descricao: "Literalmente na mesma quadra da casa da noiva. Se não chamar pra jantar é sacanagem...",
             foto: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTC-tO-jGoWaD4ivKJp_h2n4ldwQZZ1Jqwr9WS8ikmxHA&s=10",
             instagram: "https://www.instagram.com/latrattoriadilana/",
+            url: "",
+          },
+          {
+            nome: "Mr Paulo",
+            busca: "Mr Paulo Lanches Anápolis",
+            descricao: "Nosso podrão favorito!! The besttt",
+            foto: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT5sVTsdqf7Rm5chViTSkqy703lejFtCNnQq9AhOHTD60GtpxLzj1WMRSg&s=10",
+            instagram: "https://www.instagram.com/mrpaulo.lanches/",
             url: "",
           },
         ],
@@ -224,8 +233,25 @@ export const CONTENT = {
         itens: [{ nome: "[PONTO TURÍSTICO]", descricao: "[DESCRIÇÃO CURTA]", url: "[LINK_GOOGLE_MAPS]" }],
       },
       {
-        titulo: "Beleza (pra se arrumar)",
-        itens: [{ nome: "[SALÃO OFICIAL]", descricao: "[DESCRIÇÃO CURTA]", url: "[LINK_GOOGLE_MAPS]" }],
+        titulo: "Beleza",
+        itens: [
+          {
+            nome: "Letícia Miranda",
+            busca: "Letícia Miranda Nails Anápolis",
+            descricao: "A manicure da noiva.",
+            foto: "", // [FALTA A FOTO] link de post do Instagram não serve: precisa do arquivo da imagem
+            instagram: "https://www.instagram.com/leticiamirandhanails/",
+            url: "",
+          },
+          {
+            nome: "Fast Escova",
+            busca: "Fast Escova Anápolis",
+            descricao: "",
+            foto: "https://mapadasfranquias.com.br/wp-content/uploads/2021/06/fastescovafachada3-1200x907.jpg",
+            instagram: "https://www.instagram.com/fastescova.anapolis/",
+            url: "",
+          },
+        ],
       },
     ],
   },

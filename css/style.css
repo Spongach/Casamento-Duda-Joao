@@ -29,9 +29,9 @@
   --sombra: 0 2px 12px rgba(45,24,16,.10);
   /* Fontes escolhidas pelos noivos: títulos Awesome Lathusca, subtítulos Amoresa, texto Montserrat.
      Arquivos em assets/fontes/ (veja o @font-face no topo e o LEIA-ME de lá).
-     A Lathusca que temos é DEMO (sem acentos, "&" etc.), então ainda não está no repositório:
-     até chegar a versão completa, os títulos usam a Cinzel Decorative. */
-  --fonte-titulo: "Awesome Lathusca", "Cinzel Decorative", Georgia, serif;
+     A Lathusca que temos é DEMO: os caracteres que vinham com carimbo (acentos, "&", ":"...)
+     foram tirados do arquivo, então só eles aparecem na Cinzel (reserva bem parecida). */
+  --fonte-titulo: "Awesome Lathusca", "Cinzel", Georgia, serif;
   --fonte-subtitulo: "Amoresa", cursive;
   --fonte-menu: "Montserrat", Arial, sans-serif;
   --fonte-corpo: "Montserrat", Arial, sans-serif;
