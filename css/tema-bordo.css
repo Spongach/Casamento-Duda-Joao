@@ -72,6 +72,7 @@ body.tema-bordo {
   justify-content: center;
   width: min(940px, 100%);
   aspect-ratio: 1200 / 205;
+  gap: .4em;
   margin: 0 auto;
   padding: 0 0 2.2%;
   font-family: var(--fonte-menu);
@@ -82,17 +83,23 @@ body.tema-bordo {
   color: #f3dcd2;
   background: url("../assets/ornamentos/ornamento-titulo.webp") no-repeat center / contain;
 }
-/* Celular: o vão fica pequeno demais, então o ornamento vai embaixo do texto */
+/* Celular: o ornamento fica mais largo que a tela (as pontas saem pelas
+   laterais) pra o vão do meio caber o título em duas linhas */
 @media (max-width: 760px) {
+  .contagem { overflow: hidden; }
   .contagem__titulo {
-    display: block;
-    aspect-ratio: auto;
-    width: 100%;
-    padding: 0 0 clamp(64px, 17vw, 120px);
-    font-size: clamp(1.05rem, 4.6vw, 1.35rem);
-    background-position: center bottom;
-    background-size: 100% auto;
+    width: 150vw;
+    max-width: none;
+    margin-left: 50%;
+    transform: translateX(-50%);
+    padding: 0 0 2.4%;
+    white-space: normal;
+    max-inline-size: none;
+    font-size: clamp(.78rem, 3.5vw, 1.1rem);
+    line-height: 1.25;
+    letter-spacing: .08em;
   }
+  .contagem__titulo { flex-direction: column; gap: 0; }
 }
 .contagem__titulo::after { display: none; }
 .tema-bordo .contador { gap: clamp(.5rem, 2.5vw, 1.75rem); margin-top: 1.25rem; flex-wrap: nowrap; }
@@ -284,12 +291,28 @@ body.tema-bordo {
 }
 .agenda > summary::-webkit-details-marker { display: none; }
 .agenda__icone { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
-.agenda[open] > summary { background: var(--marsala); color: #f3ead6; }
+.agenda[open] > summary {
+  color: #f8ecd9;
+  border-image: url("../assets/ornamentos/botao-bordo.webp") 46 200 fill / 15px 66px stretch;
+}
+.agenda > summary, .agenda__opcoes .botao { white-space: nowrap; }
 .agenda__opcoes {
   display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem;
   margin-top: .8rem;
 }
-.agenda__opcoes .botao { min-width: 13rem; text-align: center; }
+.agenda__opcoes .botao { min-width: 12rem; text-align: center; }
+@media (max-width: 480px) {
+  .tema-bordo .agenda > summary.botao,
+  .tema-bordo .agenda .agenda__opcoes .botao.sec {
+    font-size: .74rem;
+    letter-spacing: .04em;
+    padding-inline: .15rem;
+    border-width: 11px 36px;
+    border-image-width: 11px 36px;
+  }
+  .agenda__opcoes { flex-direction: column; align-items: center; }
+  .tema-bordo .agenda .agenda__opcoes .botao.sec { min-width: 0; }
+}
 
 /* ---------- Mensagem de RSVP encerrado e página 404 ---------- */
 .aviso-carinho { text-align: center; max-width: 560px; margin: .5rem auto 0; }
