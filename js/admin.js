@@ -4,6 +4,7 @@ import { $, el, ordena } from "./site.js";
 import { iniciaFinanceiro, carregaFinanceiro } from "./financeiro.js";
 import { iniciaConvidados, carregaConvidados, atualizaRsvpsConvidados } from "./convidados.js";
 import { iniciaGaleria, carregaGaleria } from "./galeria-admin.js";
+import { iniciaAvisos, carregaAvisos } from "./avisos-admin.js";
 import { iniciaAcesso, iniciaTrocaSenha, geraSenha } from "./auth.js";
 import { iniciaQrCode } from "./qrcode-admin.js";
 
@@ -21,7 +22,7 @@ iniciaAcesso({
     $("linkPadrinhos").textContent = new URL("../padrinhos/", location.href).href;
     await Promise.all([
       carregaPadrinhos(), carregaOrientacoes(), carregaIdeias(), carregaPresentes(),
-      carregaRsvp(), carregaRecados(), carregaAchados(), carregaFinanceiro(), carregaConvidados(), carregaGaleria(),
+      carregaRsvp(), carregaRecados(), carregaAchados(), carregaFinanceiro(), carregaConvidados(), carregaGaleria(), carregaAvisos(),
     ]);
   },
 });
@@ -30,6 +31,7 @@ iniciaFinanceiro();
 iniciaConvidados();
 iniciaGaleria();
 iniciaQrCode();
+iniciaAvisos();
 
 // ---------- Abas ----------
 document.querySelectorAll(".abas button").forEach((b) =>

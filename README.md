@@ -36,6 +36,7 @@ js/qrcode-admin.js  aba "QR Code" do painel (cartão do convite + PNG/SVG pra gr
 js/vendor/qrcode.mjs gerador de QR Code (qrcode-generator, licença MIT), sem depender de CDN
 supabase/schema.sql tabelas + segurança (RLS) — pode rodar quantas vezes quiser
 supabase/functions/gerir-usuarios/index.ts   função de servidor que cria/gerencia padrinhos
+supabase/functions/avisar-noivos/index.ts    função de servidor que manda e-mail aos noivos (RSVP e recados)
 assets/             fotos (local.jpg, homenagens/...)
 ```
 
@@ -99,6 +100,30 @@ logins mostram "Preencha SUPABASE_URL e SUPABASE_ANON_KEY em config.js".
      ```
 7. **Project Settings > API**: copiar URL e anon key para `config.js`. Colocar o link da planilha em `PLANILHA_URL`.
 8. Testar: http://localhost:8000/admin/ (noivos) e http://localhost:8000/padrinhos/ (padrinhos).
+9. **Avisos por e-mail** (opcional): veja a seção "Avisos por e-mail" abaixo.
+
+## Avisos por e-mail
+
+A cada RSVP e a cada recado novo no mural, os noivos recebem um e-mail no estilo do site.
+Como funciona: o banco (gatilhos `avisar_noivos_*` do `schema.sql`) chama a Edge Function `avisar-noivos`,
+que busca a resposta no banco e envia pelo **Brevo** (grátis, 300 e-mails/dia, não precisa de domínio próprio).
+Quem recebe é cadastrado no painel, aba **Avisos** (os e-mails ficam só no banco, nunca no repositório).
+
+1. Criar conta grátis em brevo.com. Em **Senders, Domains & Dedicated IPs > Senders**, adicionar o e-mail
+   que vai aparecer como remetente e confirmar o código que chega nele.
+2. No Brevo, **SMTP & API > API Keys > Generate a new API key**. Copiar a chave.
+3. No Supabase, **Edge Functions > Secrets**, criar:
+   - `BREVO_API_KEY` = a chave do passo 2
+   - `EMAIL_REMETENTE` = o e-mail confirmado no passo 1
+4. **Edge Functions > Deploy a new function > Via Editor**, nome exato `avisar-noivos`, colar
+   `supabase/functions/avisar-noivos/index.ts` e publicar. Depois, nos detalhes da função,
+   **desligar "Verify JWT"** (quem chama é o próprio banco, sem login; a função se protege sozinha:
+   só avisa de respostas reais criadas há menos de 15 minutos, uma vez cada).
+5. Rodar o `schema.sql` de novo (cria as tabelas `avisos_emails`/`avisos_enviados` e os gatilhos).
+6. Painel > **Avisos**: cadastrar os e-mails e clicar em **Enviar e-mail de teste**.
+
+Se o aviso falhar, a confirmação do convidado é salva normalmente. Erros aparecem em
+**Edge Functions > avisar-noivos > Logs**.
 
 ## Fluxos
 
@@ -143,7 +168,7 @@ Menu, linha do tempo e seções da galeria seguem a ordem lógica de propósito.
 ## Atualizou o código? Rode o schema de novo
 
 Sempre que o `supabase/schema.sql` mudar, cole ele inteiro no SQL Editor e rode (é seguro repetir).
-Esta versão adiciona as tabelas `convidados` e `cortejo_criancas` (lista de convidados e daminhas/pajens).
+Esta versão adiciona as tabelas `avisos_emails` e `avisos_enviados` e os gatilhos de aviso por e-mail.
 
 ## Segurança
 
@@ -157,4 +182,5 @@ Esta versão adiciona as tabelas `convidados` e `cortejo_criancas` (lista de con
 - O `PLANILHA_URL` fica no `config.js`, que é público. Deixe a planilha no Google com acesso **Restrito**
   (só os e-mails dos noivos), nunca "qualquer pessoa com o link".
 - A anon key no front é pública por design. A chave de administrador (service role) nunca vai pro front nem pro repositório.
+- Os e-mails que recebem avisos ficam só na tabela `avisos_emails` (só o casal lê). A chave do Brevo fica nos Secrets do Supabase.
 - Em computador compartilhado, use "Sair": o navegador guarda uma sessão por vez (padrinho e noivos não ficam logados juntos).

@@ -65,6 +65,7 @@
         <button data-aba="financeiro">Financeiro</button>
         <button data-aba="planilha">Planilha</button>
         <button data-aba="qrcode">QR Code</button>
+        <button data-aba="avisos">Avisos</button>
         <button data-aba="conta">Minha conta</button>
       </nav>
       <button id="btnSair" class="sec">Sair</button>
@@ -443,6 +444,26 @@
           </figure>
         </div>
         <p class="dica qr-aviso">Antes de mandar imprimir, testem com a câmera de dois celulares diferentes. No papel, deixem o QR Code com pelo menos 2,5 cm de lado.</p>
+      </section>
+
+      <!-- Avisos por e-mail (novo RSVP e novo recado) -->
+      <section id="aba-avisos" class="aba" hidden>
+        <h2>Avisos por e-mail</h2>
+        <p class="dica">Quem estiver aqui recebe um e-mail a cada confirmação de presença e a cada recado novo no mural. Os e-mails ficam guardados só no banco, nunca no site.</p>
+        <form id="formAviso" class="form">
+          <input id="avNome" placeholder="Nome (ex: Maria)" required maxlength="80" autocomplete="off">
+          <input id="avEmail" type="email" placeholder="E-mail que vai receber os avisos" required maxlength="254" autocomplete="off">
+          <label class="check"><input type="checkbox" id="avRsvp" checked> Avisar quando alguém responder o RSVP</label>
+          <label class="check"><input type="checkbox" id="avRecados" checked> Avisar quando chegar recado no mural</label>
+          <button type="submit">Cadastrar e-mail</button>
+          <p id="avMsg" role="alert"></p>
+        </form>
+        <h3>Quem recebe</h3>
+        <ul id="listaAvisos" class="lista"></ul>
+        <div class="linha-acoes aviso-teste">
+          <button type="button" id="btnTesteAviso" class="sec">Enviar e-mail de teste</button>
+          <span id="avTesteMsg" role="status"></span>
+        </div>
       </section>
 
       <!-- Minha conta -->

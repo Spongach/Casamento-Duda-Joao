@@ -376,3 +376,60 @@ create policy "casal troca fotos da galeria" on storage.objects
 drop policy if exists "casal apaga fotos da galeria" on storage.objects;
 create policy "casal apaga fotos da galeria" on storage.objects
   for delete to authenticated using (bucket_id = 'galeria' and public.is_admin());
+
+-- ============ AVISOS POR E-MAIL (novo RSVP e novo recado) ============
+-- Os e-mails que recebem os avisos ficam SÓ aqui no banco (o casal cadastra pelo
+-- painel, aba "Avisos"). Nunca no repositório, que é público.
+create table if not exists avisos_emails (
+  id uuid primary key default gen_random_uuid(),
+  nome text not null check (char_length(nome) between 1 and 80),
+  email text not null check (char_length(email) <= 254 and email ~ '^[^\s@]+@[^\s@]+\.[^\s@]+$'),
+  rsvp boolean not null default true,    -- avisar quando alguém responder o RSVP
+  recados boolean not null default true, -- avisar quando chegar recado no mural
+  ativo boolean not null default true,
+  created_at timestamptz not null default now()
+);
+create unique index if not exists avisos_emails_email_unico on avisos_emails (lower(email));
+alter table avisos_emails enable row level security;
+drop policy if exists "admins gerenciam avisos" on avisos_emails;
+create policy "admins gerenciam avisos" on avisos_emails
+  for all using (is_admin()) with check (is_admin());
+
+-- Controle interno da função: cada RSVP/recado gera no máximo 1 aviso.
+-- Sem policies: ninguém lê nem escreve pelo navegador, só a função no servidor.
+create table if not exists avisos_enviados (
+  tabela text not null check (tabela in ('rsvps', 'recados')),
+  registro_id uuid not null,
+  enviado_em timestamptz not null default now(),
+  primary key (tabela, registro_id)
+);
+alter table avisos_enviados enable row level security;
+
+-- pg_net: deixa o banco chamar um endereço da internet (a Edge Function).
+create extension if not exists pg_net with schema extensions;
+
+-- A cada RSVP ou recado novo, o banco chama a Edge Function "avisar-noivos",
+-- mandando só o nome da tabela e o id. A função busca o resto no servidor.
+-- Se o aviso falhar por qualquer motivo, a confirmação/recado do convidado
+-- é salva normalmente (o aviso nunca atrapalha o convidado).
+-- Usando este schema em outro projeto? Troque o endereço abaixo pelo do seu
+-- Supabase (o mesmo SUPABASE_URL do config.js) + /functions/v1/avisar-noivos.
+create or replace function avisar_noivos() returns trigger
+language plpgsql security definer set search_path = public, extensions as $$
+begin
+  begin
+    perform net.http_post(
+      url := 'https://hickhxkvtedgsfrpmviv.supabase.co/functions/v1/avisar-noivos',
+      body := jsonb_build_object('tabela', tg_table_name, 'id', new.id),
+      headers := '{"Content-Type": "application/json"}'::jsonb
+    );
+  exception when others then
+    raise warning 'avisar_noivos: %', sqlerrm;
+  end;
+  return new;
+end
+$$;
+drop trigger if exists avisar_noivos_rsvps on rsvps;
+create trigger avisar_noivos_rsvps after insert on rsvps for each row execute function avisar_noivos();
+drop trigger if exists avisar_noivos_recados on recados;
+create trigger avisar_noivos_recados after insert on recados for each row execute function avisar_noivos();
