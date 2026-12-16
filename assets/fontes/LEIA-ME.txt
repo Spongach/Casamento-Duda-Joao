@@ -1,11 +1,14 @@
-Fontes próprias do site (as do Google ficam no link de cada página).
+Fontes próprias do site (a Montserrat vem do Google Fonts, pelo link de cada página).
 
-Coloque aqui os arquivos com EXATAMENTE estes nomes (basta um formato de cada; .woff2 é o mais leve):
-  awesome-lathusca.woff2  (ou .otf / .ttf)   -> títulos
-  amoresa.woff2           (ou .otf / .ttf)   -> subtítulos
+  amoresa.woff2           -> subtítulos (Amoresa Regular, Andrey Sharonov)
+  awesome-lathusca.woff2  -> títulos (AINDA NÃO ESTÁ AQUI, ver abaixo)
 
-Enquanto os arquivos não estiverem aqui, o site usa reservas parecidas:
-  títulos: Cinzel Decorative | subtítulos: Great Vibes
-O texto corrido usa Montserrat (vem do Google Fonts, não precisa de arquivo).
+Amoresa: convertida de .otf para .woff2 (mais leve). Foram tiradas as ligaduras de
+"letra + número" (ex: h3, A3), que trocavam o número por um enfeite e sumiam com ele
+(o "15h30" virava "15h0"). As ligaduras entre letras (fi, or, br...) continuam.
 
-Atenção: o repositório é público. Só coloque aqui fontes cuja licença permita uso em site.
+Awesome Lathusca: o arquivo que temos é a versão DEMO ("Free for Personal Use Only"),
+e nela as letras acentuadas (Ã, É, Ç, Ó...), o "&" e o ":" aparecem como um
+carimbo "kk". Com ela, "Maria & João" ficaria quebrado. Quando tiver a versão
+completa (licença comprada), converta pra .woff2 com o nome awesome-lathusca.woff2
+e coloque aqui: o site passa a usar sozinho. Até lá, os títulos usam a Cinzel Decorative.

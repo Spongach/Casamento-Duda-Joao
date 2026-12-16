@@ -1,16 +1,12 @@
 /* ---------- Fontes próprias (arquivos em assets/fontes/) ---------- */
 @font-face {
   font-family: "Awesome Lathusca";
-  src: url("../assets/fontes/awesome-lathusca.woff2") format("woff2"),
-       url("../assets/fontes/awesome-lathusca.otf") format("opentype"),
-       url("../assets/fontes/awesome-lathusca.ttf") format("truetype");
+  src: url("../assets/fontes/awesome-lathusca.woff2") format("woff2");
   font-display: swap;
 }
 @font-face {
   font-family: "Amoresa";
-  src: url("../assets/fontes/amoresa.woff2") format("woff2"),
-       url("../assets/fontes/amoresa.otf") format("opentype"),
-       url("../assets/fontes/amoresa.ttf") format("truetype");
+  src: url("../assets/fontes/amoresa.woff2") format("woff2");
   font-display: swap;
 }
 
@@ -32,10 +28,11 @@
   --raio: 6px;
   --sombra: 0 2px 12px rgba(45,24,16,.10);
   /* Fontes escolhidas pelos noivos: títulos Awesome Lathusca, subtítulos Amoresa, texto Montserrat.
-     Lathusca e Amoresa ficam em assets/fontes/ (veja o @font-face abaixo). Enquanto os
-     arquivos não estiverem lá, o navegador usa as reservas parecidas do Google Fonts. */
+     Arquivos em assets/fontes/ (veja o @font-face no topo e o LEIA-ME de lá).
+     A Lathusca que temos é DEMO (sem acentos, "&" etc.), então ainda não está no repositório:
+     até chegar a versão completa, os títulos usam a Cinzel Decorative. */
   --fonte-titulo: "Awesome Lathusca", "Cinzel Decorative", Georgia, serif;
-  --fonte-subtitulo: "Amoresa", "Great Vibes", cursive;
+  --fonte-subtitulo: "Amoresa", cursive;
   --fonte-menu: "Montserrat", Arial, sans-serif;
   --fonte-corpo: "Montserrat", Arial, sans-serif;
 }
@@ -295,3 +292,15 @@ footer { border-top: 3px double var(--cor-borda); margin-top: 2rem; font-style: 
   letter-spacing: 0 !important;
 }
 #data { font-size: clamp(1.6rem, 4.5vw, 2.1rem); color: var(--marsala); line-height: 1.25; }
+
+/* ---------- Rodapé: versículo em Amoresa ---------- */
+footer .rodape__texto {
+  max-width: 760px; margin: 0 auto;
+  font-family: var(--fonte-subtitulo); font-style: normal;
+  font-size: clamp(1.35rem, 3.2vw, 1.7rem); line-height: 1.35;
+}
+footer .rodape__ref {
+  margin-top: .6rem;
+  font-family: var(--fonte-menu); font-style: normal;
+  font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; opacity: .85;
+}
