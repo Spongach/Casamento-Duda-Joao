@@ -11,19 +11,37 @@
   <link rel="icon" href="../assets/logo.jpg">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="../css/login.css">
   <link rel="stylesheet" href="../css/financeiro.css">
 </head>
 <body class="admin">
   <!-- Login -->
   <section id="telaLogin" class="login">
-    <h1>Área dos noivos</h1>
-    <form id="formLogin">
-      <input type="email" id="loginEmail" placeholder="E-mail" required autocomplete="username">
-      <input type="password" id="loginSenha" placeholder="Senha" required autocomplete="current-password">
-      <button type="submit">Entrar</button>
-      <p id="loginErro" class="erro" role="alert"></p>
-    </form>
-    <p class="voltar"><a href="../index.html">← Voltar ao site</a></p>
+    <span class="login__canto login__canto--se" aria-hidden="true"></span>
+    <span class="login__canto login__canto--sd" aria-hidden="true"></span>
+    <span class="login__canto login__canto--ie" aria-hidden="true"></span>
+    <span class="login__canto login__canto--id" aria-hidden="true"></span>
+    <div class="login__cartao">
+      <span class="login__voluta login__voluta--se" aria-hidden="true"></span>
+      <span class="login__voluta login__voluta--sd" aria-hidden="true"></span>
+      <span class="login__voluta login__voluta--ie" aria-hidden="true"></span>
+      <span class="login__voluta login__voluta--id" aria-hidden="true"></span>
+      <span class="login__folha login__folha--e" aria-hidden="true"></span>
+      <span class="login__folha login__folha--d" aria-hidden="true"></span>
+
+      <img class="login__arabesco" src="../assets/ornamentos/arabesco.svg" alt="">
+      <h1>Área dos noivos</h1>
+      <p class="login__sub">Duda &amp; João • 10.10.2027</p>
+      <img class="login__arabesco login__arabesco--baixo" src="../assets/ornamentos/arabesco.svg" alt="">
+
+      <form id="formLogin">
+        <input type="email" id="loginEmail" placeholder="E-mail" required autocomplete="username">
+        <input type="password" id="loginSenha" placeholder="Senha" required autocomplete="current-password">
+        <button type="submit">Entrar</button>
+        <p id="loginErro" class="erro" role="alert"></p>
+      </form>
+      <p class="voltar"><a href="../index.html"><span aria-hidden="true">←</span> Voltar ao site</a></p>
+    </div>
   </section>
 
   <!-- Painel -->
