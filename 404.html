@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <!-- O GitHub Pages mostra esta página em QUALQUER endereço que não existe,
+       inclusive dentro de pastas (ex.: /fotos/abc). O <base> abaixo faz os links,
+       imagens e estilos sempre apontarem pra raiz do site: no github.io a raiz é
+       /nome-do-repositorio/, num domínio próprio é só "/". -->
+  <script>
+    (function () {
+      var raiz = "/";
+      if (/\.github\.io$/.test(location.hostname)) raiz = "/" + (location.pathname.split("/")[1] || "") + "/";
+      document.write('<base href="' + raiz.replace(/[^\w\/.-]/g, "") + '">');
+    })();
+  </script>
+  <title>Página não encontrada</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icones-site/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/icones-site/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="theme-color" content="#6b1622">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/menu.css">
+  <link rel="stylesheet" href="css/tema-bordo.css">
+</head>
+<body class="tema-bordo">
+  <span class="tb-canto tb-canto--se" aria-hidden="true"></span>
+  <span class="tb-canto tb-canto--sd" aria-hidden="true"></span>
+  <span class="tb-canto tb-canto--ie" aria-hidden="true"></span>
+  <span class="tb-canto tb-canto--id" aria-hidden="true"></span>
+  <div id="nav"></div>
+  <main class="secao" id="conteudo">
+    <div class="aviso-carinho">
+      <img class="erro404__logo" src="assets/logo.jpg" alt="Monograma M e J dos noivos">
+      <h1 id="titulo" class="titulo-pagina"></h1>
+      <p id="texto"></p>
+      <p class="assinatura" id="assinatura"></p>
+      <div class="botoes">
+        <a class="botao" href="index.html">Voltar ao início</a>
+        <a class="botao sec" href="rsvp.html" id="link404Rsvp">Confirmar presença</a>
+      </div>
+    </div>
+  </main>
+
+  <footer id="rodape"></footer>
+  <script type="module" src="js/pages/erro404.js"></script>
+</body>
+</html>

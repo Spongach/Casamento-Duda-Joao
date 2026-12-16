@@ -7,7 +7,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-  <link rel="icon" href="assets/logo.jpg">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icones-site/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/icones-site/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="theme-color" content="#6b1622">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/menu.css">
   <link rel="stylesheet" href="css/tema-bordo.css">
@@ -24,6 +28,16 @@
     <p class="hero__referencia" id="fraseReferencia" hidden></p>
     <h1 id="noivos"></h1>
     <p id="data"></p>
+    <details class="agenda" id="agenda" hidden>
+      <summary class="botao sec">
+        <svg class="agenda__icone" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="1.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4M12 12.5v5M9.5 15h5"/></svg>
+        Adicionar à agenda
+      </summary>
+      <div class="agenda__opcoes">
+        <a id="agendaGoogle" class="botao sec" target="_blank" rel="noopener">Google Agenda</a>
+        <a id="agendaIcs" class="botao sec" download="casamento-maria-e-joao.ics">iPhone, Outlook e outros</a>
+      </div>
+    </details>
     <p id="agradecimento" class="agradecimento" hidden></p>
   </header>
 

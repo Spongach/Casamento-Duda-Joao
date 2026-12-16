@@ -5,6 +5,7 @@ import { iniciaFinanceiro, carregaFinanceiro } from "./financeiro.js";
 import { iniciaConvidados, carregaConvidados, atualizaRsvpsConvidados } from "./convidados.js";
 import { iniciaGaleria, carregaGaleria } from "./galeria-admin.js";
 import { iniciaAcesso, iniciaTrocaSenha, geraSenha } from "./auth.js";
+import { iniciaQrCode } from "./qrcode-admin.js";
 
 const botao = (texto, onClick, classe = "") =>
   el("button", { type: "button", textContent: texto, className: classe, onclick: onClick });
@@ -28,6 +29,7 @@ iniciaAcesso({
 iniciaFinanceiro();
 iniciaConvidados();
 iniciaGaleria();
+iniciaQrCode();
 
 // ---------- Abas ----------
 document.querySelectorAll(".abas button").forEach((b) =>

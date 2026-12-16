@@ -8,7 +8,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-  <link rel="icon" href="../assets/logo.jpg">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/icones-site/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/icones-site/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <meta name="theme-color" content="#6b1622">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/admin.css">
   <link rel="stylesheet" href="../css/login.css">
@@ -60,6 +64,7 @@
         <button data-aba="ideias">Ideias</button>
         <button data-aba="financeiro">Financeiro</button>
         <button data-aba="planilha">Planilha</button>
+        <button data-aba="qrcode">QR Code</button>
         <button data-aba="conta">Minha conta</button>
       </nav>
       <button id="btnSair" class="sec">Sair</button>
@@ -398,6 +403,46 @@
         <ul id="listaAchadosAbertos" class="lista"></ul>
         <h3>Entregues</h3>
         <ul id="listaAchadosEntregues" class="lista"></ul>
+      </section>
+
+      <!-- QR Code do convite (gerado na hora, sempre disponível pra baixar de novo) -->
+      <section id="aba-qrcode" class="aba" hidden>
+        <h2>QR Code do convite</h2>
+        <p class="dica">Este QR Code leva o convidado direto para o site. Ele fica sempre aqui: quando precisarem de novo, é só abrir esta aba e baixar.</p>
+        <p class="dica destaque" id="qrLocal" hidden>Você abriu o painel no seu computador (localhost). Troque o endereço abaixo pelo endereço publicado do site antes de baixar.</p>
+        <form id="formQr" class="form qr-form">
+          <label for="qrUrl">Endereço do site</label>
+          <div class="linha-campo">
+            <input id="qrUrl" type="url" required>
+            <button type="submit">Atualizar</button>
+            <button type="button" class="sec" id="qrRestaurar">Usar o endereço atual</button>
+          </div>
+          <p id="qrErro" class="erro" role="alert"></p>
+        </form>
+        <p class="dica">Leva para: <b id="qrDestino"></b></p>
+
+        <div class="qr-grade">
+          <figure class="qr-item">
+            <canvas id="qrCartao" class="qr-previa qr-previa--cartao" aria-label="Prévia do cartão com QR Code"></canvas>
+            <figcaption>
+              <strong>Cartão completo</strong>
+              <small>PNG 2400 x 3000 px (20 x 25 cm em 300 dpi). Pode reduzir à vontade.</small>
+              <button type="button" id="qrBaixarCartao">Baixar cartão</button>
+            </figcaption>
+          </figure>
+          <figure class="qr-item">
+            <canvas id="qrSimples" class="qr-previa" aria-label="Prévia do QR Code"></canvas>
+            <figcaption>
+              <strong>Só o QR Code</strong>
+              <small>Para encaixar na arte do convite. O SVG não perde qualidade em nenhum tamanho (o melhor para a gráfica).</small>
+              <div class="linha-acoes">
+                <button type="button" id="qrBaixarPng">Baixar PNG</button>
+                <button type="button" class="sec" id="qrBaixarSvg">Baixar SVG</button>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+        <p class="dica qr-aviso">Antes de mandar imprimir, testem com a câmera de dois celulares diferentes. No papel, deixem o QR Code com pelo menos 2,5 cm de lado.</p>
       </section>
 
       <!-- Minha conta -->
