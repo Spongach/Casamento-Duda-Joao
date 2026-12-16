@@ -11,6 +11,10 @@ if (iniciaPagina("casamento")) {
 
   // Capa
   $("frase").textContent = CONTENT.frase;
+  if (CONTENT.fraseReferencia) {
+    $("fraseReferencia").textContent = CONTENT.fraseReferencia;
+    $("fraseReferencia").hidden = false;
+  }
   $("noivos").textContent = CONTENT.noivos;
   $("data").textContent = CONTENT.dataTexto;
   $("boasVindas").textContent = CONTENT.textoBoasVindas;
@@ -71,8 +75,9 @@ if (iniciaPagina("casamento")) {
     $("traje").hidden = true;
   } else {
     $("trajeTitulo").textContent = T.titulo;
+    if (T.tipo) { $("trajeTipo").textContent = T.tipo; $("trajeTipo").hidden = false; }
     $("trajeTexto").textContent = T.texto;
-    $("trajeEvitar").textContent = T.evitar;
+    if (T.evitar) { $("trajeEvitar").textContent = T.evitar; $("trajeEvitar").hidden = false; }
     botaoLink("trajePinterest", T.pinterestUrl);
   }
 }

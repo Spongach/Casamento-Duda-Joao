@@ -10,23 +10,27 @@ export const CONTENT = {
   noivos: "Maria & João",
   dataISO: "2027-10-10T15:30:00-03:00", // data e hora da cerimônia (o contador conta até aqui, horário de Brasília)
   dataTexto: "10 de outubro de 2027, às 15h30",
-  frase: "[FRASE OU VERSÍCULO DE ABERTURA]",
-  textoBoasVindas: "[TEXTO DE BOAS-VINDAS AOS CONVIDADOS]",
+  frase:
+    "“Para que todos vejam, e saibam, e considerem, e juntamente entendam que a mão do SENHOR fez isso, e o Santo de Israel o criou.”",
+  fraseReferencia: "Isaías 41:20", // aparece em uma linha menor, logo abaixo do versículo ("" = não mostra)
+  textoBoasVindas:
+    "Maria Eduarda e João Vitor, juntamente com seus pais, têm a honra de te convidar para seu casamento, onde será celebrado o amor e as misericórdias do Senhor.",
   textoAgradecimento: "[TEXTO DE AGRADECIMENTO PÓS-CASAMENTO]",
 
   local: {
-    nome: "[NOME DO LOCAL]",
-    endereco: "[ENDEREÇO COMPLETO]",
-    foto: "assets/local.jpg", // [PLACEHOLDER] colocar a foto em /assets
-    mapsUrl: "[LINK_GOOGLE_MAPS]",
-    wazeUrl: "[LINK_WAZE]",
-    aviso: "[AVISO SOBRE O PISO — ex: o local é gramado, evite salto fino]",
+    nome: "Recanto dos Anjos",
+    endereco: "Av. A - Chácara de Recreio Mansões do Planalto, Anápolis - GO, 75073-000",
+    foto: "assets/local.jpg",
+    mapsUrl: "https://maps.app.goo.gl/7MW7V4hc71U9BN9n8",
+    wazeUrl: "https://waze.com/ul?q=Recanto%20dos%20Anjos%2C%20Mans%C3%B5es%20do%20Planalto%2C%20An%C3%A1polis%20-%20GO&navigate=yes",
+    aviso:
+      "Nossa cerimônia será realizada ao ar livre, diretamente sobre o gramado, seguida pela recepção em salão com piso de mármore. Para que você aproveite cada momento com total conforto, sugerimos evitar saltos muito finos. Saltos bloco, anabelas ou sapatos baixos são ótimas escolhas!",
   },
 
   // Caixinhas clicáveis da página principal. "fases" controla quando aparecem.
   // "icone" é o nome de uma imagem em assets/icones/ (sem o .webp): local, convite, presente, traje, camera, cidade, carta.
   caixinhas: [
-    { icone: "local", titulo: "Local", texto: "Como chegar", url: "[LINK_GOOGLE_MAPS]", fases: ["antes"] },
+    { icone: "local", titulo: "Local", texto: "Como chegar", url: "https://maps.app.goo.gl/7MW7V4hc71U9BN9n8", fases: ["antes"] },
     { icone: "convite", titulo: "Confirmar presença", texto: "Responda até 10/09", url: "rsvp.html", fases: ["antes"] },
     { icone: "presente", titulo: "Lista de presentes", texto: "Sugestões de presentes", url: "presentes.html", fases: ["antes"] },
     { icone: "traje", titulo: "Traje", texto: "Veja o que vestir", url: "#traje", fases: ["antes"] },
@@ -39,8 +43,10 @@ export const CONTENT = {
 
   traje: {
     titulo: "Traje",
-    texto: "[TEXTO SOBRE O TRAJE — ex: esporte fino]",
-    evitar: "[CORES A EVITAR — ex: branco, para a noiva]",
+    tipo: "Esporte Fino", // aparece em destaque logo abaixo do título
+    texto:
+      "Sugerimos produções elegantes e alinhadas: vestidos midi/longos ou alfaiataria para elas; camisa social, calça de alfaiataria e blazer para eles.",
+    evitar: "Evite jeans ou roupas informais.", // "" = não mostra a caixinha de destaque
     pinterestUrl: "", // [OPCIONAL] link de pasta do Pinterest com inspirações
   },
 
