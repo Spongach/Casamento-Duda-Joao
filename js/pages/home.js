@@ -1,6 +1,7 @@
 import { CONTENT } from "../../content.js";
 import { $, el, fase, iniciaPagina, linkOk, linkExterno } from "../site.js";
-import { icone } from "../icones.js";
+// Ícones ilustrados em assets/icones/<nome>.webp (o nome vem do campo "icone" em content.js)
+const ICONES = ["local", "convite", "presente", "traje", "camera", "cidade", "carta"];
 
 if (iniciaPagina("casamento")) {
   const botaoLink = (id, url) => {
@@ -58,7 +59,7 @@ if (iniciaPagina("casamento")) {
       .filter((c) => c.fases.includes(fase))
       .map((c) => {
         const conteudo = [
-          el("div", { className: "icone", innerHTML: icone(c.icone) }),
+          ICONES.includes(c.icone) ? el("div", { className: "icone" }, el("img", { src: `assets/icones/${c.icone}.webp`, alt: "", loading: "lazy" })) : null,
           el("h3", { textContent: c.titulo }),
           el("p", { textContent: c.texto }),
         ];
