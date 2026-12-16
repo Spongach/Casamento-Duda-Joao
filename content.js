@@ -24,7 +24,7 @@ export const CONTENT = {
   },
 
   // Caixinhas clicáveis da página principal. "fases" controla quando aparecem.
-  // "icone" é o nome de um desenho de js/icones.js: local, convite, presente, traje, camera, cidade, carta, fotos, lupa.
+  // "icone" é o nome de uma imagem em assets/icones/ (sem o .webp): local, convite, presente, traje, camera, cidade, carta.
   caixinhas: [
     { icone: "local", titulo: "Local", texto: "Como chegar", url: "[LINK_GOOGLE_MAPS]", fases: ["antes"] },
     { icone: "convite", titulo: "Confirmar presença", texto: "Responda até 10/09", url: "rsvp.html", fases: ["antes"] },
