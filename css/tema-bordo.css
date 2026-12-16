@@ -198,7 +198,10 @@ body.tema-bordo {
 
 /* Caixinhas no estilo cartilha */
 .tema-bordo .secao:has(> .caixinhas) { max-width: 1060px; }
-.tema-bordo .caixinhas { gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); }
+/* Flex centralizado: a última linha (ex: Mural sozinho) fica no meio */
+.tema-bordo .caixinhas { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.25rem; }
+.tema-bordo .caixinhas > .caixinha { flex: 0 1 310px; min-width: 0; }
+@media (max-width: 600px) { .tema-bordo .caixinhas > .caixinha { flex-basis: 100%; } }
 .tema-bordo .caixinha {
   --tb-orn: 34px;
   padding: .35rem .5rem .25rem;
