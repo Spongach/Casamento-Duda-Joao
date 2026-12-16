@@ -70,7 +70,7 @@ html { scroll-padding-top: 90px; } /* links tipo #traje não ficam escondidos at
   display: block;
   width: 9.5rem;
   margin-top: .2rem;
-  font-family: "EB Garamond", Georgia, serif;
+  font-family: var(--fonte-subtitulo);
   font-style: italic;
   font-size: 1.05rem;
   letter-spacing: .02em;

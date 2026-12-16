@@ -43,9 +43,8 @@ export const CONTENT = {
     { icone: "local", titulo: "Local", texto: "Como chegar", url: "https://maps.app.goo.gl/7MW7V4hc71U9BN9n8", fases: ["antes"] },
     { icone: "convite", titulo: "Confirmar presença", texto: "Responda até 10/09", url: "rsvp.html", fases: ["antes"] },
     { icone: "presente", titulo: "Lista de presentes", texto: "Sugestões de presentes", url: "presentes.html", fases: ["antes"] },
-    { icone: "traje", titulo: "Traje", texto: "Veja o que vestir", url: "#traje", fases: ["antes"] },
     { icone: "camera", titulo: "Galeria de fotos", texto: "Nossos momentos até aqui", url: "galeria.html", fases: ["antes", "depois"] },
-    { icone: "cidade", titulo: "Guia da cidade", texto: "Onde ficar, comer e passear", url: "guia.html", fases: ["antes"] },
+    { icone: "cidade", titulo: "Guia da cidade", texto: "Onde se hospedar, comer e passear", url: "guia.html", fases: ["antes"] },
     { icone: "carta", titulo: "Mural de recados", texto: "Deixe uma mensagem pra gente", url: "mural.html", fases: ["antes", "depois"] },
     { icone: "fotos", titulo: "Fotos", texto: "Reviva a festa", url: "fotos.html", fases: ["depois"] },
     { icone: "lupa", titulo: "Achados e perdidos", texto: "Esqueceu algo?", url: "achados.html", fases: ["depois"] },
@@ -124,12 +123,44 @@ export const CONTENT = {
     intro: "[TEXTO: dicas de quem conhece a cidade pra quem vem de fora]",
     categorias: [
       {
-        titulo: "Onde ficar",
-        itens: [{ nome: "[HOTEL/POUSADA]", descricao: "[DESCRIÇÃO CURTA]", url: "[LINK_GOOGLE_MAPS]" }],
+        titulo: "Onde se hospedar",
+        // foto: link da imagem | instagram: link do perfil ou só o @ | url: link do Google Maps
+        // (sem url, o botão "Ver no mapa" busca pelo nome do lugar)
+        itens: [
+          {
+            nome: "Nobile Inn London Anápolis",
+            descricao: "",
+            foto: "https://lh3.googleusercontent.com/gps-proxy/AKm6D5asXKSOf33EMmya0j_NFreaPljTQRIn8Qx5JH_ECoQmi3Khv4cDHytaAuDDBohjSDnA532WMkSAB6bZPtMD5qT3BSBZ9-oqORIs4a1hnrDFPc_q7cB4C01xCcmgDwrer0roAJX4l4DLL2hPIgOBYawlwuoJmQWNR7_yU79SppcLG0jmtmE6-U7p=w253-h168-k-no",
+            instagram: "https://www.instagram.com/nobileinnlondon/",
+            url: "",
+          },
+          {
+            nome: "Hotel Intercity Anápolis",
+            descricao: "",
+            foto: "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6J5uz9GSUnnUdz6X8qI81jZiEJb7BGfeCVWA8SSSYx9TfkvIHvQZT6nLgsCsbBM9Ji5PwycgOhAYYzgfM5kdCi3u5csZBSAHjq2myyuFhBJv7pq_3-bBIPy2C6pTsJpqh56oGq=w287-h192-n-k-rw-no-v1",
+            instagram: "https://www.instagram.com/intercity.anapolis/",
+            url: "",
+          },
+          {
+            nome: "Radisson Hotel Anápolis",
+            descricao: "",
+            foto: "https://lh3.googleusercontent.com/gps-proxy/AKm6D5YT5bmYoGrKW3roOhK_VHHsOBMGLcpawRZ5pZ9bmqwG4ve1RXHr_p1j29I6mR7A8jvJm00bpT3czsS4tLAbLOgOfhXa8Tq_dXdjE404qEdF8P4_LGm8joDG8ToTVJdN3maGkRqA2lA3mhHjLfjO2SlPp82z3QRcjF6OQL1ZMCyqQJeypsyK2pM=w253-h128-k-no",
+            instagram: "https://www.instagram.com/radissonanapolis/",
+            url: "",
+          },
+          {
+            nome: "OLO Hotel",
+            busca: "OLO Hotel Anápolis",
+            descricao: "",
+            foto: "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4VV0Cxz-zq46c4xRCUGDK4rWSpBUGn1MCNleoxuRMjA48VUQBg4pM9mNaaHQsMwsBwf6qGmFf1MEZ1B5tvMNEo9LJrLTnAacaIPi1KNNhVDol6HtZnjKhmfbZdxKMEfjJY10ChlA=w253-h253-k-no",
+            instagram: "https://www.instagram.com/olohotel/",
+            url: "",
+          },
+        ],
       },
       {
         titulo: "Onde comer",
-        itens: [{ nome: "[PIZZARIA FAVORITA]", descricao: "[DESCRIÇÃO CURTA]", url: "[LINK_GOOGLE_MAPS]" }],
+        itens: [{ nome: "[PIZZARIA FAVORITA]", descricao: "[DESCRIÇÃO CURTA]", url: "[LINK_GOOGLE_MAPS]", instagram: "", foto: "" }],
       },
       {
         titulo: "Pra passear",

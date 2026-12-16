@@ -62,6 +62,65 @@ drop policy if exists "admins excluem orientacoes" on orientacoes;
 create policy "admins excluem orientacoes" on orientacoes
   for delete using (is_admin());
 
+-- ============ PERFIL DOS PADRINHOS NO SITE (cada padrinho edita o seu) ============
+-- Aparece na página "Time do casamento" (homenagens.html), grupo Padrinhos.
+-- O padrinho preenche pela área dele (/padrinhos/). Ele decide se aparece
+-- (visivel) e o casal pode esconder qualquer um pelo painel (oculto_pelo_casal).
+-- instagram/tiktok/facebook: "@usuario" ou o link inteiro. foto: caminho no bucket "padrinhos".
+create table if not exists padrinhos_site (
+  id uuid primary key references perfis(id) on delete cascade,
+  nome text not null check (char_length(nome) between 1 and 80),
+  relacao text check (relacao is null or char_length(relacao) <= 80),
+  texto text check (texto is null or char_length(texto) <= 600),
+  foto text check (foto is null or char_length(foto) <= 200),
+  instagram text check (instagram is null or (char_length(instagram) <= 200 and instagram ~* '^(https://|@?[a-z0-9._]+$)')),
+  tiktok text check (tiktok is null or (char_length(tiktok) <= 200 and tiktok ~* '^(https://|@?[a-z0-9._]+$)')),
+  facebook text check (facebook is null or (char_length(facebook) <= 200 and facebook ~* '^(https://|@?[a-z0-9._]+$)')),
+  outro_link text check (outro_link is null or (char_length(outro_link) <= 300 and outro_link ~* '^https://')),
+  visivel boolean not null default true,
+  oculto_pelo_casal boolean not null default false,
+  updated_at timestamptz not null default now()
+);
+alter table padrinhos_site enable row level security;
+
+-- Visitante só vê perfil de padrinho com acesso ativo, visível e não escondido pelo casal
+create or replace function padrinho_ativo(uid uuid) returns boolean
+language sql stable security definer set search_path = public as $$
+  select exists (select 1 from perfis where id = uid and papel = 'padrinho' and ativo)
+$$;
+
+drop policy if exists "ver perfis de padrinhos" on padrinhos_site;
+create policy "ver perfis de padrinhos" on padrinhos_site
+  for select using (
+    is_admin() or id = auth.uid()
+    or (visivel and not oculto_pelo_casal and padrinho_ativo(id))
+  );
+drop policy if exists "padrinho cria o proprio perfil" on padrinhos_site;
+create policy "padrinho cria o proprio perfil" on padrinhos_site
+  for insert with check ((id = auth.uid() and papel_atual() = 'padrinho' and not oculto_pelo_casal) or is_admin());
+drop policy if exists "padrinho edita o proprio perfil" on padrinhos_site;
+create policy "padrinho edita o proprio perfil" on padrinhos_site
+  for update using ((id = auth.uid() and papel_atual() = 'padrinho') or is_admin())
+  with check ((id = auth.uid() and papel_atual() = 'padrinho') or is_admin());
+drop policy if exists "casal exclui perfis de padrinhos" on padrinhos_site;
+create policy "casal exclui perfis de padrinhos" on padrinhos_site
+  for delete using (is_admin());
+
+-- O padrinho não consegue "desesconder" o próprio perfil: só o casal mexe nisso
+create or replace function padrinhos_site_protege() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  -- auth.uid() vazio = SQL Editor/servidor (visitante nem chega aqui, a RLS barra antes)
+  if auth.uid() is not null and not is_admin() then
+    new.oculto_pelo_casal := coalesce(old.oculto_pelo_casal, false);
+  end if;
+  new.updated_at := now();
+  return new;
+end
+$$;
+drop trigger if exists protege_padrinhos_site on padrinhos_site;
+create trigger protege_padrinhos_site before update on padrinhos_site for each row execute function padrinhos_site_protege();
+
 -- ============ IDEIAS (privado do casal) ============
 create table if not exists ideias (
   id uuid primary key default gen_random_uuid(),
@@ -93,7 +152,9 @@ alter table presentes
   add column if not exists cor text check (cor is null or char_length(cor) <= 80),
   add column if not exists nao_gostamos text check (nao_gostamos is null or char_length(nao_gostamos) <= 400),
   add column if not exists links jsonb not null default '[]'::jsonb check (jsonb_typeof(links) = 'array' and jsonb_array_length(links) <= 20),
-  add column if not exists lojas_fisicas jsonb not null default '[]'::jsonb check (jsonb_typeof(lojas_fisicas) = 'array' and jsonb_array_length(lojas_fisicas) <= 20);
+  add column if not exists lojas_fisicas jsonb not null default '[]'::jsonb check (jsonb_typeof(lojas_fisicas) = 'array' and jsonb_array_length(lojas_fisicas) <= 20),
+  add column if not exists preco_max numeric(12,2) check (preco_max is null or preco_max >= 0);
+-- preco = valor fixo ou o mínimo da faixa; preco_max = o máximo da faixa (vazio = preço fixo).
 -- links:         [{"loja": "Amazon", "url": "https://..."}]  (links de afiliados)
 -- lojas_fisicas: [{"nome": "Loja X", "endereco": "Shopping Y, Anápolis"}]
 -- link_url é o campo antigo (um link só): continua existindo, mas a página usa "links".
@@ -376,6 +437,33 @@ create policy "casal troca fotos da galeria" on storage.objects
 drop policy if exists "casal apaga fotos da galeria" on storage.objects;
 create policy "casal apaga fotos da galeria" on storage.objects
   for delete to authenticated using (bucket_id = 'galeria' and public.is_admin());
+
+-- Bucket público "padrinhos": foto de perfil de cada padrinho.
+-- Cada padrinho só mexe na própria pasta (padrinhos/<id dele>/...). O casal mexe em tudo.
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('padrinhos', 'padrinhos', true, 3145728, array['image/jpeg', 'image/webp', 'image/png'])
+on conflict (id) do update set
+  public = excluded.public,
+  file_size_limit = excluded.file_size_limit,
+  allowed_mime_types = excluded.allowed_mime_types;
+
+create or replace function pasta_do_padrinho(nome_arquivo text) returns boolean
+language sql stable security definer set search_path = public as $$
+  select public.is_admin()
+      or ((storage.foldername(nome_arquivo))[1] = auth.uid()::text and public.papel_atual() = 'padrinho')
+$$;
+drop policy if exists "padrinho ve a propria foto" on storage.objects;
+create policy "padrinho ve a propria foto" on storage.objects
+  for select to authenticated using (bucket_id = 'padrinhos' and public.pasta_do_padrinho(name));
+drop policy if exists "padrinho envia a propria foto" on storage.objects;
+create policy "padrinho envia a propria foto" on storage.objects
+  for insert to authenticated with check (bucket_id = 'padrinhos' and public.pasta_do_padrinho(name));
+drop policy if exists "padrinho troca a propria foto" on storage.objects;
+create policy "padrinho troca a propria foto" on storage.objects
+  for update to authenticated using (bucket_id = 'padrinhos' and public.pasta_do_padrinho(name)) with check (bucket_id = 'padrinhos' and public.pasta_do_padrinho(name));
+drop policy if exists "padrinho apaga a propria foto" on storage.objects;
+create policy "padrinho apaga a propria foto" on storage.objects
+  for delete to authenticated using (bucket_id = 'padrinhos' and public.pasta_do_padrinho(name));
 
 -- ============ AVISOS POR E-MAIL (novo RSVP e novo recado) ============
 -- Os e-mails que recebem os avisos ficam SÓ aqui no banco (o casal cadastra pelo

@@ -1,0 +1,11 @@
+Fontes próprias do site (as do Google ficam no link de cada página).
+
+Coloque aqui os arquivos com EXATAMENTE estes nomes (basta um formato de cada; .woff2 é o mais leve):
+  awesome-lathusca.woff2  (ou .otf / .ttf)   -> títulos
+  amoresa.woff2           (ou .otf / .ttf)   -> subtítulos
+
+Enquanto os arquivos não estiverem aqui, o site usa reservas parecidas:
+  títulos: Cinzel Decorative | subtítulos: Great Vibes
+O texto corrido usa Montserrat (vem do Google Fonts, não precisa de arquivo).
+
+Atenção: o repositório é público. Só coloque aqui fontes cuja licença permita uso em site.

@@ -1,13 +1,12 @@
 /* ============================================================
    Tela de login das áreas restritas (noivos e padrinhos)
-   Fundo bordô com ramos florais nos cantos + cartão creme emoldurado.
+   Fundo bordô + cartão creme emoldurado.
    Ornamentos em /assets/ornamentos/*.svg
    ============================================================ */
 .login {
   --login-fundo: #6b1622;
   --login-creme: #f8f1e3;
   --login-ouro: #b9975b;
-  --login-canto: clamp(150px, 30vw, 420px);
   position: relative;
   min-height: 100vh;
   min-height: 100dvh;
@@ -23,19 +22,6 @@
     url("../assets/ornamentos/fundo-bordo.webp") center / cover,
     var(--login-fundo);
 }
-
-/* Ramos florais nos 4 cantos da página */
-.login__canto {
-  position: absolute;
-  width: var(--login-canto);
-  aspect-ratio: 1;
-  background: url("../assets/ornamentos/canto-floral.webp") no-repeat center / contain;
-  pointer-events: none;
-}
-.login__canto--se { top: 0; left: 0; }
-.login__canto--sd { top: 0; right: 0; transform: scaleX(-1); }
-.login__canto--ie { bottom: 0; left: 0; transform: scaleY(-1); }
-.login__canto--id { bottom: 0; right: 0; transform: scale(-1, -1); }
 
 /* Cartão creme com moldura dupla */
 .login__cartao {
@@ -67,24 +53,11 @@
 .login__voluta--ie { bottom: 4px; left: 4px; transform: scaleY(-1); }
 .login__voluta--id { bottom: 4px; right: 4px; transform: scale(-1, -1); }
 
-/* Ramos de folhas que abraçam as laterais do cartão */
-.login__folha {
-  position: absolute;
-  top: 50%;
-  height: 96%;
-  aspect-ratio: 502 / 1671;
-  background: url("../assets/ornamentos/ramo-lateral.webp") no-repeat center / contain;
-  pointer-events: none;
-  filter: drop-shadow(0 4px 8px rgba(40, 0, 10, .35));
-}
-.login__folha--e { left: -9%; transform: translateY(-50%); }
-.login__folha--d { right: -9%; transform: translateY(-50%) scaleX(-1); }
-
 /* Título */
 .login__arabesco { width: min(170px, 60%); height: auto; margin: 0 auto; opacity: .9; }
 .login__arabesco--baixo { transform: scaleY(-1); }
 .login h1 {
-  font-family: var(--fonte-menu);
+  font-family: var(--fonte-titulo);
   font-weight: 400;
   font-size: clamp(1.4rem, 6.4vw, 2.4rem);
   line-height: 1.15;
@@ -93,9 +66,8 @@
   margin: .5rem 0 .2rem;
 }
 .login__sub {
-  font-style: italic;
   color: #7a5a3c;
-  font-size: 1.05rem;
+  font-size: 1.6rem;
   margin-bottom: .55rem;
 }
 .login__intro { font-size: .98rem; color: #5a4030; margin: .9rem auto 0; max-width: 30ch; }
@@ -160,12 +132,11 @@
 }
 .login .voltar a:hover { background: rgba(185, 151, 91, .14); color: var(--marsala); }
 
-/* Celular: cartão ocupa a largura e as folhas laterais encostam na borda */
+/* Celular: cartão ocupa a largura */
 @media (max-width: 560px) {
   .login { padding: 4.5rem .9rem; }
   .login__cartao { padding-inline: 1.4rem; }
   .login h1 { letter-spacing: .01em; }
-  .login__folha { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .login * { transition: none !important; }

@@ -18,12 +18,63 @@ export function el(tag, props = {}, ...filhos) {
 export const ordena = (lista, chave = (x) => x) =>
   [...lista].sort((a, b) => String(chave(a) ?? "").localeCompare(String(chave(b) ?? ""), "pt-BR", { sensitivity: "base", numeric: true }));
 
+// Preço do presente: valor fixo ("R$ 50,00") ou faixa ("R$ 10,00 a R$ 30,00")
+export const reais = (n) => Number(n).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+export function faixaPreco(min, max) {
+  const temMin = min != null, temMax = max != null;
+  if (temMin && temMax && Number(max) > Number(min)) return `${reais(min)} a ${reais(max)}`;
+  if (temMin) return reais(min);
+  if (temMax) return `até ${reais(max)}`;
+  return "";
+}
+
 // Link só vale se existir e não for placeholder [COLCHETES]
 export const linkOk = (url) => Boolean(url) && !String(url).startsWith("[");
 
 export function linkExterno(url, props = {}, ...filhos) {
   const externo = /^https?:/.test(url);
   return el("a", { href: url, ...(externo ? { target: "_blank", rel: "noopener" } : {}), ...props }, ...filhos);
+}
+
+// ---------- Redes sociais (ícones de traço, sem emoji) ----------
+const SVG = "http://www.w3.org/2000/svg";
+const ICONES_REDE = {
+  instagram: [["rect", { x: 3, y: 3, width: 18, height: 18, rx: 5 }], ["circle", { cx: 12, cy: 12, r: 4 }], ["circle", { cx: 17.3, cy: 6.7, r: .6 }]],
+  facebook: [["path", { d: "M14.5 8.5h2.5V5h-2.5A3.5 3.5 0 0 0 11 8.5V11H8.5v3.5H11V21h3.5v-6.5H17l.5-3.5h-3V9a.5.5 0 0 1 .5-.5z" }]],
+  tiktok: [["path", { d: "M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.4 2.6 2.2 4.3 5 4.5" }]],
+  mapa: [["path", { d: "M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z" }], ["circle", { cx: 12, cy: 10, r: 2.3 }]],
+  link: [["path", { d: "M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" }]],
+};
+export function iconeRede(tipo) {
+  const svg = document.createElementNS(SVG, "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("class", "icone-rede");
+  svg.setAttribute("aria-hidden", "true");
+  for (const [tag, attrs] of ICONES_REDE[tipo] ?? ICONES_REDE.link) {
+    const f = document.createElementNS(SVG, tag);
+    for (const [k, v] of Object.entries(attrs)) f.setAttribute(k, v);
+    svg.append(f);
+  }
+  return svg;
+}
+
+// Aceita "@usuario", "usuario" ou o link inteiro. Devolve o link (ou "" se inválido).
+export function urlRede(tipo, valor) {
+  const v = String(valor ?? "").trim();
+  if (!v || v.startsWith("[")) return "";
+  if (/^https?:\/\//i.test(v)) return v;
+  if (/[\s/:]/.test(v)) return ""; // não é um @ válido
+  const user = v.replace(/^@/, "");
+  if (!user) return "";
+  if (tipo === "instagram") return `https://www.instagram.com/${encodeURIComponent(user)}/`;
+  if (tipo === "tiktok") return `https://www.tiktok.com/@${encodeURIComponent(user)}`;
+  if (tipo === "facebook") return `https://www.facebook.com/${encodeURIComponent(user)}`;
+  return "";
+}
+
+// Botãozinho com ícone + texto (ex: Instagram, Ver no mapa)
+export function linkRede(tipo, url, texto) {
+  return el("a", { className: "link-rede", href: url, target: "_blank", rel: "noopener noreferrer" }, iconeRede(tipo), el("span", { textContent: texto }));
 }
 
 // ---------- Menu ----------
