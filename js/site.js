@@ -57,8 +57,14 @@ const MENU = [
 
 function montaNav(paginaId) {
   const header = el("header", { className: "topo" });
-  const marca = el("a", { className: "marca", href: "index.html", textContent: CONTENT.noivos });
-  const hamb = el("button", { type: "button", className: "hamb", textContent: "☰", "aria-label": "Abrir menu", "aria-expanded": "false" });
+  // Marca: nomes + monograma (iniciais tiradas de CONTENT.noivos, ex: "Maria & João" -> "MJ")
+  const iniciais = CONTENT.noivos.split("&").map((n) => n.trim()[0] || "").join("");
+  const marca = el("a", { className: "marca", href: "index.html", "aria-label": `${CONTENT.noivos}: início` },
+    el("span", { className: "marca__nomes", textContent: CONTENT.noivos }),
+    el("span", { className: "marca__mono", "aria-hidden": "true", textContent: iniciais }));
+  const hamb = el("button", { type: "button", className: "hamb", "aria-label": "Abrir menu", "aria-expanded": "false" },
+    el("span"), el("span"), el("span"));
+  const cantos = ["se", "sd", "ie", "id"].map((c) => el("span", { className: `topo__canto topo__canto--${c}`, "aria-hidden": "true" }));
   const ul = el("ul", { className: "menu" });
 
   for (const item of MENU.filter((m) => m.fases.includes(fase))) {
@@ -89,10 +95,22 @@ function montaNav(paginaId) {
   hamb.addEventListener("click", () => {
     const aberto = header.classList.toggle("aberto");
     hamb.setAttribute("aria-expanded", String(aberto));
+    hamb.setAttribute("aria-label", aberto ? "Fechar menu" : "Abrir menu");
   });
   document.addEventListener("click", () => document.querySelectorAll(".tem-sub.aberto").forEach((x) => x.classList.remove("aberto")));
 
-  header.append(marca, hamb, ul);
+  header.append(...cantos, marca, hamb, ul);
+
+  // No computador o topo recolhe a linha dos nomes ao rolar (com folga pra não piscar)
+  let compacto = false;
+  const aoRolar = () => {
+    const y = window.scrollY;
+    if (!compacto && y > 140) compacto = true;
+    else if (compacto && y < 40) compacto = false;
+    header.classList.toggle("compacto", compacto);
+  };
+  window.addEventListener("scroll", aoRolar, { passive: true });
+  aoRolar();
   return header;
 }
 

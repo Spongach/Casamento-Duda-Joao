@@ -1,0 +1,207 @@
+/* ============================================================
+   Menu do topo: fixo ao rolar, faixa creme com moldura rosada,
+   cantos florais, monograma e item ativo com arabesco.
+   Ornamentos em /assets/ornamentos/
+   ============================================================ */
+
+/* Fica grudado no topo ao rolar (o sticky precisa estar no #nav,
+   porque o <header> fica dentro dele) */
+#nav { position: sticky; top: 0; z-index: 50; }
+html { scroll-padding-top: 90px; } /* links tipo #traje não ficam escondidos atrás do menu */
+
+.topo {
+  --menu-rosa: #c08a90;
+  --menu-rosa-escuro: #9c5a64;
+  position: relative;
+  min-height: 92px;
+  flex-wrap: nowrap;
+  padding: .9rem clamp(3.75rem, 4.5vw, 5.5rem);
+  gap: 1rem 1.5rem;
+  background:
+    radial-gradient(ellipse at 50% 0%, #fffaf1 0%, transparent 70%),
+    #f6eedf;
+  border: 0;
+  border-top: 3px double var(--menu-rosa);
+  border-bottom: 3px double var(--menu-rosa);
+  box-shadow: 0 6px 22px rgba(40, 5, 12, .28);
+  backdrop-filter: none;
+}
+/* Filete interno da moldura */
+.topo::before {
+  content: "";
+  position: absolute;
+  inset: 6px 10px;
+  border-top: 1px solid rgba(192, 138, 144, .55);
+  border-bottom: 1px solid rgba(192, 138, 144, .55);
+  pointer-events: none;
+}
+
+/* Cantos florais */
+.topo__canto {
+  position: absolute;
+  width: 84px;
+  aspect-ratio: 1;
+  background: url("../assets/ornamentos/canto-pequeno.webp") no-repeat center / contain;
+  pointer-events: none;
+}
+.topo__canto--se { top: 2px; left: 4px; }
+.topo__canto--sd { top: 2px; right: 4px; transform: scaleX(-1); }
+.topo__canto--ie { bottom: 2px; left: 4px; transform: scaleY(-1); }
+.topo__canto--id { bottom: 2px; right: 4px; transform: scale(-1, -1); }
+
+/* Marca: nomes + monograma */
+.marca {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.05;
+  text-decoration: none;
+}
+.marca__nomes {
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  color: var(--bordo);
+  letter-spacing: .04em;
+  white-space: nowrap;
+}
+.marca__mono {
+  display: block;
+  width: 9.5rem;
+  margin-top: .2rem;
+  font-family: "EB Garamond", Georgia, serif;
+  font-style: italic;
+  font-size: 1.05rem;
+  letter-spacing: .02em;
+  text-align: center;
+  color: var(--menu-rosa-escuro);
+  background:
+    linear-gradient(to right, transparent, var(--menu-rosa)) left center / 36% 1px no-repeat,
+    linear-gradient(to left, transparent, var(--menu-rosa)) right center / 36% 1px no-repeat;
+}
+
+/* Itens */
+.menu { position: relative; z-index: 1; gap: .15rem .1rem; flex-wrap: nowrap; }
+.menu a, .menu .rotulo-sub {
+  position: relative;
+  font-size: .84rem;
+  letter-spacing: .05em;
+  padding: .55rem .5rem;
+  white-space: nowrap;
+  color: var(--cor-texto);
+  background: transparent;
+  box-shadow: none;
+}
+.menu a:hover, .menu .rotulo-sub:hover { color: var(--marsala); background: transparent; box-shadow: none; }
+.menu a[aria-current="page"] { color: var(--marsala); background: transparent; box-shadow: none; }
+/* Arabesco embaixo do item ativo */
+.menu a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -.35rem;
+  width: 6.5rem;
+  max-width: 120%;
+  height: 16px;
+  transform: translateX(-50%);
+  background: url("../assets/ornamentos/arabesco-rosa.svg") no-repeat center / contain;
+}
+.caret { color: var(--cor-texto); padding: .3rem .2rem; font-size: .75rem; }
+.caret:hover { background: transparent; color: var(--marsala); }
+
+/* Botão Confirmar presença com moldura */
+.menu a.cta {
+  margin-left: .4rem;
+  padding: .7rem 1.1rem;
+  color: #f8ecd9;
+  background: linear-gradient(#7c1630, var(--marsala));
+  border: 1px solid #3f0814;
+  border-radius: 4px;
+  outline: 1px solid rgba(232, 200, 160, .7);
+  outline-offset: -5px;
+  box-shadow: 0 3px 8px rgba(70, 10, 20, .3);
+}
+.menu a.cta:hover { color: #fff; background: linear-gradient(#8a1a36, #74102c); box-shadow: 0 4px 12px rgba(70, 10, 20, .4); }
+
+/* Submenus */
+.sub {
+  z-index: 60;
+  background: #f8f1e3;
+  border: 1px solid var(--menu-rosa);
+  border-radius: 4px;
+  box-shadow: 0 10px 24px rgba(40, 5, 12, .25);
+  outline: 1px solid rgba(192, 138, 144, .45);
+  outline-offset: -5px;
+  padding: .5rem;
+}
+.sub a { font-size: .82rem; }
+
+/* Botão hambúrguer (3 traços) */
+.hamb {
+  position: relative;
+  z-index: 1;
+  width: 46px;
+  height: 42px;
+  padding: 0;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  background: transparent;
+  border: 1px solid var(--menu-rosa);
+  border-radius: 4px;
+  outline: 1px solid rgba(192, 138, 144, .45);
+  outline-offset: 2px;
+}
+.hamb span { display: block; width: 22px; height: 2px; background: var(--bordo); border-radius: 2px; transition: transform .2s, opacity .2s; }
+.hamb:hover { background: rgba(192, 138, 144, .12); }
+.topo.aberto .hamb span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.topo.aberto .hamb span:nth-child(2) { opacity: 0; }
+.topo.aberto .hamb span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Telas médias e celular: barra compacta, menu abre por baixo sem tomar a tela */
+/* Computador: duas linhas (nomes no centro, itens embaixo). Ao rolar,
+   a linha dos nomes recolhe e fica só a faixa dos itens. */
+@media (min-width: 1321px) {
+  .topo { flex-direction: column; justify-content: center; gap: .35rem; padding: .85rem 4.5rem .6rem; }
+  .marca__nomes { font-size: 2rem; }
+  .marca { max-height: 80px; overflow: hidden; transition: max-height .3s ease, opacity .25s ease; }
+  .menu { flex: none; justify-content: center; }
+  .topo.compacto { min-height: 0; padding-top: .55rem; }
+  .topo.compacto .marca { max-height: 0; opacity: 0; }
+  .topo__canto { transition: width .3s ease; }
+  .topo.compacto .topo__canto { width: 56px; }
+}
+
+@media (max-width: 1320px) {
+  .topo { min-height: 72px; padding: .55rem 3.25rem; flex-wrap: wrap; }
+  .topo__canto { width: 48px; }
+  .hamb { display: flex; }
+  .marca__nomes { font-size: 1.3rem; }
+  .marca__mono { font-size: .9rem; width: 8rem; margin-top: .1rem; }
+  .menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    max-height: calc(100vh - 80px);
+    max-height: calc(100dvh - 80px);
+    overflow-y: auto;
+    padding: .75rem 1.25rem 1rem;
+    background: #f6eedf;
+    border-bottom: 3px double var(--menu-rosa);
+    box-shadow: 0 12px 24px rgba(40, 5, 12, .3);
+  }
+  .menu a, .menu .rotulo-sub { font-size: .95rem; padding: .7rem .5rem; }
+  .menu > li { border-bottom: 1px solid rgba(192, 138, 144, .3); }
+  .menu > li:last-child { border-bottom: 0; padding-top: .75rem; }
+  .menu a[aria-current="page"]::after { left: .5rem; transform: none; bottom: -.1rem; width: 5.5rem; }
+  .menu a.cta { margin: 0; text-align: center; }
+  .sub { outline: 0; padding: .25rem .5rem; }
+}
+@media (max-width: 420px) {
+  .topo { padding-inline: 2.6rem; }
+  .topo__canto { width: 40px; }
+  .marca__nomes { font-size: 1.15rem; }
+}
