@@ -1,16 +1,12 @@
 /* ---------- Fontes próprias (arquivos em assets/fontes/) ---------- */
 @font-face {
   font-family: "Awesome Lathusca";
-  src: url("../assets/fontes/awesome-lathusca.woff2") format("woff2"),
-       url("../assets/fontes/awesome-lathusca.otf") format("opentype"),
-       url("../assets/fontes/awesome-lathusca.ttf") format("truetype");
+  src: url("../assets/fontes/awesome-lathusca.woff2") format("woff2");
   font-display: swap;
 }
 @font-face {
   font-family: "Amoresa";
-  src: url("../assets/fontes/amoresa.woff2") format("woff2"),
-       url("../assets/fontes/amoresa.otf") format("opentype"),
-       url("../assets/fontes/amoresa.ttf") format("truetype");
+  src: url("../assets/fontes/amoresa.woff2") format("woff2");
   font-display: swap;
 }
 
@@ -32,10 +28,11 @@
   --raio: 6px;
   --sombra: 0 2px 12px rgba(45,24,16,.10);
   /* Fontes escolhidas pelos noivos: títulos Awesome Lathusca, subtítulos Amoresa, texto Montserrat.
-     Lathusca e Amoresa ficam em assets/fontes/ (veja o @font-face abaixo). Enquanto os
-     arquivos não estiverem lá, o navegador usa as reservas parecidas do Google Fonts. */
+     Arquivos em assets/fontes/ (veja o @font-face no topo e o LEIA-ME de lá).
+     A Lathusca que temos é DEMO (sem acentos, "&" etc.), então ainda não está no repositório:
+     até chegar a versão completa, os títulos usam a Cinzel Decorative. */
   --fonte-titulo: "Awesome Lathusca", "Cinzel Decorative", Georgia, serif;
-  --fonte-subtitulo: "Amoresa", "Great Vibes", cursive;
+  --fonte-subtitulo: "Amoresa", cursive;
   --fonte-menu: "Montserrat", Arial, sans-serif;
   --fonte-corpo: "Montserrat", Arial, sans-serif;
 }
