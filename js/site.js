@@ -35,10 +35,8 @@ const MENU = [
     id: "homenagens", rotulo: "Time do casamento", href: "homenagens.html", fases: AMBAS,
     sub: CONTENT.homenagens.grupos.map((g) => ({ rotulo: g.titulo, href: `homenagens.html#${g.id}` })),
   },
-  {
-    id: "galeria", rotulo: "Galeria", href: "galeria.html", fases: AMBAS,
-    sub: CONTENT.galeria.secoes.map((s) => ({ rotulo: s.titulo, href: `galeria.html#${s.id}` })),
-  },
+  // Galeria sem submenu: as seções agora vêm do banco (painel > Galeria)
+  { id: "galeria", rotulo: "Galeria", href: "galeria.html", fases: AMBAS },
   { id: "guia", rotulo: "Guia da cidade", href: "guia.html", fases: ["antes"] },
   { id: "presentes", rotulo: "Presentes", href: "presentes.html", fases: ["antes"] },
   { id: "mural", rotulo: "Mural de recados", href: "mural.html", fases: AMBAS },

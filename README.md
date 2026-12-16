@@ -101,11 +101,11 @@ logins mostram "Preencha SUPABASE_URL e SUPABASE_ANON_KEY em config.js".
   Na lista dá pra **Desativar** (impede o acesso, reversível), **Nova senha** e **Excluir** (definitivo).
 - **Orientações para os padrinhos**: painel > Orientações > escrever (entra como rascunho) > Publicar.
   Só as publicadas aparecem na área dos padrinhos. A "Ordem" define a sequência (menor primeiro).
-- **Galeria de fotos**: copie as fotos para `assets/galeria/jantar-noivado/` e `assets/galeria/cha-de-panela/`
-  e liste os nomes em `content.js` (bloco `galeria`), por exemplo
-  `fotos: ["01.jpg", { arquivo: "02.jpg", legenda: "Brinde" }]`. As seções aparecem na ordem do arquivo
-  (jantar primeiro, chá depois). Clicar numa foto amplia; setas do teclado navegam. Reduza as fotos
-  (≈1600 px de largura) antes de subir, senão o site fica pesado no celular.
+- **Galeria de fotos**: painel > Galeria > escolher a seção > selecionar as fotos (várias de uma vez) > Enviar.
+  O navegador reduz cada foto (1600 px + miniatura de 600 px) antes de subir pro Storage do Supabase
+  (bucket `galeria`, criado pelo `schema.sql`). Na lista dá pra pôr legenda, mudar a ordem, ocultar e excluir.
+  As seções (jantar de noivado, chá de panela...) ficam em "Seções da galeria", no fim da aba.
+  Clicar numa foto do site amplia; setas do teclado navegam.
 - **Presentes**: painel > Presentes > preencher nome, preço, imagem (URL), cor desejada, links de sites
   (use seus links de afiliado), lojas físicas e, se quiser, uma "dica dos noivos". Ao cadastrar, o presente já
   entra na lista pública (desmarque "Publicar" para guardar como rascunho). O painel mostra todos, com a marcação

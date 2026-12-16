@@ -1,5 +1,6 @@
 import { CONTENT } from "../../content.js";
 import { $, el, iniciaPagina, cabecalho } from "../site.js";
+import { supabase } from "../supabase.js";
 
 if (iniciaPagina("galeria")) {
   const G = CONTENT.galeria;
@@ -32,19 +33,22 @@ if (iniciaPagina("galeria")) {
   });
 
   // ---------- Seções (uma embaixo da outra) ----------
-  function secao(s) {
-    const base = s.pasta ? `${s.pasta.replace(/\/$/, "")}/` : "";
+  // Tudo vem do Supabase: os noivos enviam as fotos pela aba "Galeria" do painel.
+  const urlFoto = (caminho) => supabase.storage.from("galeria").getPublicUrl(caminho).data.publicUrl;
+  const ancora = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+  function secao(s, lista) {
     const grade = el("div", { className: "galeria" });
     const vazio = el("p", { className: "texto-centro galeria__vazio", textContent: G.vazio, hidden: true });
     const confereVazio = () => { vazio.hidden = grade.children.length > 0; };
 
-    for (const f of s.fotos) {
-      const { arquivo, legenda = "" } = typeof f === "string" ? { arquivo: f } : f;
+    for (const f of lista) {
+      const legenda = f.legenda || "";
       const fig = el("figure", { className: "foto" });
-      fig.dataset.src = /^(https?:)?\/\//.test(arquivo) ? arquivo : base + arquivo;
+      fig.dataset.src = urlFoto(f.caminho);
       fig.dataset.legenda = legenda;
 
-      const img = el("img", { src: fig.dataset.src, alt: legenda, loading: "lazy" });
+      const img = el("img", { src: urlFoto(f.miniatura || f.caminho), alt: legenda, loading: "lazy" });
       img.addEventListener("error", () => { fig.remove(); confereVazio(); }); // arquivo não encontrado: some
       const botao = el("button", { type: "button", className: "foto__btn", "aria-label": legenda ? `Ampliar: ${legenda}` : "Ampliar foto" }, img);
       botao.addEventListener("click", () => {
@@ -58,14 +62,28 @@ if (iniciaPagina("galeria")) {
     }
     confereVazio();
 
-    return el("section", { id: s.id, className: "grupo" },
+    return el("section", { id: ancora(s.titulo), className: "grupo" },
       el("h2", { textContent: s.titulo }),
-      s.data ? el("p", { className: "galeria__data texto-centro", textContent: s.data }) : null,
+      s.data_texto ? el("p", { className: "galeria__data texto-centro", textContent: s.data_texto }) : null,
       s.texto ? el("p", { className: "texto-centro", textContent: s.texto }) : null,
       grade,
       vazio
     );
   }
 
-  $("secoes").replaceChildren(...G.secoes.map(secao));
+  const semFotos = () => $("secoes").replaceChildren(el("p", { className: "texto-centro galeria__vazio", textContent: G.vazio }));
+
+  if (!supabase) semFotos();
+  else {
+    const [s, f] = await Promise.all([
+      supabase.from("galeria_secoes").select("id, titulo, data_texto, texto").order("ordem").order("created_at"),
+      supabase.from("galeria_fotos").select("secao_id, caminho, miniatura, legenda").eq("publicado", true).order("ordem").order("created_at"),
+    ]);
+    if (s.error || f.error || !s.data.length) semFotos();
+    else {
+      $("secoes").replaceChildren(...s.data.map((sec) => secao(sec, f.data.filter((x) => x.secao_id === sec.id))));
+      // abriu com #ancora (ex: galeria.html#cha-de-panela): rola até a seção depois de montar
+      if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
+    }
+  }
 }
