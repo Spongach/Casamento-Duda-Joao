@@ -368,7 +368,7 @@ $("formPresente").addEventListener("submit", async (ev) => {
 
   limpaFormPresente();
   msg.className = "sucesso";
-  msg.textContent = "Presente salvo! 💛";
+  msg.textContent = "Presente salvo!";
   carregaPresentes();
 });
 
@@ -378,7 +378,7 @@ let rsvpBusca = "";
 const linhaRsvp = (r) =>
   el("li", {},
     el("div", {},
-      el("strong", { textContent: `${r.vai ? "✅" : "❌"} ${r.nome}` }),
+      el("strong", { textContent: r.nome }), " ", el("span", { className: `badge ${r.vai ? "sit-vai" : "sit-nao"}`, textContent: r.vai ? "Vai" : "Não vai" }),
       r.acompanhantes.length ? el("p", { textContent: `Acompanhantes: ${r.acompanhantes.join(", ")}` }) : null,
       r.restricao ? el("p", { textContent: `Restrição: ${r.restricao}` }) : null,
       el("small", { textContent: `Respondeu em ${new Date(r.created_at).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" })}` })

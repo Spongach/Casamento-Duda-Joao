@@ -24,16 +24,17 @@ export const CONTENT = {
   },
 
   // Caixinhas clicáveis da página principal. "fases" controla quando aparecem.
+  // "icone" é o nome de um desenho de js/icones.js: local, convite, presente, traje, camera, cidade, carta, fotos, lupa.
   caixinhas: [
-    { icone: "📍", titulo: "Local", texto: "Como chegar", url: "[LINK_GOOGLE_MAPS]", fases: ["antes"] },
-    { icone: "✉️", titulo: "Confirmar presença", texto: "Responda até 10/09", url: "rsvp.html", fases: ["antes"] },
-    { icone: "🎁", titulo: "Lista de presentes", texto: "Sugestões de presentes", url: "presentes.html", fases: ["antes"] },
-    { icone: "👔", titulo: "Traje", texto: "Veja o que vestir", url: "#traje", fases: ["antes"] },
-    { icone: "📷", titulo: "Galeria de fotos", texto: "Nossos momentos até aqui", url: "galeria.html", fases: ["antes", "depois"] },
-    { icone: "🏙️", titulo: "Guia da cidade", texto: "Onde ficar, comer e passear", url: "guia.html", fases: ["antes"] },
-    { icone: "💌", titulo: "Mural de recados", texto: "Deixe uma mensagem pra gente", url: "mural.html", fases: ["antes", "depois"] },
-    { icone: "📸", titulo: "Fotos", texto: "Reviva a festa", url: "fotos.html", fases: ["depois"] },
-    { icone: "🔎", titulo: "Achados e perdidos", texto: "Esqueceu algo?", url: "achados.html", fases: ["depois"] },
+    { icone: "local", titulo: "Local", texto: "Como chegar", url: "[LINK_GOOGLE_MAPS]", fases: ["antes"] },
+    { icone: "convite", titulo: "Confirmar presença", texto: "Responda até 10/09", url: "rsvp.html", fases: ["antes"] },
+    { icone: "presente", titulo: "Lista de presentes", texto: "Sugestões de presentes", url: "presentes.html", fases: ["antes"] },
+    { icone: "traje", titulo: "Traje", texto: "Veja o que vestir", url: "#traje", fases: ["antes"] },
+    { icone: "camera", titulo: "Galeria de fotos", texto: "Nossos momentos até aqui", url: "galeria.html", fases: ["antes", "depois"] },
+    { icone: "cidade", titulo: "Guia da cidade", texto: "Onde ficar, comer e passear", url: "guia.html", fases: ["antes"] },
+    { icone: "carta", titulo: "Mural de recados", texto: "Deixe uma mensagem pra gente", url: "mural.html", fases: ["antes", "depois"] },
+    { icone: "fotos", titulo: "Fotos", texto: "Reviva a festa", url: "fotos.html", fases: ["depois"] },
+    { icone: "lupa", titulo: "Achados e perdidos", texto: "Esqueceu algo?", url: "achados.html", fases: ["depois"] },
   ],
 
   traje: {
@@ -101,7 +102,7 @@ export const CONTENT = {
   galeria: {
     titulo: "Galeria de fotos",
     texto: "[TEXTO: momentos especiais da nossa caminhada até o grande dia]",
-    vazio: "As fotos vão aparecer aqui em breve. 💛",
+    vazio: "As fotos vão aparecer aqui em breve.",
     secoes: [
       {
         id: "jantar-noivado", // vira âncora (galeria.html#jantar-noivado)
@@ -150,17 +151,17 @@ export const CONTENT = {
     textoIntro: "[TEXTO EXPLICANDO POR QUE ESCOLHEMOS ESSES PRESENTES]",
     textoPresencial:
       "[TEXTO: compra presencial também é muito bem-vinda — o link é só um facilitador pra quem preferir comprar online]",
-    vazio: "Em breve, a nossa lista vai aparecer aqui. 💛",
+    vazio: "Em breve, a nossa lista vai aparecer aqui.",
     botaoPresentear: "Presentear",
-    semOpcoes: "Em breve a gente coloca aqui as opções de compra. 💛",
+    semOpcoes: "Em breve a gente coloca aqui as opções de compra.",
     // Aparece dentro do "Presentear" quando o presente tem links online (transparência sobre links de afiliados)
-    avisoAfiliados: "Alguns links são de afiliados: se você comprar por eles, a gente ganha uma pequena comissão, sem custo extra pra você. 💛",
+    avisoAfiliados: "Alguns links são de afiliados: se você comprar por eles, a gente ganha uma pequena comissão, sem custo extra pra você.",
     // Duas abas na página: a lista e uma aba bem discreta com o que preferimos evitar
     abas: { lista: "Lista de presentes", evitar: "Pra acertar em cheio" },
     evitar: {
       titulo: "O que já temos ou não combina com a gente",
       texto:
-        "Cada gesto de carinho já nos deixa muito felizes! Só pra facilitar a sua escolha, deixamos aqui o que já temos ou o que não combina tanto com o nosso jeito de montar a casa. 💛",
+        "Cada gesto de carinho já nos deixa muito felizes! Só pra facilitar a sua escolha, deixamos aqui o que já temos ou o que não combina tanto com o nosso jeito de montar a casa.",
       // Lista geral (aparece em ordem alfabética). Dicas de um presente específico ficam no cadastro dele, no painel.
       itens: ["[ITEM — ex: jogos de copos coloridos]", "[ITEM — ex: objetos de decoração grandes]"],
     },
@@ -172,14 +173,14 @@ export const CONTENT = {
     dataLimiteISO: "2027-09-10T23:59:59-03:00", // depois dessa data o formulário fecha sozinho
     dataLimiteTexto: "10 de setembro de 2027",
     maxAcompanhantes: 5,
-    msgSucesso: "Presença registrada! Obrigado por celebrar com a gente. 💛",
+    msgSucesso: "Presença registrada! Obrigado por celebrar com a gente.",
     msgEncerrado: "As confirmações foram encerradas. Se precisar, fale diretamente com a gente.",
   },
 
   mural: {
     titulo: "Mural de recados",
     texto: "[TEXTO: deixe uma mensagem de carinho pra gente]",
-    msgEnviado: "Recado enviado! Ele aparece no mural depois que a gente aprovar. 💛",
+    msgEnviado: "Recado enviado! Ele aparece no mural depois que a gente aprovar.",
     vazio: "", // texto quando ainda não há recados aprovados (vazio = não mostra nada)
   },
 

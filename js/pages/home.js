@@ -1,5 +1,6 @@
 import { CONTENT } from "../../content.js";
 import { $, el, fase, iniciaPagina, linkOk, linkExterno } from "../site.js";
+import { icone } from "../icones.js";
 
 if (iniciaPagina("casamento")) {
   const botaoLink = (id, url) => {
@@ -23,7 +24,7 @@ if (iniciaPagina("casamento")) {
     const alvo = new Date(CONTENT.dataISO).getTime();
     const atualiza = () => {
       let falta = alvo - Date.now();
-      if (falta <= 0) { $("contador").textContent = "É hoje! 💍"; return; }
+      if (falta <= 0) { $("contador").textContent = "É hoje!"; return; }
       const d = Math.floor(falta / 86400000); falta %= 86400000;
       const h = Math.floor(falta / 3600000); falta %= 3600000;
       const m = Math.floor(falta / 60000);
@@ -53,7 +54,7 @@ if (iniciaPagina("casamento")) {
       .filter((c) => c.fases.includes(fase))
       .map((c) => {
         const conteudo = [
-          el("div", { className: "icone", textContent: c.icone }),
+          el("div", { className: "icone", innerHTML: icone(c.icone) }),
           el("h3", { textContent: c.titulo }),
           el("p", { textContent: c.texto }),
         ];

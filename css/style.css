@@ -81,7 +81,7 @@ a { color: var(--cor-destaque); }
 .caixinhas { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; }
 .caixinha { display: block; text-decoration: none; color: inherit; background: var(--cor-card); border-radius: var(--raio); padding: 1.4rem; text-align: center; box-shadow: var(--sombra); transition: transform .15s; }
 a.caixinha:hover { transform: translateY(-3px); }
-.caixinha .icone { font-size: 2rem; }
+.caixinha .icone { font-size: 2rem; line-height: 0; }
 .caixinha h3 { margin: .4rem 0 .2rem; }
 .caixinha small { color: var(--cor-destaque); }
 

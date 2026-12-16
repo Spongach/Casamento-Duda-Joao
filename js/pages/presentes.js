@@ -51,8 +51,8 @@ if (iniciaPagina("presentes")) {
     $("pTitulo").textContent = p.nome;
     mostra("pPreco", p.preco != null ? reais(p.preco) : "");
     mostra("pMotivo", p.motivo);
-    mostra("pCor", p.cor ? `🎨 Cor que queremos: ${p.cor}` : "");
-    mostra("pDica", p.nao_gostamos ? `💡 Uma dica dos noivos: ${p.nao_gostamos}` : "");
+    mostra("pCor", p.cor ? `Cor que queremos: ${p.cor}` : "");
+    mostra("pDica", p.nao_gostamos ? `Uma dica dos noivos: ${p.nao_gostamos}` : "");
 
     const links = lista(p.links).filter((l) => urlOk(l.url));
     if (!links.length && urlOk(p.link_url)) links.push({ loja: "Ver na loja", url: p.link_url }); // presente antigo (1 link só)
