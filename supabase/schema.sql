@@ -292,3 +292,70 @@ alter table cortejo_criancas enable row level security;
 drop policy if exists "admins gerenciam cortejo" on cortejo_criancas;
 create policy "admins gerenciam cortejo" on cortejo_criancas
   for all using (is_admin()) with check (is_admin());
+
+-- ============ GALERIA DE FOTOS (o casal envia pelo painel) ============
+-- Seções = eventos (jantar de noivado, chá de panela...). Aparecem na página
+-- galeria.html uma embaixo da outra, pela "ordem".
+create table if not exists galeria_secoes (
+  id uuid primary key default gen_random_uuid(),
+  titulo text not null check (char_length(titulo) between 1 and 80),
+  data_texto text check (data_texto is null or char_length(data_texto) <= 60),
+  texto text check (texto is null or char_length(texto) <= 600),
+  ordem int not null default 0,
+  created_at timestamptz not null default now()
+);
+alter table galeria_secoes enable row level security;
+drop policy if exists "qualquer um ve secoes da galeria" on galeria_secoes;
+create policy "qualquer um ve secoes da galeria" on galeria_secoes
+  for select using (true);
+drop policy if exists "admins gerenciam secoes da galeria" on galeria_secoes;
+create policy "admins gerenciam secoes da galeria" on galeria_secoes
+  for all using (is_admin()) with check (is_admin());
+
+-- As duas seções que já existiam no site (só entram se a tabela estiver vazia)
+insert into galeria_secoes (titulo, ordem)
+select t, o from (values ('Jantar de noivado', 1), ('Chá de panela', 2)) v(t, o)
+where not exists (select 1 from galeria_secoes);
+
+-- Fotos: o arquivo fica no Storage (bucket "galeria"); aqui fica só o caminho.
+-- "caminho" = foto grande (abre ampliada), "miniatura" = versão leve da grade.
+create table if not exists galeria_fotos (
+  id uuid primary key default gen_random_uuid(),
+  secao_id uuid not null references galeria_secoes(id) on delete restrict,
+  caminho text not null check (char_length(caminho) <= 200),
+  miniatura text check (miniatura is null or char_length(miniatura) <= 200),
+  legenda text check (legenda is null or char_length(legenda) <= 200),
+  ordem int not null default 0,
+  publicado boolean not null default true,
+  created_at timestamptz not null default now()
+);
+create index if not exists galeria_fotos_secao on galeria_fotos (secao_id, ordem);
+alter table galeria_fotos enable row level security;
+drop policy if exists "ver fotos publicadas" on galeria_fotos;
+create policy "ver fotos publicadas" on galeria_fotos
+  for select using (publicado = true or is_admin());
+drop policy if exists "admins gerenciam fotos" on galeria_fotos;
+create policy "admins gerenciam fotos" on galeria_fotos
+  for all using (is_admin()) with check (is_admin());
+
+-- Bucket público "galeria" (qualquer um vê as fotos pelo link; só o casal envia/apaga).
+-- Até 5 MB por arquivo e só imagens. O painel já reduz cada foto antes de enviar.
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('galeria', 'galeria', true, 5242880, array['image/jpeg', 'image/webp', 'image/png'])
+on conflict (id) do update set
+  public = excluded.public,
+  file_size_limit = excluded.file_size_limit,
+  allowed_mime_types = excluded.allowed_mime_types;
+
+drop policy if exists "casal ve arquivos da galeria" on storage.objects;
+create policy "casal ve arquivos da galeria" on storage.objects
+  for select to authenticated using (bucket_id = 'galeria' and public.is_admin());
+drop policy if exists "casal envia fotos da galeria" on storage.objects;
+create policy "casal envia fotos da galeria" on storage.objects
+  for insert to authenticated with check (bucket_id = 'galeria' and public.is_admin());
+drop policy if exists "casal troca fotos da galeria" on storage.objects;
+create policy "casal troca fotos da galeria" on storage.objects
+  for update to authenticated using (bucket_id = 'galeria' and public.is_admin()) with check (bucket_id = 'galeria' and public.is_admin());
+drop policy if exists "casal apaga fotos da galeria" on storage.objects;
+create policy "casal apaga fotos da galeria" on storage.objects
+  for delete to authenticated using (bucket_id = 'galeria' and public.is_admin());

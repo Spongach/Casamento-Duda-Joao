@@ -100,33 +100,13 @@ export const CONTENT = {
     ],
   },
 
-  // Galeria: UMA página só, as seções aparecem uma depois da outra (de cima pra baixo, na ordem daqui).
-  // Como colocar fotos: copie os arquivos para a pasta da seção (assets/galeria/...) e liste o nome abaixo.
-  //   fotos: ["01.jpg", "02.jpg", { arquivo: "03.jpg", legenda: "Brinde com os padrinhos" }]
-  // Dica: reduza as fotos antes (≈1600 px de largura) pro site abrir rápido no celular.
-  // Quer outro evento? Copie um bloco { ... } de seção e mude id, título e pasta.
+  // Galeria: UMA página só, as seções aparecem uma depois da outra.
+  // As fotos e as seções (jantar de noivado, chá de panela...) são cadastradas no
+  // painel dos noivos, aba "Galeria". Aqui ficam só os textos fixos da página.
   galeria: {
     titulo: "Galeria de fotos",
     texto: "[TEXTO: momentos especiais da nossa caminhada até o grande dia]",
     vazio: "As fotos vão aparecer aqui em breve.",
-    secoes: [
-      {
-        id: "jantar-noivado", // vira âncora (galeria.html#jantar-noivado)
-        titulo: "Jantar de noivado",
-        data: "[DATA DO JANTAR]",
-        texto: "[TEXTO CURTO SOBRE O JANTAR DE NOIVADO]",
-        pasta: "assets/galeria/jantar-noivado",
-        fotos: [],
-      },
-      {
-        id: "cha-de-panela",
-        titulo: "Chá de panela",
-        data: "[DATA DO CHÁ DE PANELA]",
-        texto: "[TEXTO CURTO SOBRE O CHÁ DE PANELA]",
-        pasta: "assets/galeria/cha-de-panela",
-        fotos: [],
-      },
-    ],
   },
 
   guia: {

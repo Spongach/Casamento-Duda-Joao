@@ -53,6 +53,7 @@
         <button data-aba="rsvp">Confirmados</button>
         <button data-aba="padrinhos">Padrinhos</button>
         <button data-aba="presentes">Presentes</button>
+        <button data-aba="galeria">Galeria</button>
         <button data-aba="recados">Recados</button>
         <button data-aba="achados">Achados</button>
         <button data-aba="orientacoes">Orientações</button>
@@ -229,6 +230,47 @@
         </form>
         <h3>Todos os presentes cadastrados <span id="presContagem"></span></h3>
         <ul id="listaPresentes" class="lista"></ul>
+      </section>
+
+      <!-- Galeria de fotos -->
+      <section id="aba-galeria" class="aba" hidden>
+        <h2>Galeria de fotos</h2>
+        <p class="dica">Escolha a seção, selecione as fotos (pode várias de uma vez) e clique em Enviar. Elas aparecem na hora na página <b>Galeria de fotos</b> do site. Cada foto é reduzida aqui no navegador antes de subir, então pode mandar direto do celular.</p>
+
+        <form id="formGaleria" class="form">
+          <label>Seção
+            <select id="galSecao" required></select>
+          </label>
+          <input id="galArquivos" type="file" accept="image/*" multiple required aria-label="Fotos">
+          <button type="submit" id="galEnviar">Enviar fotos</button>
+          <progress id="galProgresso" max="1" value="0" hidden></progress>
+          <p id="galMsg" role="alert"></p>
+        </form>
+
+        <div class="linha-acoes">
+          <label class="gal-filtro">Ver fotos da seção
+            <select id="galVer"></select>
+          </label>
+          <span id="galContagem" class="dica"></span>
+        </div>
+        <ul id="listaGaleria" class="gal-grade"></ul>
+
+        <details class="conta" id="galSecoesBox">
+          <summary>Seções da galeria (eventos)</summary>
+          <p class="dica">Cada seção é um bloco na página da galeria, na ordem abaixo. Só dá pra excluir uma seção depois de apagar as fotos dela.</p>
+          <form id="formSecao" class="form">
+            <div class="linha-campo">
+              <input id="secTitulo" placeholder="Título (ex: Chá de panela)" required maxlength="80">
+              <input id="secData" placeholder="Data (ex: 12 de março de 2027)" maxlength="60">
+              <input id="secOrdem" type="number" step="1" placeholder="Ordem">
+            </div>
+            <textarea id="secTexto" rows="2" placeholder="Texto curto sobre o evento (opcional)" maxlength="600"></textarea>
+            <button type="submit" id="secSalvar">Criar seção</button>
+            <button type="button" id="secCancelar" class="sec" hidden>Cancelar edição</button>
+            <p id="secMsg" role="alert"></p>
+          </form>
+          <ul id="listaSecoes" class="lista"></ul>
+        </details>
       </section>
 
       <!-- Convidados (lista dos noivos) + daminhas e pajens -->
