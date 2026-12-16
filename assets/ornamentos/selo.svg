@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 60" fill="none">
-  <!-- Moldura do selo de aviso (cantos chanfrados, filete duplo). Usada com border-image. -->
-  <path d="M13 3H187L197 13V47L187 57H13L3 47V13Z" fill="#f4e7da" stroke="#b5727a" stroke-width="1.4"/>
-  <path d="M16 8H184L192 16V44L184 52H16L8 44V16Z" stroke="#c99aa0" stroke-width=".9"/>
-</svg>

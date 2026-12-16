@@ -21,7 +21,7 @@ if (iniciaPagina("casamento")) {
 
   // Contador (antes) ou agradecimento (depois)
   if (fase === "depois") {
-    $("contador").hidden = true;
+    $("contagem").hidden = true;
     $("agradecimento").hidden = false;
     $("agradecimento").textContent = CONTENT.textoAgradecimento;
     $("boasVindas").parentElement.hidden = true;
@@ -36,7 +36,7 @@ if (iniciaPagina("casamento")) {
       const s = Math.floor((falta % 60000) / 1000);
       $("contador").replaceChildren(
         ...[["dias", d], ["horas", h], ["min", m], ["seg", s]].map(([rotulo, n]) =>
-          el("div", {}, el("strong", { textContent: String(n).padStart(2, "0") }), rotulo)
+          el("div", { className: "contador__quadro" }, el("strong", { textContent: String(n).padStart(2, "0") }), el("span", { textContent: rotulo }))
         )
       );
     };

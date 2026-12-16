@@ -90,3 +90,28 @@ label.check input { width: auto; }
 .gal-item__acoes button { padding: .3rem .6rem; font-size: .8rem; }
 .gal-item__acoes button:disabled { opacity: .35; cursor: default; }
 .gal-vazio { grid-column: 1 / -1; font-style: italic; opacity: .75; }
+
+/* ---------- Tema leve (bordô + creme) para o painel e a área dos padrinhos ---------- */
+#telaPainel .admin__topo {
+  position: sticky; top: 0; z-index: 20;
+  background: url("../assets/ornamentos/fundo-bordo.webp") center / cover, #6b1622;
+  color: #f6e8d4;
+  border-bottom: 3px double #c08a90;
+  box-shadow: 0 4px 16px rgba(40, 5, 12, .3);
+}
+#telaPainel .admin__topo > strong { font-family: var(--fonte-titulo); font-weight: 400; font-size: 1.25rem; letter-spacing: .04em; }
+#telaPainel .abas button { color: #f6e8d4; }
+#telaPainel .abas button:hover { background: rgba(246, 232, 212, .12); }
+#telaPainel .abas button.ativa { background: #f6eedf; color: var(--marsala); border-color: #c08a90; }
+#telaPainel .admin__topo button.sec { color: #f6e8d4; border-color: rgba(246, 232, 212, .6); }
+#telaPainel .admin__topo button.sec:hover { background: rgba(246, 232, 212, .15); }
+#telaPainel .admin__corpo > h2,
+#telaPainel .aba > h2 { color: var(--bordo); }
+#telaPainel .aba > h2::after,
+#telaPainel .admin__corpo > h2::after {
+  content: ""; display: block; width: 180px; height: 26px; margin-top: .25rem;
+  background: url("../assets/ornamentos/divisor.webp") no-repeat left center / contain;
+}
+#telaPainel .lista li, #telaPainel .resumo div, #telaPainel .cartao-planilha, #telaPainel details.conta {
+  border: 1px solid rgba(192, 138, 144, .55);
+}
