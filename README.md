@@ -11,7 +11,11 @@ homenagens.html     Time do casamento (padrinhos, pais, avós)
 guia.html           Guia da cidade
 presentes.html      Lista de presentes (vem do painel dos noivos)
 mural.html          Mural de recados (com aprovação)
-rsvp.html           Confirmação de presença (fecha sozinha na data limite)
+rsvp.html           Confirmação de presença (fecha sozinha na data limite; o banco também recusa depois dela)
+404.html            Página "não encontrada" (o GitHub Pages usa sozinho em qualquer link errado)
+site.webmanifest    Nome e ícone quando o convidado salva o site na tela inicial do celular
+favicon.ico         Ícone da aba (monograma MJ); os outros tamanhos ficam em assets/icones-site/
+assets/casamento.ics Evento pro botão "Adicionar à agenda" (iPhone/Outlook): mudou a data? mude aqui também
 galeria.html        Galeria de fotos: jantar de noivado e, mais abaixo, chá de panela (página única)
 fotos.html          Pós-festa: álbum + QR Code
 achados.html        Pós-festa: achados e perdidos
@@ -28,6 +32,8 @@ js/pages/*.js       lógica de cada página
 js/admin.js         lógica da área dos noivos
 js/padrinhos.js     lógica da área dos padrinhos
 js/supabase.js      cliente Supabase
+js/qrcode-admin.js  aba "QR Code" do painel (cartão do convite + PNG/SVG pra gráfica)
+js/vendor/qrcode.mjs gerador de QR Code (qrcode-generator, licença MIT), sem depender de CDN
 supabase/schema.sql tabelas + segurança (RLS) — pode rodar quantas vezes quiser
 supabase/functions/gerir-usuarios/index.ts   função de servidor que cria/gerencia padrinhos
 supabase/functions/avisar-noivos/index.ts    função de servidor que manda e-mail aos noivos (RSVP e recados)

@@ -147,6 +147,23 @@ $$;
 alter table rsvps drop constraint if exists rsvps_acompanhantes_validos;
 alter table rsvps add constraint rsvps_acompanhantes_validos check (acompanhantes_ok(acompanhantes));
 
+-- Prazo do RSVP: depois de 10/09/2027 23h59 (Brasília) o banco recusa novas
+-- confirmações, mesmo que alguém tente enviar direto pela API ou com o relógio
+-- do celular errado. O site mostra uma mensagem carinhosa no lugar do formulário.
+-- Pra mudar o prazo: troque a data aqui E em content.js (rsvp.dataLimiteISO) e
+-- rode este arquivo de novo. Os noivos (papel casal) continuam podendo inserir.
+create or replace function rsvp_no_prazo() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  if now() > timestamptz '2027-09-10 23:59:59-03' and not is_admin() then
+    raise exception 'As confirmações de presença foram encerradas.';
+  end if;
+  return new;
+end
+$$;
+drop trigger if exists prazo_rsvps on rsvps;
+create trigger prazo_rsvps before insert on rsvps for each row execute function rsvp_no_prazo();
+
 -- ============ RECADOS (entram pendentes; só aprovados aparecem) ============
 create table if not exists recados (
   id uuid primary key default gen_random_uuid(),

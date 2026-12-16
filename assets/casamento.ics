@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Maria e Joao//Casamento//PT-BR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:casamento-maria-joao-20271010@convite
+DTSTAMP:20261216T120000Z
+DTSTART:20271010T183000Z
+SUMMARY:Casamento de Maria & João
+LOCATION:Recanto dos Anjos\, Av. A - Chácara de Recreio Mansões do Planal
+ to\, Anápolis - GO\, 75073-000
+DESCRIPTION:Cerimônia e recepção no Recanto dos Anjos. Traje: Esporte Fi
+ no. Confirme sua presença no site até 10 de setembro de 2027.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Amanhã é o casamento de Maria & João
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

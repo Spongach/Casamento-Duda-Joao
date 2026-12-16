@@ -6,9 +6,24 @@ if (iniciaPagina("rsvp")) {
   const R = CONTENT.rsvp;
   cabecalho(R.titulo, R.texto);
 
+  // Depois da data limite: no lugar do formulário, um recado carinhoso dos noivos
+  const mostraEncerrado = () => {
+    $("texto").hidden = true;
+    $("formRsvp").replaceWith(
+      el("div", { className: "aviso-carinho", role: "status" },
+        el("h2", { textContent: R.msgEncerradoTitulo }),
+        el("p", { textContent: R.msgEncerrado }),
+        el("p", { textContent: R.msgEncerradoMural }),
+        el("p", { className: "assinatura", textContent: CONTENT.noivos }),
+        el("div", { className: "botoes" },
+          el("a", { className: "botao", href: "mural.html", textContent: "Deixar um recado" }),
+          el("a", { className: "botao sec", href: "index.html", textContent: "Voltar ao início" })))
+    );
+  };
+
   const encerrado = Date.now() > new Date(R.dataLimiteISO).getTime();
   if (encerrado) {
-    $("formRsvp").replaceWith(el("p", { className: "destaque texto-centro", textContent: R.msgEncerrado }));
+    mostraEncerrado();
   } else {
     $("texto").textContent = `${R.texto} (até ${R.dataLimiteTexto})`;
 
@@ -51,6 +66,8 @@ if (iniciaPagina("rsvp")) {
       });
       btn.disabled = false;
 
+      // O banco também recusa depois da data limite (caso o relógio do celular esteja errado)
+      if (error && /encerrad/i.test(error.message || "")) { mostraEncerrado(); return; }
       if (error) { status.textContent = "Não foi possível enviar. Tente de novo em instantes."; return; }
       ev.target.reset();
       $("blocoAcomp").hidden = true;

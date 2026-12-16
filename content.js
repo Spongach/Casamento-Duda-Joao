@@ -17,6 +17,16 @@ export const CONTENT = {
     "Maria Eduarda e João Vitor, juntamente com seus pais, têm a honra de te convidar para seu casamento, onde será celebrado o amor e as misericórdias do Senhor.",
   textoAgradecimento: "[TEXTO DE AGRADECIMENTO PÓS-CASAMENTO]",
 
+  // Botão "Adicionar à agenda" (logo abaixo da data, na capa).
+  // O Google Agenda usa estes dados. Para iPhone/Outlook o site usa o arquivo
+  // assets/casamento.ics: se mudar data, horário ou local, atualize ele também.
+  agenda: {
+    titulo: "Casamento de Maria & João",
+    descricao:
+      "Cerimônia e recepção no Recanto dos Anjos. Traje: Esporte Fino. Confirme sua presença no site até 10 de setembro de 2027.",
+    icsUrl: "assets/casamento.ics",
+  },
+
   local: {
     nome: "Recanto dos Anjos",
     endereco: "Av. A - Chácara de Recreio Mansões do Planalto, Anápolis - GO, 75073-000",
@@ -160,7 +170,12 @@ export const CONTENT = {
     dataLimiteTexto: "10 de setembro de 2027",
     maxAcompanhantes: 5,
     msgSucesso: "Presença registrada! Obrigado por celebrar com a gente.",
-    msgEncerrado: "As confirmações foram encerradas. Se precisar, fale diretamente com a gente.",
+    // Depois da data limite o formulário some e aparece esta mensagem (o banco também recusa envios atrasados)
+    msgEncerradoTitulo: "Obrigado pelo carinho",
+    msgEncerrado:
+      "As confirmações de presença foram encerradas em 10 de setembro, e agora estamos cuidando de cada detalhe com muito amor para receber quem vai celebrar com a gente. Se você ainda não conseguiu responder e deseja muito estar conosco, fale diretamente com a gente: vamos adorar conversar com você.",
+    msgEncerradoMural: "Enquanto isso, que tal deixar uma mensagem no nosso mural de recados?",
+    caixinhaEncerrado: "Confirmações encerradas", // texto da caixinha na página inicial depois da data limite
   },
 
   mural: {
@@ -182,6 +197,13 @@ export const CONTENT = {
     texto: "[TEXTO: esqueceu algo na festa? Veja se está aqui]",
     contato: "[COMO FALAR COM A GENTE — ex: WhatsApp (00) 00000-0000]",
     vazio: "Nenhum item no momento.",
+  },
+
+  // Página de "não encontrado" (quando alguém digita um link errado)
+  pagina404: {
+    titulo: "Este caminho se perdeu",
+    texto:
+      "Parece que esta página não existe, ou o link chegou até você com alguma letrinha diferente. Mas fique tranquilo: o caminho até a nossa celebração continua aberto, e vai ser uma alegria ter você com a gente.",
   },
 
   rodape: "[TEXTO DO RODAPÉ]",

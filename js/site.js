@@ -114,7 +114,8 @@ function montaNav(paginaId) {
 
 // Chamar no começo de cada página. Retorna false se a página não existe na fase atual.
 export function iniciaPagina(paginaId) {
-  const item = MENU.find((m) => m.id === paginaId);
+  // Páginas fora do menu (ex.: 404) usam um item próprio, visível nas duas fases
+  const item = MENU.find((m) => m.id === paginaId) || { rotulo: paginaId, fases: AMBAS };
   document.title = `${item.rotulo} — ${CONTENT.noivos}`;
   $("nav").replaceChildren(montaNav(paginaId));
   const rodape = $("rodape");

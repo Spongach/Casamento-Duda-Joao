@@ -17,6 +17,23 @@ if (iniciaPagina("casamento")) {
   }
   $("noivos").textContent = CONTENT.noivos;
   $("data").textContent = CONTENT.dataTexto;
+
+  // Adicionar à agenda: Google Agenda por link; iPhone/Outlook pelo arquivo .ics
+  const A = CONTENT.agenda;
+  if (A && fase === "antes") {
+    const utc = (iso) => new Date(iso).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+    const L0 = CONTENT.local;
+    const p = new URLSearchParams({
+      action: "TEMPLATE",
+      text: A.titulo,
+      details: A.descricao,
+      location: `${L0.nome}, ${L0.endereco}`,
+      ctz: "America/Sao_Paulo",
+    });
+    $("agendaGoogle").href = `https://calendar.google.com/calendar/render?${p}&dates=${utc(CONTENT.dataISO)}/${utc(CONTENT.dataISO)}`; // sem horário de fim: início = fim
+    $("agendaIcs").href = A.icsUrl;
+    $("agenda").hidden = false;
+  }
   $("boasVindas").textContent = CONTENT.textoBoasVindas;
 
   // Contador (antes) ou agradecimento (depois)
@@ -54,9 +71,11 @@ if (iniciaPagina("casamento")) {
   botaoLink("btnWaze", L.wazeUrl);
 
   // Caixinhas
+  const rsvpEncerrado = Date.now() > new Date(CONTENT.rsvp.dataLimiteISO).getTime();
   $("caixinhas").replaceChildren(
     ...CONTENT.caixinhas
       .filter((c) => c.fases.includes(fase))
+      .map((c) => (rsvpEncerrado && c.url === "rsvp.html" ? { ...c, texto: CONTENT.rsvp.caixinhaEncerrado } : c))
       .map((c) => {
         const conteudo = [
           ICONES.includes(c.icone) ? el("div", { className: "icone" }, el("img", { src: `assets/icones/${c.icone}.webp`, alt: "", loading: "lazy" })) : null,

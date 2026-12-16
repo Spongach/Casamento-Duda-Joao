@@ -1,0 +1,15 @@
+{
+  "name": "Maria & João",
+  "short_name": "Maria & João",
+  "description": "Nosso casamento: 10 de outubro de 2027",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#6b1622",
+  "theme_color": "#6b1622",
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "assets/icones-site/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icones-site/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

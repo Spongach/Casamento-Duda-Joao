@@ -6,6 +6,7 @@ import { iniciaConvidados, carregaConvidados, atualizaRsvpsConvidados } from "./
 import { iniciaGaleria, carregaGaleria } from "./galeria-admin.js";
 import { iniciaAvisos, carregaAvisos } from "./avisos-admin.js";
 import { iniciaAcesso, iniciaTrocaSenha, geraSenha } from "./auth.js";
+import { iniciaQrCode } from "./qrcode-admin.js";
 
 const botao = (texto, onClick, classe = "") =>
   el("button", { type: "button", textContent: texto, className: classe, onclick: onClick });
@@ -29,6 +30,7 @@ iniciaAcesso({
 iniciaFinanceiro();
 iniciaConvidados();
 iniciaGaleria();
+iniciaQrCode();
 iniciaAvisos();
 
 // ---------- Abas ----------
