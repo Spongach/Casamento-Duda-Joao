@@ -116,6 +116,14 @@ logins mostram "Preencha SUPABASE_URL e SUPABASE_ANON_KEY em config.js".
   contato) e, se quiser, gere as parcelas (nº de parcelas, entrada e 1º vencimento). Os cards e gráficos mostram
   contratado, pago, a pagar, atrasado e sobra do orçamento. Clique numa categoria ou num mês para filtrar;
   "Marcar pago" nas parcelas atualiza tudo. Dados protegidos por RLS: nem padrinhos nem convidados leem.
+- **Convidados** (só noivos): painel > Convidados. Importe a lista que vocês já têm: na planilha, copie as colunas
+  Nome, Grupo e Telefone e cole na caixa "Importar" (ou escolha um .csv). Nomes repetidos são pulados.
+  Cada convidado mostra se **confirmou**, **não vai** ou está **sem resposta**, cruzando o nome com as respostas do RSVP
+  (ignora acentos e maiúsculas; "Maria Silva" também bate com "Maria de Souza Silva"). Dá pra marcar "convite enviado",
+  filtrar por grupo/situação e exportar CSV. Quem confirmou no site mas não bateu com ninguém aparece em
+  "Confirmaram mas não estão na lista". A lista de **Confirmados** continua igual.
+- **Daminhas e pajens**: na mesma aba, embaixo. Nome, idade, função (alianças, pétalas...), responsável, contato,
+  roupa e ordem de entrada (a lista segue essa ordem).
 - RSVP: convidado preenche em rsvp.html (prazo 10/09/2027 23:59) → painel > Confirmados (lista de quem vai, busca, quem não vai, exportar CSV; atualiza sozinha).
 - Recados: convidado envia → painel > Recados > Aprovar → aparece no mural.
 - Pós-casamento: em `content.js` troque `fase: "antes"` por `fase: "depois"`.
@@ -129,7 +137,7 @@ Menu, linha do tempo e seções da galeria seguem a ordem lógica de propósito.
 ## Atualizou o código? Rode o schema de novo
 
 Sempre que o `supabase/schema.sql` mudar, cole ele inteiro no SQL Editor e rode (é seguro repetir).
-Esta versão adiciona colunas em `presentes` e as tabelas `fornecedores`, `parcelas` e `financeiro_config`.
+Esta versão adiciona as tabelas `convidados` e `cortejo_criancas` (lista de convidados e daminhas/pajens).
 
 ## Segurança
 

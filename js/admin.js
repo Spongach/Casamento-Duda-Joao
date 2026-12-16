@@ -2,6 +2,7 @@ import { CONFIG } from "../config.js";
 import { supabase } from "./supabase.js";
 import { $, el, ordena } from "./site.js";
 import { iniciaFinanceiro, carregaFinanceiro } from "./financeiro.js";
+import { iniciaConvidados, carregaConvidados, atualizaRsvpsConvidados } from "./convidados.js";
 import { iniciaAcesso, iniciaTrocaSenha, geraSenha } from "./auth.js";
 
 const botao = (texto, onClick, classe = "") =>
@@ -18,12 +19,13 @@ iniciaAcesso({
     $("linkPadrinhos").textContent = new URL("../padrinhos/", location.href).href;
     await Promise.all([
       carregaPadrinhos(), carregaOrientacoes(), carregaIdeias(), carregaPresentes(),
-      carregaRsvp(), carregaRecados(), carregaAchados(), carregaFinanceiro(),
+      carregaRsvp(), carregaRecados(), carregaAchados(), carregaFinanceiro(), carregaConvidados(),
     ]);
   },
 });
 
 iniciaFinanceiro();
+iniciaConvidados();
 
 // ---------- Abas ----------
 document.querySelectorAll(".abas button").forEach((b) =>
@@ -413,12 +415,13 @@ async function carregaRsvp() {
   if (error) return;
   rsvpsCache = data;
   desenhaRsvp();
+  atualizaRsvpsConvidados(data);
   $("rsvpAtualizado").textContent = `Atualizado às ${new Date().toLocaleTimeString("pt-BR", { timeStyle: "short" })}. A lista se atualiza sozinha a cada 30 segundos.`;
 }
 $("rsvpBusca").addEventListener("input", (e) => { rsvpBusca = e.target.value.trim(); desenhaRsvp(); });
 $("rsvpAtualizar").addEventListener("click", carregaRsvp);
 // Novas confirmações aparecem sozinhas enquanto a aba está aberta
-setInterval(() => { if (!$("aba-rsvp").hidden && !document.hidden) carregaRsvp(); }, 30000);
+setInterval(() => { if ((!$("aba-rsvp").hidden || !$("aba-convidados").hidden) && !document.hidden) carregaRsvp(); }, 30000);
 
 // Texto vindo de convidados pode começar com = + - @ (fórmula no Excel): neutraliza
 const celulaCsv = (v) => {
