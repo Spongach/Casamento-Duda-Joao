@@ -1,0 +1,87 @@
+/* ============================================================
+   Botões ornamentados (cartucho com arremates nas pontas)
+   Principal: bordô com filete dourado. Secundário: creme com filete rosado.
+   As pontas não esticam (border-image), só o miolo.
+   ============================================================ */
+.login button[type="submit"],
+.tema-bordo .botao:not(.sec),
+.tema-bordo .form button[type="submit"],
+.tema-bordo .presente-card__botao,
+.login .voltar a,
+.tema-bordo .botao.sec {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-height: 0;
+  padding: .35rem .6rem;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 15px 66px;
+  border-radius: 0;
+  outline: 0;
+  background: none;
+  box-shadow: none;
+  font-family: var(--fonte-menu);
+  font-size: .92rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: filter .15s, transform .15s;
+}
+/* Principal */
+.login button[type="submit"],
+.tema-bordo .botao:not(.sec),
+.tema-bordo .form button[type="submit"],
+.tema-bordo .presente-card__botao {
+  color: #f8ecd9;
+  border-image: url("../assets/ornamentos/botao-bordo.webp") 46 200 fill / 15px 66px stretch;
+  filter: drop-shadow(0 3px 5px rgba(60, 5, 20, .28));
+}
+/* Secundário */
+.login .voltar a,
+.tema-bordo .botao.sec {
+  color: var(--marsala);
+  border-image: url("../assets/ornamentos/selo.webp") 46 200 fill / 15px 66px stretch;
+  filter: drop-shadow(0 2px 3px rgba(60, 5, 20, .14));
+}
+.login button[type="submit"]:hover,
+.tema-bordo .botao:hover,
+.tema-bordo .form button[type="submit"]:hover,
+.tema-bordo .presente-card__botao:hover,
+.login .voltar a:hover {
+  background: none;
+  color: inherit;
+  filter: brightness(1.08) drop-shadow(0 5px 8px rgba(60, 5, 20, .32));
+  transform: translateY(-1px);
+}
+.login button[type="submit"]:hover,
+.tema-bordo .botao:not(.sec):hover,
+.tema-bordo .form button[type="submit"]:hover,
+.tema-bordo .presente-card__botao:hover { color: #fff; }
+.login .voltar a:hover, .tema-bordo .botao.sec:hover { color: var(--bordo); }
+.login button[type="submit"]:active,
+.tema-bordo .botao:active,
+.tema-bordo .form button[type="submit"]:active { transform: translateY(1px); }
+.login button[type="submit"]:focus-visible,
+.tema-bordo .botao:focus-visible,
+.tema-bordo .form button[type="submit"]:focus-visible,
+.login .voltar a:focus-visible { outline: 2px solid #e8c9a0; outline-offset: 4px; }
+/* "Voltar ao site" um pouco menor e sem caixa-alta, pra não competir com o Entrar */
+.login .voltar a { font-family: var(--fonte-corpo); font-size: 1.02rem; letter-spacing: .03em; text-transform: none; }
+
+@media (max-width: 480px) {
+  .login button[type="submit"],
+  .tema-bordo .botao,
+  .tema-bordo .form button[type="submit"],
+  .tema-bordo .presente-card__botao,
+  .login .voltar a {
+    border-width: 12px 48px;
+    border-image-width: 12px 48px;
+    letter-spacing: .1em;
+    font-size: .85rem;
+  }
+  .login .voltar a { font-size: .98rem; letter-spacing: .02em; }
+}

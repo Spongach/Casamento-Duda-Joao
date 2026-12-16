@@ -86,7 +86,7 @@
 .login h1 {
   font-family: var(--fonte-menu);
   font-weight: 400;
-  font-size: clamp(1.7rem, 7vw, 2.4rem);
+  font-size: clamp(1.4rem, 6.4vw, 2.4rem);
   line-height: 1.15;
   letter-spacing: .03em;
   color: var(--marsala);
@@ -163,6 +163,8 @@
 /* Celular: cartão ocupa a largura e as folhas laterais encostam na borda */
 @media (max-width: 560px) {
   .login { padding: 4.5rem .9rem; }
+  .login__cartao { padding-inline: 1.4rem; }
+  .login h1 { letter-spacing: .01em; }
   .login__folha { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
