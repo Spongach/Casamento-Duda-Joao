@@ -1,6 +1,6 @@
 /* ============================================================
    Tema bordô + creme + flores (página principal)
-   Fundo bordô texturizado, ramos florais fixos nas bordas e
+   Fundo bordô texturizado (sem flores nas bordas, pedido da noiva) e
    conteúdo em cartões creme com cantos ornamentados.
    Ornamentos em /assets/ornamentos/*.svg
    ============================================================ */
@@ -9,7 +9,6 @@ body.tema-bordo {
   --tb-creme: #f8f1e3;
   --tb-texto-claro: #f6e8d4;
   --tb-ouro: #b9975b;
-  --tb-canto: clamp(140px, 24vw, 400px);
   background:
     radial-gradient(ellipse at 50% 30%, rgba(140, 30, 45, .5), transparent 65%),
     radial-gradient(ellipse at 15% 85%, rgba(40, 5, 12, .35), transparent 55%),
@@ -18,19 +17,6 @@ body.tema-bordo {
   background-attachment: fixed;
 }
 
-/* Ramos florais fixos nos 4 cantos da tela */
-.tb-canto {
-  position: fixed;
-  z-index: 0;
-  width: var(--tb-canto);
-  aspect-ratio: 1;
-  background: url("../assets/ornamentos/canto-floral.webp") no-repeat center / contain;
-  pointer-events: none;
-}
-.tb-canto--se { top: 0; left: 0; }
-.tb-canto--sd { top: 0; right: 0; transform: scaleX(-1); }
-.tb-canto--ie { bottom: 0; left: 0; transform: scaleY(-1); }
-.tb-canto--id { bottom: 0; right: 0; transform: scale(-1, -1); }
 .tema-bordo .hero, .tema-bordo .contagem, .tema-bordo main, .tema-bordo footer { position: relative; z-index: 1; }
 
 /* Cantos ornamentados reaproveitáveis (cartões, capa, painéis) */
@@ -124,7 +110,7 @@ body.tema-bordo {
   color: var(--cor-texto);
 }
 .tema-bordo .contador .contador__quadro strong {
-  font-family: "EB Garamond", Georgia, serif;
+  font-family: var(--fonte-titulo);
   font-weight: 500;
   font-size: clamp(1.8rem, 6.5vw, 3.6rem);
   line-height: 1;
@@ -146,7 +132,7 @@ body.tema-bordo {
 
 /* Tipo do traje em destaque (ex: Esporte Fino) */
 .tema-bordo .traje-tipo {
-  font-family: var(--fonte-titulo);
+  font-family: var(--fonte-subtitulo);
   font-size: 1.35rem;
   letter-spacing: .08em;
   color: var(--bordo);
@@ -219,15 +205,14 @@ body.tema-bordo {
   box-shadow: 0 16px 36px rgba(20, 0, 5, .45);
 }
 .caixinha .icone img { height: 76px; width: auto; max-width: 100%; margin: 0 auto; }
-.tema-bordo .caixinha h3 { color: var(--bordo); font-size: 1.05rem; margin: .5rem 0 .25rem; }
+.tema-bordo .caixinha h3 { color: var(--bordo); font-size: 1.7rem; line-height: 1.15; margin: .45rem 0 .2rem; }
 .tema-bordo .caixinha p { color: var(--cor-texto); }
 
 /* Rodapé */
 .tema-bordo footer { color: var(--tb-texto-claro); border-top-color: rgba(212, 191, 149, .45); }
 
-/* Celular: cantos menores e cartões com respiro lateral */
+/* Celular: cartões com respiro lateral */
 @media (max-width: 600px) {
-  body.tema-bordo { --tb-canto: 110px; }
   .tema-bordo .hero { margin: 1.25rem .9rem 1rem; }
   .tema-bordo .local, .tema-bordo #traje { margin: 1rem .9rem; padding-inline: .25rem; --tb-orn: 44px; }
   .caixinha .icone img { height: 74px; }
@@ -237,7 +222,7 @@ body.tema-bordo {
 .tema-bordo #traje { padding-top: .5rem; padding-bottom: 1.5rem; }
 .traje-icone { width: auto; height: clamp(120px, 22vw, 170px); margin: 0 auto .25rem; }
 .tema-bordo #traje h2 { font-size: clamp(2rem, 6vw, 2.8rem); margin-bottom: .25rem; }
-.tema-bordo .traje-tipo { font-size: clamp(1.2rem, 3.5vw, 1.55rem); margin: .35rem 0 .5rem; }
+.tema-bordo .traje-tipo { font-size: clamp(1.8rem, 5vw, 2.4rem); margin: .35rem 0 .5rem; }
 .tema-bordo #trajeTexto { max-width: 620px; margin: 0 auto; }
 
 /* Selo "Evite ...": cartucho ilustrado (pontas não esticam, só o miolo) */

@@ -1,5 +1,5 @@
 import { CONTENT } from "../../content.js";
-import { $, el, iniciaPagina, cabecalho, ordena } from "../site.js";
+import { $, el, iniciaPagina, cabecalho, ordena, faixaPreco } from "../site.js";
 import { supabase } from "../supabase.js";
 
 if (iniciaPagina("presentes")) {
@@ -7,7 +7,6 @@ if (iniciaPagina("presentes")) {
   cabecalho(P.titulo, P.textoIntro);
   $("presentesPresencial").textContent = P.textoPresencial;
 
-  const reais = (n) => Number(n).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
   const urlOk = (u) => /^https?:\/\//i.test(String(u ?? "")); // só http(s): nunca javascript:
   const lista = (v) => (Array.isArray(v) ? v : []);
 
@@ -49,7 +48,7 @@ if (iniciaPagina("presentes")) {
 
   function presentear(p) {
     $("pTitulo").textContent = p.nome;
-    mostra("pPreco", p.preco != null ? reais(p.preco) : "");
+    mostra("pPreco", faixaPreco(p.preco, p.preco_max));
     mostra("pMotivo", p.motivo);
     mostra("pCor", p.cor ? `Cor que queremos: ${p.cor}` : "");
     mostra("pDica", p.nao_gostamos ? `Uma dica dos noivos: ${p.nao_gostamos}` : "");
@@ -97,7 +96,7 @@ if (iniciaPagina("presentes")) {
   else {
     const { data, error } = await supabase
       .from("presentes")
-      .select("nome, descricao, motivo, imagem_url, link_url, preco, cor, nao_gostamos, links, lojas_fisicas")
+      .select("nome, descricao, motivo, imagem_url, link_url, preco, preco_max, cor, nao_gostamos, links, lojas_fisicas")
       .eq("publicado", true);
 
     if (error || !data?.length) vazio();
@@ -113,7 +112,7 @@ if (iniciaPagina("presentes")) {
             ),
             el("h3", { textContent: p.nome }),
             p.descricao ? el("p", { className: "presente-card__desc", textContent: p.descricao }) : null,
-            p.preco != null ? el("p", { className: "presente-card__preco", textContent: reais(p.preco) }) : null,
+            faixaPreco(p.preco, p.preco_max) ? el("p", { className: "presente-card__preco", textContent: faixaPreco(p.preco, p.preco_max) }) : null,
             botao
           );
         })

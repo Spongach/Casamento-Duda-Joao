@@ -7,7 +7,7 @@
   <title>Admin — Nosso Casamento</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Great+Vibes&family=Montserrat:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
   <link rel="icon" href="../favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/icones-site/favicon-32.png">
   <link rel="apple-touch-icon" href="../assets/icones-site/apple-touch-icon.png">
@@ -22,17 +22,11 @@
 <body class="admin">
   <!-- Login -->
   <section id="telaLogin" class="login">
-    <span class="login__canto login__canto--se" aria-hidden="true"></span>
-    <span class="login__canto login__canto--sd" aria-hidden="true"></span>
-    <span class="login__canto login__canto--ie" aria-hidden="true"></span>
-    <span class="login__canto login__canto--id" aria-hidden="true"></span>
     <div class="login__cartao">
       <span class="login__voluta login__voluta--se" aria-hidden="true"></span>
       <span class="login__voluta login__voluta--sd" aria-hidden="true"></span>
       <span class="login__voluta login__voluta--ie" aria-hidden="true"></span>
       <span class="login__voluta login__voluta--id" aria-hidden="true"></span>
-      <span class="login__folha login__folha--e" aria-hidden="true"></span>
-      <span class="login__folha login__folha--d" aria-hidden="true"></span>
 
       <img class="login__arabesco" src="../assets/ornamentos/arabesco.svg" alt="">
       <h1>Área dos noivos</h1>
@@ -159,6 +153,7 @@
       <section id="aba-padrinhos" class="aba" hidden>
         <h2>Padrinhos e madrinhas</h2>
         <p class="dica">Cada pessoa tem login próprio. Crie o acesso aqui e envie o link, o e-mail e a senha pra ela. Link da área: <b id="linkPadrinhos"></b></p>
+        <p class="dica">Na área deles, cada padrinho preenche o próprio perfil (foto, recadinho, Instagram e outras redes), que aparece na página Time do casamento. Se quiserem tirar alguém do site, usem “Esconder do site”.</p>
         <form id="formPadrinho" class="form">
           <input id="padNome" placeholder="Nome (ex: Carlos Silva)" required maxlength="80" autocomplete="off">
           <input id="padEmail" type="email" placeholder="E-mail da pessoa" required autocomplete="off">
@@ -213,9 +208,11 @@
         <form id="formPresente" class="form">
           <input id="presNome" placeholder="Nome do presente (ex: Adega 28 Garrafas Termo)" required maxlength="120">
           <div class="linha-campo">
-            <input id="presPreco" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Preço (R$)">
-            <input id="presCor" placeholder="Cor que queremos (ex: verde-oliva)" maxlength="80">
+            <input id="presPreco" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Preço: de R$" aria-label="Preço mínimo (R$)">
+            <input id="presPrecoMax" type="number" min="0" step="0.01" inputmode="decimal" placeholder="até R$ (opcional)" aria-label="Preço máximo (R$), opcional">
           </div>
+          <p class="dica dica--campo">Preço fixo: preencha só o primeiro campo. Faixa de preço (ex: de R$ 10 a R$ 30): preencha os dois.</p>
+          <input id="presCor" placeholder="Cor que queremos (ex: verde-oliva)" maxlength="80">
           <input id="presImagem" type="url" placeholder="Link da foto (URL da imagem)">
           <textarea id="presDescricao" placeholder="Descrição do produto (opcional)" rows="2"></textarea>
           <textarea id="presMotivo" placeholder="Por que queremos esse presente? (opcional)" rows="2"></textarea>

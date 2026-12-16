@@ -1,5 +1,9 @@
 import { CONTENT } from "../../content.js";
-import { $, el, iniciaPagina, cabecalho, linkOk, linkExterno, ordena } from "../site.js";
+import { $, el, iniciaPagina, cabecalho, linkOk, linkRede, urlRede } from "../site.js";
+
+// Link do Google Maps: usa o "url" do item; se não tiver, busca pelo nome do lugar.
+const urlMapa = (i) =>
+  linkOk(i.url) ? i.url : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(i.busca || i.nome)}`;
 
 if (iniciaPagina("guia")) {
   const G = CONTENT.guia;
@@ -9,15 +13,21 @@ if (iniciaPagina("guia")) {
       el("section", { className: "grupo" },
         el("h2", { textContent: c.titulo }),
         el("div", { className: "caixinhas" },
-          ...ordena(c.itens, (i) => i.nome).map((i) => {
-            const filhos = [
+          // Fica na ordem escrita no content.js (dá pra escolher quem aparece primeiro)
+          ...c.itens.map((i) => {
+            const insta = urlRede("instagram", i.instagram);
+            const placeholder = String(i.nome).startsWith("[");
+            return el("div", { className: "caixinha caixinha--guia" },
+              linkOk(i.foto)
+                ? el("img", { className: "guia-foto", src: i.foto, alt: i.nome, loading: "lazy", referrerPolicy: "no-referrer", onerror() { this.remove(); } })
+                : null,
               el("h3", { textContent: i.nome }),
-              el("p", { textContent: i.descricao }),
-              linkOk(i.url) ? el("small", { textContent: "Ver no mapa →" }) : null,
-            ];
-            return linkOk(i.url)
-              ? linkExterno(i.url, { className: "caixinha" }, ...filhos)
-              : el("div", { className: "caixinha" }, ...filhos);
+              i.descricao ? el("p", { textContent: i.descricao }) : null,
+              placeholder ? null : el("div", { className: "links-rede" },
+                linkRede("mapa", urlMapa(i), "Ver no mapa"),
+                insta ? linkRede("instagram", insta, "Instagram") : null
+              )
+            );
           })
         )
       )

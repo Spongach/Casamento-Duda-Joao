@@ -1,6 +1,6 @@
 import { CONFIG } from "../config.js";
 import { supabase } from "./supabase.js";
-import { $, el, ordena } from "./site.js";
+import { $, el, ordena, faixaPreco } from "./site.js";
 import { iniciaFinanceiro, carregaFinanceiro } from "./financeiro.js";
 import { iniciaConvidados, carregaConvidados, atualizaRsvpsConvidados } from "./convidados.js";
 import { iniciaGaleria, carregaGaleria } from "./galeria-admin.js";
@@ -94,8 +94,17 @@ $("formPadrinho").addEventListener("submit", async (ev) => {
 });
 
 async function carregaPadrinhos() {
-  const { data, error } = await supabase.from("perfis").select("*").eq("papel", "padrinho").order("nome");
+  const [{ data, error }, { data: sites }] = await Promise.all([
+    supabase.from("perfis").select("*").eq("papel", "padrinho").order("nome"),
+    supabase.from("padrinhos_site").select("id, nome, visivel, oculto_pelo_casal, instagram"),
+  ]);
   if (error) return;
+  const siteDe = new Map((sites ?? []).map((s) => [s.id, s]));
+  const statusSite = (s) =>
+    !s ? "Perfil no site: ainda não preencheu"
+      : s.oculto_pelo_casal ? "Perfil no site: escondido por vocês"
+      : !s.visivel ? "Perfil no site: preenchido, mas a pessoa escolheu não mostrar"
+      : `Perfil no site: aparece como "${s.nome}"${s.instagram ? ` (Instagram ${s.instagram})` : ""}`;
   if (!data.length) {
     $("listaPadrinhos").replaceChildren(el("li", {}, el("div", { textContent: "Nenhum acesso criado ainda." })));
     return;
@@ -108,9 +117,18 @@ async function carregaPadrinhos() {
           " ",
           el("span", { className: `badge ${p.ativo ? "ativo" : "inativo"}`, textContent: p.ativo ? "Ativo" : "Desativado" }),
           el("p", { textContent: p.email }),
-          el("small", { textContent: `Criado em ${dataBR(p.created_at)}` })
+          el("small", { textContent: `Criado em ${dataBR(p.created_at)}` }),
+          el("p", { className: "dica", textContent: statusSite(siteDe.get(p.id)) })
         ),
         el("div", { className: "acoes" },
+          siteDe.has(p.id)
+            ? botao(siteDe.get(p.id).oculto_pelo_casal ? "Mostrar no site" : "Esconder do site", async () => {
+                const s = siteDe.get(p.id);
+                const { error: e } = await supabase.from("padrinhos_site").update({ oculto_pelo_casal: !s.oculto_pelo_casal }).eq("id", p.id);
+                if (e) return alert("Não foi possível alterar: " + e.message);
+                carregaPadrinhos();
+              }, "sec")
+            : null,
           botao(p.ativo ? "Desativar" : "Reativar", async () => {
             if (p.ativo && !confirm(`Desativar o acesso de ${p.nome}? A pessoa deixa de conseguir entrar (dá pra reativar depois).`)) return;
             const r = await gerir("definir_ativo", { id: p.id, ativo: !p.ativo });
@@ -238,7 +256,6 @@ $("formIdeia").addEventListener("submit", async (ev) => {
 let presenteEditando = null; // id do presente que está no formulário (null = novo)
 const urlHttp = (u) => /^https?:\/\//i.test(u);
 const nomeDoSite = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return "Loja"; } };
-const reais = (n) => Number(n).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
 const CAMPOS_LINK = [
   { classe: "rep-loja", chave: "loja", placeholder: "Loja (ex: Amazon)", max: 60 },
@@ -281,6 +298,7 @@ function editaPresente(p) {
   presenteEditando = p.id;
   $("presNome").value = p.nome;
   $("presPreco").value = p.preco ?? "";
+  $("presPrecoMax").value = p.preco_max ?? "";
   $("presCor").value = p.cor || "";
   $("presImagem").value = p.imagem_url || "";
   $("presDescricao").value = p.descricao || "";
@@ -310,7 +328,7 @@ async function carregaPresentes() {
   $("listaPresentes").replaceChildren(
     ...ordena(data, (p) => p.nome).map((p) => {
       const detalhes = [
-        p.preco != null ? reais(p.preco) : null,
+        faixaPreco(p.preco, p.preco_max) || null,
         p.links?.length ? `${p.links.length} link${p.links.length > 1 ? "s" : ""}` : null,
         p.lojas_fisicas?.length ? `${p.lojas_fisicas.length} loja${p.lojas_fisicas.length > 1 ? "s" : ""}` : null,
         p.cor ? `cor: ${p.cor}` : null,
@@ -355,9 +373,17 @@ $("formPresente").addEventListener("submit", async (ev) => {
   links.forEach((l) => { l.loja = l.loja || nomeDoSite(l.url); });
   const lojas = leRepetidor($("presLojas"), CAMPOS_LOJA).filter((l) => l.nome);
 
+  const numero = (id) => ($(id).value === "" ? null : Number($(id).value));
+  let preco = numero("presPreco");
+  let precoMax = numero("presPrecoMax");
+  if (preco == null && precoMax != null) [preco, precoMax] = [precoMax, null]; // só o "até": vira preço fixo
+  if (preco != null && precoMax != null && precoMax < preco) [preco, precoMax] = [precoMax, preco]; // digitou invertido
+  if (precoMax === preco) precoMax = null;
+
   const campos = {
     nome: $("presNome").value.trim(),
-    preco: $("presPreco").value === "" ? null : Number($("presPreco").value),
+    preco,
+    preco_max: precoMax,
     cor: $("presCor").value.trim() || null,
     imagem_url: $("presImagem").value.trim() || null,
     descricao: $("presDescricao").value.trim() || null,

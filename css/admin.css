@@ -12,6 +12,7 @@ button.ok { background: #4c7a4c; }
 .aba[hidden] { display: none; }
 .admin .form { margin: 1rem 0; max-width: none; }
 .dica { opacity: .8; margin-bottom: .5rem; }
+.dica--campo { font-size: .9rem; margin: -.25rem 0 .25rem; }
 .admin h3 { margin: 1.5rem 0 .5rem; }
 
 .cartao-planilha { display: flex; flex-direction: column; align-items: center; gap: .3rem; padding: 2rem; background: #fff; border-radius: var(--raio); box-shadow: var(--sombra); text-decoration: none; color: inherit; transition: transform .15s; }
@@ -133,3 +134,12 @@ label.check input { width: auto; }
 #avMsg, #avTesteMsg { min-height: 1.2em; }
 .aviso-teste { margin-top: 1.5rem; }
 #aba-avisos input[type="checkbox"] { accent-color: var(--bordo, #6b1622); }
+
+/* Área dos padrinhos: "Meu perfil no site" */
+.perfil-site { margin-top: 2.5rem; }
+.perfil-site fieldset { display: grid; gap: .5rem; }
+.perfil-foto { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+.perfil-foto img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; border: 2px solid var(--cor-borda); padding: 3px; background: var(--cor-card); }
+.perfil-foto__escolher { display: inline-flex; align-items: center; cursor: pointer; font-family: var(--fonte-menu); letter-spacing: .05em; color: var(--marsala); border: 1px dashed var(--cor-secundaria); border-radius: var(--raio); padding: .55rem .9rem; background: #fff; }
+.perfil-foto__escolher input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.perfil-foto__escolher:focus-within { outline: 2px solid var(--marsala); outline-offset: 2px; }

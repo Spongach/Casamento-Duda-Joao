@@ -85,3 +85,12 @@
   }
   .login .voltar a { font-size: .98rem; letter-spacing: .02em; }
 }
+
+/* Botão "Presentear" dentro do cartão estreito: arremates menores pro texto caber */
+.tema-bordo .presente-card__botao {
+  letter-spacing: .06em;
+  font-size: .82rem;
+  border-width: 13px 46px;
+  border-image-width: 13px 46px;
+  padding-inline: .2rem;
+}

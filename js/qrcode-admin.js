@@ -97,18 +97,22 @@ function texto(ctx, t, x, y, fonte, cor, espaco = "0px") {
   ctx.letterSpacing = "0px";
 }
 
-// Cartão completo: fundo bordô, flores nos cantos, cartão creme no meio. 2400 x 3000 px = 20 x 25 cm em 300 dpi
+// Cartão completo: fundo bordô, cartão creme no meio. 2400 x 3000 px = 20 x 25 cm em 300 dpi
+const F_TITULO = `"Awesome Lathusca", "Cinzel Decorative", serif`;
+const F_SUB = `"Amoresa", "Great Vibes", cursive`;
+const F_TEXTO = `"Montserrat", sans-serif`;
+
 async function desenhaCartao(canvas, m) {
   const W = 2400, H = 3000;
   canvas.width = W; canvas.height = H;
   const ctx = canvas.getContext("2d");
   await Promise.all([
-    document.fonts.load('170px "Cinzel Decorative"'),
-    document.fonts.load('600 60px "Cinzel"'),
-    document.fonts.load('italic 80px "EB Garamond"'),
+    document.fonts.load(`170px ${F_TITULO}`),
+    document.fonts.load(`600 60px ${F_TEXTO}`),
+    document.fonts.load(`100px ${F_SUB}`),
   ]);
-  const [fundo, flor, mold, arabesco, divisor] = await Promise.all(
-    ["fundo-bordo.webp", "canto-floral.webp", "moldura-cartilha.webp", "arabesco.svg", "divisor.webp"].map((f) => carrega(ORN + f))
+  const [fundo, mold, arabesco, divisor] = await Promise.all(
+    ["fundo-bordo.webp", "moldura-cartilha.webp", "arabesco.svg", "divisor.webp"].map((f) => carrega(ORN + f))
   );
 
   // Fundo bordô texturizado
@@ -118,16 +122,6 @@ async function desenhaCartao(canvas, m) {
   const brilho = ctx.createRadialGradient(W / 2, H * .3, 0, W / 2, H * .3, H * .7);
   brilho.addColorStop(0, "rgba(140,30,45,.45)"); brilho.addColorStop(1, "rgba(140,30,45,0)");
   ctx.fillStyle = brilho; ctx.fillRect(0, 0, W, H);
-
-  // Ramos florais nos 4 cantos (a imagem é do canto superior esquerdo; espelha pros outros)
-  const f = 820;
-  for (const [sx, sy] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) {
-    ctx.save();
-    ctx.translate(sx === 1 ? 0 : W, sy === 1 ? 0 : H);
-    ctx.scale(sx, sy);
-    ctx.drawImage(flor, 0, 0, f, f);
-    ctx.restore();
-  }
 
   // Cartão creme com a moldura do site
   const cx = 230, cy = 230, cw = W - 460, ch = H - 460;
@@ -144,8 +138,8 @@ async function desenhaCartao(canvas, m) {
   const meio = W / 2;
   const aw = 560, ah = aw * arabesco.naturalHeight / arabesco.naturalWidth;
   ctx.drawImage(arabesco, meio - aw / 2, 430, aw, ah);
-  texto(ctx, CONTENT.noivos, meio, 690, '170px "Cinzel Decorative"', MARSALA);
-  texto(ctx, CONTENT.dataTexto.replace(/,.*$/, ""), meio, 805, 'italic 80px "EB Garamond"', "#2d1810");
+  texto(ctx, CONTENT.noivos, meio, 690, `170px ${F_TITULO}`, MARSALA);
+  texto(ctx, CONTENT.dataTexto.replace(/,.*$/, ""), meio, 805, `100px ${F_SUB}`, "#2d1810");
 
   const tq = 1180, xq = meio - tq / 2, yq = 900, pad = 60;
   ctx.fillStyle = CREME;
@@ -153,8 +147,8 @@ async function desenhaCartao(canvas, m) {
   ctx.strokeStyle = "rgba(106,11,38,.35)"; ctx.lineWidth = 4; ctx.stroke();
   desenhaQR(ctx, m, xq, yq, tq, MARSALA, CREME);
 
-  texto(ctx, "APONTE A CÂMERA DO CELULAR", meio, 2290, '600 60px "Cinzel"', MARSALA, "6px");
-  texto(ctx, "e visite o nosso site", meio, 2385, 'italic 76px "EB Garamond"', "#2d1810");
+  texto(ctx, "APONTE A CÂMERA DO CELULAR", meio, 2290, `600 60px ${F_TEXTO}`, MARSALA, "6px");
+  texto(ctx, "e visite o nosso site", meio, 2385, `96px ${F_SUB}`, "#2d1810");
   const dw = 760, dh = dw * divisor.naturalHeight / divisor.naturalWidth;
   ctx.drawImage(divisor, meio - dw / 2, 2440, dw, dh);
 }
