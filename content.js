@@ -237,5 +237,8 @@ export const CONTENT = {
       "Parece que esta página não existe, ou o link chegou até você com alguma letrinha diferente. Mas fique tranquilo: o caminho até a nossa celebração continua aberto, e vai ser uma alegria ter você com a gente.",
   },
 
-  rodape: "[TEXTO DO RODAPÉ]",
+  // Rodapé de todas as páginas (fonte Amoresa). A referência aparece numa linha menor embaixo.
+  rodape:
+    "“Então a nossa boca se encheu de riso, e a nossa língua, de cântico; então se dizia entre as nações: Grandes coisas fez o Senhor a estes. Grandes coisas fez o Senhor por nós, pelas quais estamos alegres. Traze-nos outra vez, ó Senhor, do cativeiro, como as correntes das águas no sul. Os que semeiam em lágrimas ceifarão com alegria.”",
+  rodapeReferencia: "Salmo 126:2-5",
 };

@@ -170,7 +170,12 @@ export function iniciaPagina(paginaId) {
   document.title = `${item.rotulo} — ${CONTENT.noivos}`;
   $("nav").replaceChildren(montaNav(paginaId));
   const rodape = $("rodape");
-  if (rodape) rodape.textContent = CONTENT.rodape;
+  if (rodape) {
+    rodape.replaceChildren(
+      el("p", { className: "rodape__texto", textContent: CONTENT.rodape }),
+      CONTENT.rodapeReferencia ? el("p", { className: "rodape__ref", textContent: CONTENT.rodapeReferencia }) : null
+    );
+  }
 
   if (!item.fases.includes(fase)) {
     $("conteudo").replaceChildren(
