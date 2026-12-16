@@ -31,16 +31,16 @@
     <header class="admin__topo">
       <strong>Painel do casamento</strong>
       <nav class="abas">
-        <button data-aba="planilha" class="ativa">Planilha</button>
-        <button data-aba="financeiro">Financeiro</button>
-        <button data-aba="padrinhos">Padrinhos</button>
-        <button data-aba="orientacoes">Orientações</button>
-        <button data-aba="ideias">Ideias</button>
-        <button data-aba="presentes">Presentes</button>
-        <button data-aba="convidados">Convidados</button>
+        <button data-aba="convidados" class="ativa">Convidados</button>
         <button data-aba="rsvp">Confirmados</button>
+        <button data-aba="padrinhos">Padrinhos</button>
+        <button data-aba="presentes">Presentes</button>
         <button data-aba="recados">Recados</button>
         <button data-aba="achados">Achados</button>
+        <button data-aba="orientacoes">Orientações</button>
+        <button data-aba="ideias">Ideias</button>
+        <button data-aba="financeiro">Financeiro</button>
+        <button data-aba="planilha">Planilha</button>
         <button data-aba="conta">Minha conta</button>
       </nav>
       <button id="btnSair" class="sec">Sair</button>
@@ -48,7 +48,7 @@
 
     <main class="admin__corpo">
       <!-- Planilha -->
-      <section id="aba-planilha" class="aba">
+      <section id="aba-planilha" class="aba" hidden>
         <a id="linkPlanilha" class="cartao-planilha" target="_blank" rel="noopener">
           <span class="icone">📊</span>
           <strong>Planilha do casamento</strong>
@@ -214,7 +214,7 @@
       </section>
 
       <!-- Convidados (lista dos noivos) + daminhas e pajens -->
-      <section id="aba-convidados" class="aba" hidden>
+      <section id="aba-convidados" class="aba">
         <h2>Lista de convidados</h2>
         <p class="dica">A lista de quem vocês convidaram. A situação de cada um (confirmou, não vai, sem resposta) vem sozinha da aba <b>Confirmados</b>, comparando os nomes.</p>
         <div class="resumo" id="resumoConv"></div>
