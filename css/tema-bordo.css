@@ -73,6 +73,26 @@ body.tema-bordo {
   outline-color: #d4bf95;
 }
 
+/* Versículo de abertura e referência */
+.tema-bordo .hero__frase { max-width: 560px; margin: 0 auto .35rem; line-height: 1.5; }
+.tema-bordo .hero__referencia {
+  font-family: var(--fonte-titulo);
+  font-size: .85rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #8c6d3f;
+  margin-bottom: 1.25rem;
+}
+
+/* Tipo do traje em destaque (ex: Esporte Fino) */
+.tema-bordo .traje-tipo {
+  font-family: var(--fonte-titulo);
+  font-size: 1.35rem;
+  letter-spacing: .08em;
+  color: var(--bordo);
+  margin: -.25rem 0 1rem;
+}
+
 /* Boas-vindas direto no bordô, em creme */
 .tema-bordo #conteudo > .texto-centro:first-child { color: var(--tb-texto-claro); font-style: italic; font-size: 1.2rem; }
 

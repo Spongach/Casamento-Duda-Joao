@@ -10,17 +10,21 @@ export const CONTENT = {
   noivos: "Maria & João",
   dataISO: "2027-10-10T15:30:00-03:00", // data e hora da cerimônia (o contador conta até aqui, horário de Brasília)
   dataTexto: "10 de outubro de 2027, às 15h30",
-  frase: "[FRASE OU VERSÍCULO DE ABERTURA]",
-  textoBoasVindas: "[TEXTO DE BOAS-VINDAS AOS CONVIDADOS]",
+  frase:
+    "“Para que todos vejam, e saibam, e considerem, e juntamente entendam que a mão do SENHOR fez isso, e o Santo de Israel o criou.”",
+  fraseReferencia: "Isaías 41:20", // aparece em uma linha menor, logo abaixo do versículo ("" = não mostra)
+  textoBoasVindas:
+    "Maria Eduarda e João Vitor, juntamente com seus pais, têm a honra de te convidar para seu casamento, onde será celebrado o amor e as misericórdias do Senhor.",
   textoAgradecimento: "[TEXTO DE AGRADECIMENTO PÓS-CASAMENTO]",
 
   local: {
     nome: "[NOME DO LOCAL]",
     endereco: "[ENDEREÇO COMPLETO]",
-    foto: "assets/local.jpg", // [PLACEHOLDER] colocar a foto em /assets
+    foto: "assets/local.jpg",
     mapsUrl: "[LINK_GOOGLE_MAPS]",
     wazeUrl: "[LINK_WAZE]",
-    aviso: "[AVISO SOBRE O PISO — ex: o local é gramado, evite salto fino]",
+    aviso:
+      "Nossa cerimônia será realizada ao ar livre, diretamente sobre o gramado, seguida pela recepção em salão com piso de mármore. Para que você aproveite cada momento com total conforto, sugerimos evitar saltos muito finos. Saltos bloco, anabelas ou sapatos baixos são ótimas escolhas!",
   },
 
   // Caixinhas clicáveis da página principal. "fases" controla quando aparecem.
@@ -39,8 +43,10 @@ export const CONTENT = {
 
   traje: {
     titulo: "Traje",
-    texto: "[TEXTO SOBRE O TRAJE — ex: esporte fino]",
-    evitar: "[CORES A EVITAR — ex: branco, para a noiva]",
+    tipo: "Esporte Fino", // aparece em destaque logo abaixo do título
+    texto:
+      "Sugerimos produções elegantes e alinhadas: vestidos midi/longos ou alfaiataria para elas; camisa social, calça de alfaiataria e blazer para eles.",
+    evitar: "Evite jeans ou roupas informais.", // "" = não mostra a caixinha de destaque
     pinterestUrl: "", // [OPCIONAL] link de pasta do Pinterest com inspirações
   },
 
