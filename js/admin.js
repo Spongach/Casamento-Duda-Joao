@@ -7,6 +7,7 @@ import { iniciaGaleria, carregaGaleria } from "./galeria-admin.js";
 import { iniciaAvisos, carregaAvisos } from "./avisos-admin.js";
 import { iniciaAcesso, iniciaTrocaSenha, geraSenha } from "./auth.js";
 import { iniciaQrCode } from "./qrcode-admin.js";
+import { abreImagem, reduz } from "./reduz-foto.js";
 
 const botao = (texto, onClick, classe = "") =>
   el("button", { type: "button", textContent: texto, className: classe, onclick: onClick });
@@ -96,7 +97,7 @@ $("formPadrinho").addEventListener("submit", async (ev) => {
 async function carregaPadrinhos() {
   const [{ data, error }, { data: sites }] = await Promise.all([
     supabase.from("perfis").select("*").eq("papel", "padrinho").order("nome"),
-    supabase.from("padrinhos_site").select("id, nome, visivel, oculto_pelo_casal, instagram"),
+    supabase.from("padrinhos_site").select("id, nome, visivel, oculto_pelo_casal, instagram, foto"),
   ]);
   if (error) return;
   const siteDe = new Map((sites ?? []).map((s) => [s.id, s]));
@@ -112,6 +113,7 @@ async function carregaPadrinhos() {
   $("listaPadrinhos").replaceChildren(
     ...ordena(data, (p) => p.nome).map((p) =>
       el("li", {},
+        siteDe.get(p.id)?.foto ? el("img", { src: urlFotoPadrinho(siteDe.get(p.id).foto), alt: "" }) : null,
         el("div", {},
           el("strong", { textContent: p.nome }),
           " ",
@@ -121,6 +123,7 @@ async function carregaPadrinhos() {
           el("p", { className: "dica", textContent: statusSite(siteDe.get(p.id)) })
         ),
         el("div", { className: "acoes" },
+          botaoFotoPadrinho(p, siteDe.get(p.id)),
           siteDe.has(p.id)
             ? botao(siteDe.get(p.id).oculto_pelo_casal ? "Mostrar no site" : "Esconder do site", async () => {
                 const s = siteDe.get(p.id);
@@ -153,6 +156,41 @@ async function carregaPadrinhos() {
       )
     )
   );
+}
+
+// Foto do padrinho no site: os noivos também podem enviar (o arquivo vai pro
+// Storage, bucket "padrinhos", reduzido aqui no navegador). O padrinho pode trocar depois.
+const urlFotoPadrinho = (caminho) => supabase.storage.from("padrinhos").getPublicUrl(caminho).data.publicUrl;
+
+function botaoFotoPadrinho(p, site) {
+  const entrada = el("input", { type: "file", accept: "image/*", hidden: true });
+  const rotulo = site?.foto ? "Trocar foto" : "Enviar foto";
+  const b = botao(rotulo, () => entrada.click(), "sec");
+  entrada.addEventListener("change", async () => {
+    const arquivo = entrada.files[0];
+    if (!arquivo) return;
+    b.disabled = true;
+    b.textContent = "Enviando...";
+    try {
+      const imagem = await abreImagem(arquivo);
+      const blob = await reduz(imagem, { lado: 800, qualidade: 0.82 });
+      imagem.close?.();
+      const caminho = `${p.id}/${crypto.randomUUID()}.jpg`;
+      const up = await supabase.storage.from("padrinhos").upload(caminho, blob, { contentType: "image/jpeg", cacheControl: "31536000", upsert: false });
+      if (up.error) throw up.error;
+      const { error } = site
+        ? await supabase.from("padrinhos_site").update({ foto: caminho }).eq("id", p.id)
+        : await supabase.from("padrinhos_site").insert({ id: p.id, nome: p.nome, foto: caminho });
+      if (error) { await supabase.storage.from("padrinhos").remove([caminho]); throw error; }
+      if (site?.foto) await supabase.storage.from("padrinhos").remove([site.foto]);
+      carregaPadrinhos();
+    } catch (e) {
+      alert("Não foi possível enviar a foto: " + (e.message || e));
+      b.disabled = false;
+      b.textContent = rotulo;
+    }
+  });
+  return el("span", {}, b, entrada);
 }
 
 // ---------- Orientações para os padrinhos ----------

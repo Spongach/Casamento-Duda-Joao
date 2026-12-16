@@ -98,7 +98,7 @@ function texto(ctx, t, x, y, fonte, cor, espaco = "0px") {
 }
 
 // Cartão completo: fundo bordô, cartão creme no meio. 2400 x 3000 px = 20 x 25 cm em 300 dpi
-const F_TITULO = `"Awesome Lathusca", "Cinzel Decorative", Georgia, serif`;
+const F_TITULO = `"Awesome Lathusca", "Cinzel", Georgia, serif`;
 const F_SUB = `"Amoresa", cursive`;
 const F_TEXTO = `"Montserrat", sans-serif`;
 

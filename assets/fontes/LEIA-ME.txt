@@ -1,14 +1,14 @@
-Fontes próprias do site (a Montserrat vem do Google Fonts, pelo link de cada página).
+Fontes próprias do site (a Montserrat e a Cinzel vêm do Google Fonts, pelo link de cada página).
 
   amoresa.woff2           -> subtítulos (Amoresa Regular, Andrey Sharonov)
-  awesome-lathusca.woff2  -> títulos (AINDA NÃO ESTÁ AQUI, ver abaixo)
+  awesome-lathusca.woff2  -> títulos (Awesome Lathusca DEMO, Kotakkuningstudio)
 
-Amoresa: convertida de .otf para .woff2 (mais leve). Foram tiradas as ligaduras de
-"letra + número" (ex: h3, A3), que trocavam o número por um enfeite e sumiam com ele
-(o "15h30" virava "15h0"). As ligaduras entre letras (fi, or, br...) continuam.
+Amoresa: convertida de .otf para .woff2. Foram tiradas as ligaduras de "letra + número"
+(ex: h3), que sumiam com o número ("15h30" virava "15h0").
 
-Awesome Lathusca: o arquivo que temos é a versão DEMO ("Free for Personal Use Only"),
-e nela as letras acentuadas (Ã, É, Ç, Ó...), o "&" e o ":" aparecem como um
-carimbo "kk". Com ela, "Maria & João" ficaria quebrado. Quando tiver a versão
-completa (licença comprada), converta pra .woff2 com o nome awesome-lathusca.woff2
-e coloque aqui: o site passa a usar sozinho. Até lá, os títulos usam a Cinzel Decorative.
+Awesome Lathusca: o arquivo é a versão DEMO ("Free for Personal Use Only"). Nela as letras
+acentuadas, o "&", o ":", o "-" e outros sinais vêm com um carimbo "kk". Este arquivo
+tem só as letras sem acento, os números, o ponto e a vírgula (sem os carimbos).
+Os outros caracteres (Ã, Ç, É, &, :...) aparecem na Cinzel, que é bem parecida.
+Com a versão completa (licença comercial), basta gerar de novo o awesome-lathusca.woff2
+com todos os caracteres e substituir este arquivo.

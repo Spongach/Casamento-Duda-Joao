@@ -307,3 +307,14 @@ body.tema-bordo {
 .aviso-carinho .botoes { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin-top: 1.25rem; }
 .aviso-carinho .titulo-pagina { margin-top: 0; }
 .erro404__logo { width: min(200px, 55vw); height: auto; margin: 0 auto .5rem; mix-blend-mode: multiply; }
+
+/* Texto do convite (abaixo da contagem): nomes em destaque + texto com as quebras de linha do content.js */
+.boas-vindas__nomes {
+  display: block;
+  margin-bottom: .35rem;
+  font-family: var(--fonte-subtitulo);
+  font-style: normal;
+  font-size: clamp(1.9rem, 5vw, 2.6rem);
+  line-height: 1.2;
+}
+.boas-vindas__texto { display: block; white-space: pre-line; }

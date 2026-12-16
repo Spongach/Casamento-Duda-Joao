@@ -34,7 +34,12 @@ if (iniciaPagina("casamento")) {
     $("agendaIcs").href = A.icsUrl;
     $("agenda").hidden = false;
   }
-  $("boasVindas").textContent = CONTENT.textoBoasVindas;
+  // 1ª linha (nomes) em destaque com a fonte dos subtítulos; o resto respeita as quebras de linha
+  const [nomes, ...resto] = CONTENT.textoBoasVindas.split("\n");
+  $("boasVindas").replaceChildren(
+    el("span", { className: "boas-vindas__nomes", textContent: nomes }),
+    resto.length ? el("span", { className: "boas-vindas__texto", textContent: resto.join("\n") }) : null
+  );
 
   // Contador (antes) ou agradecimento (depois)
   if (fase === "depois") {
