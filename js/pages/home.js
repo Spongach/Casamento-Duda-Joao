@@ -30,7 +30,7 @@ if (iniciaPagina("casamento")) {
       location: `${L0.nome}, ${L0.endereco}`,
       ctz: "America/Sao_Paulo",
     });
-    $("agendaGoogle").href = `https://calendar.google.com/calendar/render?${p}&dates=${utc(CONTENT.dataISO)}/${utc(A.fimISO)}`;
+    $("agendaGoogle").href = `https://calendar.google.com/calendar/render?${p}&dates=${utc(CONTENT.dataISO)}/${utc(CONTENT.dataISO)}`; // sem horário de fim: início = fim
     $("agendaIcs").href = A.icsUrl;
     $("agenda").hidden = false;
   }

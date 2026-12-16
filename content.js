@@ -22,7 +22,6 @@ export const CONTENT = {
   // assets/casamento.ics: se mudar data, horário ou local, atualize ele também.
   agenda: {
     titulo: "Casamento de Maria & João",
-    fimISO: "2027-10-10T23:00:00-03:00", // horário aproximado do fim da festa
     descricao:
       "Cerimônia e recepção no Recanto dos Anjos. Traje: Esporte Fino. Confirme sua presença no site até 10 de setembro de 2027.",
     icsUrl: "assets/casamento.ics",
