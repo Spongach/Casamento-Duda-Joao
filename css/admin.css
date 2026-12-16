@@ -68,3 +68,13 @@ fieldset.repetidor legend { font-family: var(--fonte-menu); font-size: .85rem; l
 .repetidor button { align-self: start; }
 label.check { display: flex; align-items: center; gap: .5rem; }
 label.check input { width: auto; }
+
+/* Convidados: situação vinda do RSVP + daminhas e pajens */
+.badge.sit-vai { background: var(--verde-floresta); color: #f3ead6; }
+.badge.sit-nao { background: #b3472f; color: #fff; }
+.badge.sit-sem { background: var(--cor-suave); color: var(--cor-texto); border: 1px solid var(--cor-borda); }
+.badge.tipo-daminha { background: #e9c9cf; color: var(--cor-texto); }
+.badge.tipo-pajem { background: #cfdbe9; color: var(--cor-texto); }
+.linha-acoes select { width: auto; }
+.cortejo-titulo { margin-top: 3rem; }
+#convImportarBox textarea { width: 100%; font-family: inherit; }

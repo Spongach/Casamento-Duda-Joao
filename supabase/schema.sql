@@ -219,3 +219,40 @@ alter table financeiro_config enable row level security;
 drop policy if exists "admins gerenciam config financeira" on financeiro_config;
 create policy "admins gerenciam config financeira" on financeiro_config
   for all using (is_admin()) with check (is_admin());
+
+-- ============ CONVIDADOS (lista de quem foi convidado; privado do casal) ============
+-- Uma linha por pessoa. "grupo" junta família/turma (ex: Família da noiva).
+-- A situação (confirmou / não vai / sem resposta) é calculada no painel
+-- comparando o nome com as respostas do RSVP: não é guardada aqui.
+create table if not exists convidados (
+  id uuid primary key default gen_random_uuid(),
+  nome text not null check (char_length(nome) between 1 and 100),
+  grupo text check (grupo is null or char_length(grupo) <= 60),
+  telefone text check (telefone is null or char_length(telefone) <= 40),
+  convite_enviado boolean not null default false,
+  observacao text check (observacao is null or char_length(observacao) <= 500),
+  created_at timestamptz not null default now()
+);
+alter table convidados enable row level security;
+drop policy if exists "admins gerenciam convidados" on convidados;
+create policy "admins gerenciam convidados" on convidados
+  for all using (is_admin()) with check (is_admin());
+
+-- ============ DAMINHAS E PAJENS (crianças do cortejo; privado do casal) ============
+create table if not exists cortejo_criancas (
+  id uuid primary key default gen_random_uuid(),
+  nome text not null check (char_length(nome) between 1 and 100),
+  tipo text not null check (tipo in ('daminha', 'pajem')),
+  idade int check (idade is null or idade between 0 and 17),
+  funcao text check (funcao is null or char_length(funcao) <= 80),
+  responsavel text check (responsavel is null or char_length(responsavel) <= 100),
+  contato text check (contato is null or char_length(contato) <= 80),
+  roupa text check (roupa is null or char_length(roupa) <= 120),
+  observacao text check (observacao is null or char_length(observacao) <= 500),
+  ordem int not null default 0,
+  created_at timestamptz not null default now()
+);
+alter table cortejo_criancas enable row level security;
+drop policy if exists "admins gerenciam cortejo" on cortejo_criancas;
+create policy "admins gerenciam cortejo" on cortejo_criancas
+  for all using (is_admin()) with check (is_admin());

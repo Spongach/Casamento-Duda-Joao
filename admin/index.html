@@ -37,6 +37,7 @@
         <button data-aba="orientacoes">Orientações</button>
         <button data-aba="ideias">Ideias</button>
         <button data-aba="presentes">Presentes</button>
+        <button data-aba="convidados">Convidados</button>
         <button data-aba="rsvp">Confirmados</button>
         <button data-aba="recados">Recados</button>
         <button data-aba="achados">Achados</button>
@@ -210,6 +211,91 @@
         </form>
         <h3>Todos os presentes cadastrados <span id="presContagem"></span></h3>
         <ul id="listaPresentes" class="lista"></ul>
+      </section>
+
+      <!-- Convidados (lista dos noivos) + daminhas e pajens -->
+      <section id="aba-convidados" class="aba" hidden>
+        <h2>Lista de convidados</h2>
+        <p class="dica">A lista de quem vocês convidaram. A situação de cada um (confirmou, não vai, sem resposta) vem sozinha da aba <b>Confirmados</b>, comparando os nomes.</p>
+        <div class="resumo" id="resumoConv"></div>
+
+        <details class="conta" id="convImportarBox">
+          <summary>Importar a lista que vocês já têm</summary>
+          <div class="form">
+            <p class="dica">Na planilha, selecione as colunas <b>Nome</b>, <b>Grupo</b> (ex: Família da noiva) e <b>Telefone</b>, copie (Ctrl+C) e cole aqui (Ctrl+V). Só o nome é obrigatório; uma pessoa por linha. Também dá pra escolher um arquivo .csv ou .txt. Nomes que já estão na lista são pulados.</p>
+            <textarea id="convColar" rows="8" placeholder="Maria Souza&#9;Família da noiva&#9;(62) 99999-0000&#10;João Pereira&#9;Amigos do noivo"></textarea>
+            <div class="linha-campo">
+              <input id="convArquivo" type="file" accept=".csv,.txt,text/csv,text/plain" aria-label="Arquivo CSV ou TXT">
+            </div>
+            <button type="button" id="convImportar">Importar</button>
+            <p id="convImportarMsg" role="alert"></p>
+          </div>
+        </details>
+
+        <h3>Adicionar convidado</h3>
+        <form id="formConvidado" class="form">
+          <div class="linha-campo">
+            <input id="convNome" placeholder="Nome (ex: Maria Souza)" required maxlength="100" autocomplete="off">
+            <input id="convGrupo" list="convGrupos" placeholder="Grupo (ex: Família da noiva)" maxlength="60" autocomplete="off">
+          </div>
+          <datalist id="convGrupos"></datalist>
+          <div class="linha-campo">
+            <input id="convTelefone" placeholder="Telefone (opcional)" maxlength="40" autocomplete="off">
+            <input id="convObs" placeholder="Observação (opcional)" maxlength="500" autocomplete="off">
+          </div>
+          <label class="check"><input type="checkbox" id="convEnviado"> Convite já entregue/enviado</label>
+          <button type="submit" id="convSalvar">Adicionar convidado</button>
+          <button type="button" id="convCancelar" class="sec" hidden>Cancelar edição</button>
+          <p id="convMsg" role="alert"></p>
+        </form>
+
+        <div class="linha-acoes">
+          <input id="convBusca" type="search" placeholder="Buscar nome" aria-label="Buscar convidado">
+          <select id="convFiltroGrupo" aria-label="Filtrar por grupo"><option value="">Todos os grupos</option></select>
+          <select id="convFiltroSituacao" aria-label="Filtrar por situação">
+            <option value="">Todas as situações</option>
+            <option value="vai">Confirmou</option>
+            <option value="nao">Não vai</option>
+            <option value="sem">Sem resposta</option>
+            <option value="naoenviado">Convite não enviado</option>
+          </select>
+          <button id="convCsv" type="button" class="sec">Exportar CSV</button>
+        </div>
+        <h3 id="convTitulo">Convidados</h3>
+        <ul id="listaConvidados" class="lista"></ul>
+        <details class="conta" id="convExtrasBox" hidden>
+          <summary id="convExtrasTitulo">Confirmaram mas não estão na lista</summary>
+          <p class="dica">Nomes que responderam no site e não bateram com ninguém da lista (pode ser apelido ou nome escrito diferente).</p>
+          <ul id="listaConvExtras" class="lista"></ul>
+        </details>
+
+        <h2 class="cortejo-titulo">Daminhas e pajens</h2>
+        <p class="dica">As crianças que entram na cerimônia. A ordem de entrada define a sequência da lista.</p>
+        <div class="resumo" id="resumoCortejo"></div>
+        <form id="formCrianca" class="form">
+          <div class="linha-campo">
+            <input id="criNome" placeholder="Nome da criança" required maxlength="100" autocomplete="off">
+            <select id="criTipo" aria-label="Daminha ou pajem">
+              <option value="daminha">Daminha</option>
+              <option value="pajem">Pajem</option>
+            </select>
+            <input id="criIdade" type="number" min="0" max="17" step="1" placeholder="Idade">
+          </div>
+          <div class="linha-campo">
+            <input id="criFuncao" placeholder="Função (ex: leva as alianças, joga pétalas)" maxlength="80">
+            <input id="criOrdem" type="number" step="1" placeholder="Ordem de entrada">
+          </div>
+          <div class="linha-campo">
+            <input id="criResponsavel" placeholder="Responsável (pai/mãe)" maxlength="100" autocomplete="off">
+            <input id="criContato" placeholder="Contato do responsável" maxlength="80" autocomplete="off">
+          </div>
+          <input id="criRoupa" placeholder="Roupa / tamanho (ex: vestido branco, tam. 6)" maxlength="120">
+          <textarea id="criObs" rows="2" placeholder="Observações (opcional)" maxlength="500"></textarea>
+          <button type="submit" id="criSalvar">Adicionar criança</button>
+          <button type="button" id="criCancelar" class="sec" hidden>Cancelar edição</button>
+          <p id="criMsg" role="alert"></p>
+        </form>
+        <ul id="listaCortejo" class="lista"></ul>
       </section>
 
       <!-- Confirmações (RSVP) -->
