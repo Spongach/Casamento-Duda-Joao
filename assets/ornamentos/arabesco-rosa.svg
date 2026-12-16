@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 30" fill="none" stroke="#b5727a" stroke-linecap="round">
+  <!-- Arabesco rosado (divisor do título) -->
+  <path d="M100 15C88 4 76 4 70 12C66 18 72 22 76 18" stroke-width="1.4"/>
+  <path d="M100 15C112 4 124 4 130 12C134 18 128 22 124 18" stroke-width="1.4"/>
+  <path d="M70 15H20M130 15H180" stroke-width="1.1"/>
+  <path d="M38 15C30 8 22 10 22 15S30 22 38 15M162 15C170 8 178 10 178 15S170 22 162 15" stroke-width="1.1"/>
+  <path d="M100 4L106 15L100 26L94 15Z" fill="#b5727a" fill-opacity=".35" stroke-width="1.2"/>
+  <circle cx="10" cy="15" r="2" fill="#b5727a"/><circle cx="190" cy="15" r="2" fill="#b5727a"/>
+</svg>
