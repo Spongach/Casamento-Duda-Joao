@@ -1,6 +1,7 @@
 import { CONTENT } from "../../content.js";
 import { $, el, iniciaPagina, cabecalho, ordena, faixaPreco } from "../site.js";
 import { supabase } from "../supabase.js";
+import { pixOk, codigoPix, svgPix } from "../pix.js";
 
 if (iniciaPagina("presentes")) {
   const P = CONTENT.presentes;
@@ -48,6 +49,7 @@ if (iniciaPagina("presentes")) {
 
   function presentear(p) {
     $("pTitulo").textContent = p.nome;
+    mostra("pSubtitulo", p.subtitulo);
     mostra("pPreco", faixaPreco(p.preco, p.preco_max));
     mostra("pMotivo", p.motivo);
     mostra("pCor", p.cor ? `Cor que queremos: ${p.cor}` : "");
@@ -65,8 +67,7 @@ if (iniciaPagina("presentes")) {
           ...ordena(links, (l) => l.loja).map((l) =>
             el("a", { className: "botao", href: l.url, target: "_blank", rel: "noopener noreferrer sponsored", textContent: l.loja || "Abrir link" })
           )
-        ),
-        el("p", { className: "modal__aviso", textContent: P.avisoAfiliados })
+        )
       );
     }
     if (lojas.length) {
@@ -84,9 +85,49 @@ if (iniciaPagina("presentes")) {
         )
       );
     }
+    if (pixOk(P.pix)) partes.push(...blocoPix(p));
     if (!partes.length) partes.push(el("p", { className: "texto-centro", textContent: P.semOpcoes }));
     $("pCorpo").replaceChildren(...partes);
     caixa.showModal();
+  }
+
+  // ---------- Pix no valor do presente ----------
+  // Preço fixo: o QR Code já vai com o valor. Faixa de preço: a pessoa digita o valor no app.
+  function botaoCopiar(rotulo, texto) {
+    const b = el("button", { type: "button", className: "botao sec", textContent: rotulo });
+    b.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(texto);
+        b.textContent = "Copiado!";
+      } catch {
+        prompt("Copie aqui:", texto);
+      }
+      setTimeout(() => (b.textContent = rotulo), 2000);
+    });
+    return b;
+  }
+
+  function blocoPix(p) {
+    const X = P.pix;
+    const fixo = p.preco != null && p.preco_max == null ? Number(p.preco) : 0;
+    const codigo = codigoPix(X, fixo);
+    return [
+      el("h3", { textContent: "Presentear com Pix" }),
+      X.texto ? el("p", { className: "texto-centro pix__texto", textContent: X.texto }) : null,
+      el("div", { className: "pix" },
+        svgPix(codigo),
+        el("p", { className: "pix__valor", textContent: fixo ? `Valor: ${faixaPreco(fixo)}` : faixaPreco(p.preco, p.preco_max) ? `Valor sugerido: ${faixaPreco(p.preco, p.preco_max)}` : "" }),
+        el("p", { className: "pix__chave" },
+          "Chave Pix: ", el("strong", { textContent: X.chave }),
+          el("br"), `${X.nome}${X.banco ? ` · ${X.banco}` : ""}`
+        ),
+        el("div", { className: "botoes botoes--coluna" },
+          botaoCopiar("Copiar código Pix", codigo),
+          botaoCopiar("Copiar só a chave", X.chave)
+        ),
+        el("p", { className: "modal__aviso", textContent: "No app do banco, escolha Pix > Pix copia e cola (ou leia o QR Code)." })
+      ),
+    ];
   }
 
   // ---------- Lista de presentes (ordem alfabética) ----------
@@ -96,7 +137,7 @@ if (iniciaPagina("presentes")) {
   else {
     const { data, error } = await supabase
       .from("presentes")
-      .select("nome, descricao, motivo, imagem_url, link_url, preco, preco_max, cor, nao_gostamos, links, lojas_fisicas")
+      .select("nome, subtitulo, descricao, motivo, imagem_url, link_url, preco, preco_max, cor, nao_gostamos, links, lojas_fisicas")
       .eq("publicado", true);
 
     if (error || !data?.length) vazio();
@@ -111,6 +152,7 @@ if (iniciaPagina("presentes")) {
               p.imagem_url ? el("img", { src: p.imagem_url, alt: p.nome, loading: "lazy", onerror() { this.style.visibility = "hidden"; } }) : null
             ),
             el("h3", { textContent: p.nome }),
+            p.subtitulo ? el("p", { className: "presente-card__sub", textContent: p.subtitulo }) : null,
             p.descricao ? el("p", { className: "presente-card__desc", textContent: p.descricao }) : null,
             faixaPreco(p.preco, p.preco_max) ? el("p", { className: "presente-card__preco", textContent: faixaPreco(p.preco, p.preco_max) }) : null,
             botao

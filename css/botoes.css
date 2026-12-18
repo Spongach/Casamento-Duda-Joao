@@ -1,5 +1,5 @@
 /* ============================================================
-   Botões ornamentados (cartucho com arremates nas pontas)
+   Botões em cartucho (pontas recortadas, SEM folhas/arabescos dos lados)
    Principal: bordô com filete dourado. Secundário: creme com filete rosado.
    As pontas não esticam (border-image), só o miolo.
    ============================================================ */
@@ -14,10 +14,10 @@
   justify-content: center;
   gap: .5rem;
   min-height: 0;
-  padding: .35rem .6rem;
+  padding: .35rem 1.1rem;
   border-style: solid;
   border-color: transparent;
-  border-width: 15px 66px;
+  border-width: 15px 17px;
   border-radius: 0;
   outline: 0;
   background: none;
@@ -37,14 +37,14 @@
 .tema-bordo .form button[type="submit"],
 .tema-bordo .presente-card__botao {
   color: #f8ecd9;
-  border-image: url("../assets/ornamentos/botao-bordo.webp") 46 200 fill / 15px 66px stretch;
+  border-image: url("../assets/ornamentos/botao-liso-bordo.svg") 40 44 fill / 15px 17px stretch;
   filter: drop-shadow(0 3px 5px rgba(60, 5, 20, .28));
 }
 /* Secundário */
 .login .voltar a,
 .tema-bordo .botao.sec {
   color: var(--marsala);
-  border-image: url("../assets/ornamentos/selo.webp") 46 200 fill / 15px 66px stretch;
+  border-image: url("../assets/ornamentos/botao-liso-creme.svg") 40 44 fill / 15px 17px stretch;
   filter: drop-shadow(0 2px 3px rgba(60, 5, 20, .14));
 }
 .login button[type="submit"]:hover,
@@ -78,8 +78,9 @@
   .tema-bordo .form button[type="submit"],
   .tema-bordo .presente-card__botao,
   .login .voltar a {
-    border-width: 12px 48px;
-    border-image-width: 12px 48px;
+    border-width: 12px 14px;
+    border-image-width: 12px 14px;
+    padding-inline: .8rem;
     letter-spacing: .1em;
     font-size: .85rem;
   }
@@ -90,7 +91,7 @@
 .tema-bordo .presente-card__botao {
   letter-spacing: .06em;
   font-size: .82rem;
-  border-width: 13px 46px;
-  border-image-width: 13px 46px;
-  padding-inline: .2rem;
+  border-width: 13px 15px;
+  border-image-width: 13px 15px;
+  padding-inline: .6rem;
 }

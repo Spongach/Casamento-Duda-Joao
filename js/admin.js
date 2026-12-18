@@ -194,26 +194,72 @@ function botaoFotoPadrinho(p, site) {
 }
 
 // ---------- Orientações para os padrinhos ----------
+// Fotos ficam no bucket PRIVADO "orientacoes" (só casal e padrinhos logados veem, por link temporário).
+const BUCKET_ORI = "orientacoes";
 let orientacaoEditando = null; // id da orientação que está no formulário (null = nova)
+let oriFotosSalvas = [];       // caminhos já salvos da orientação em edição
+let oriFotosNovas = [];        // [{ blob, url }] reduzidas aqui, ainda não enviadas
+
+async function linksFotos(caminhos) {
+  if (!caminhos?.length) return new Map();
+  const { data } = await supabase.storage.from(BUCKET_ORI).createSignedUrls(caminhos, 3600);
+  return new Map((data ?? []).filter((d) => d.signedUrl).map((d) => [d.path, d.signedUrl]));
+}
+
+async function desenhaFotosForm() {
+  const links = await linksFotos(oriFotosSalvas);
+  const item = (src, remover) =>
+    el("li", {}, el("img", { src: src || "", alt: "" }), botao("✕", remover, "sec"));
+  $("oriFotos").replaceChildren(
+    ...oriFotosSalvas.map((c) => item(links.get(c), () => { oriFotosSalvas = oriFotosSalvas.filter((x) => x !== c); desenhaFotosForm(); })),
+    ...oriFotosNovas.map((f) => item(f.url, () => { oriFotosNovas = oriFotosNovas.filter((x) => x !== f); desenhaFotosForm(); }))
+  );
+}
+
+$("oriArquivos").addEventListener("change", async (ev) => {
+  const msg = $("oriMsg");
+  msg.className = "";
+  for (const arquivo of ev.target.files) {
+    try {
+      const imagem = await abreImagem(arquivo);
+      const blob = await reduz(imagem, { lado: 1600, qualidade: 0.85 });
+      imagem.close?.();
+      oriFotosNovas.push({ blob, url: URL.createObjectURL(blob) });
+    } catch {
+      msg.className = "erro";
+      msg.textContent = `Não consegui abrir "${arquivo.name}". Tente uma foto JPG ou PNG.`;
+    }
+  }
+  ev.target.value = "";
+  desenhaFotosForm();
+});
 
 function limpaFormOrientacao() {
   orientacaoEditando = null;
+  oriFotosSalvas = [];
+  oriFotosNovas = [];
   $("formOrientacao").reset();
+  $("oriFotos").replaceChildren();
   $("oriSalvar").textContent = "Salvar rascunho";
   $("oriCancelar").hidden = true;
 }
-$("oriCancelar").addEventListener("click", limpaFormOrientacao);
+$("oriCancelar").addEventListener("click", () => { limpaFormOrientacao(); $("oriMsg").textContent = ""; });
 
 async function carregaOrientacoes() {
   const { data, error } = await supabase.from("orientacoes").select("*").order("ordem").order("created_at");
   if (error) return;
+  const links = await linksFotos(data.flatMap((o) => o.fotos ?? []));
   const render = (publicado) =>
     data.filter((o) => o.publicado === publicado).map((o) =>
       el("li", {},
         el("div", {},
           el("strong", { textContent: o.titulo }),
           el("p", { className: "texto-pre", textContent: o.texto || "" }),
-          el("small", { textContent: `Ordem ${o.ordem}` })
+          o.fotos?.length
+            ? el("div", { className: "ori-miniaturas" },
+                ...o.fotos.map((c) => el("a", { href: links.get(c) || "#", target: "_blank", rel: "noopener" }, el("img", { src: links.get(c) || "", alt: "" }))))
+            : null,
+          el("small", { textContent: `Ordem ${o.ordem}${o.fotos?.length ? ` · ${o.fotos.length} foto${o.fotos.length > 1 ? "s" : ""}` : ""}` })
         ),
         el("div", { className: "acoes" },
           botao(publicado ? "Despublicar" : "Publicar", async () => {
@@ -222,17 +268,23 @@ async function carregaOrientacoes() {
             carregaOrientacoes();
           }, publicado ? "sec" : "ok"),
           botao("Editar", () => {
+            limpaFormOrientacao();
             orientacaoEditando = o.id;
+            oriFotosSalvas = [...(o.fotos ?? [])];
             $("oriTitulo").value = o.titulo;
             $("oriTexto").value = o.texto || "";
             $("oriOrdem").value = o.ordem;
             $("oriSalvar").textContent = "Salvar alterações";
             $("oriCancelar").hidden = false;
+            $("oriMsg").textContent = "";
+            desenhaFotosForm();
             $("formOrientacao").scrollIntoView({ behavior: "smooth", block: "center" });
           }, "sec"),
           botao("Excluir", async () => {
             if (!confirm("Excluir esta orientação?")) return;
-            await supabase.from("orientacoes").delete().eq("id", o.id);
+            const { error: e } = await supabase.from("orientacoes").delete().eq("id", o.id);
+            if (e) return alert("Não foi possível excluir: " + e.message);
+            if (o.fotos?.length) await supabase.storage.from(BUCKET_ORI).remove(o.fotos);
             if (orientacaoEditando === o.id) limpaFormOrientacao();
             carregaOrientacoes();
           }, "sec")
@@ -245,17 +297,49 @@ async function carregaOrientacoes() {
 
 $("formOrientacao").addEventListener("submit", async (ev) => {
   ev.preventDefault();
-  const campos = {
-    titulo: $("oriTitulo").value.trim(),
-    texto: $("oriTexto").value.trim() || null,
-    ordem: Number($("oriOrdem").value) || 0,
-  };
-  const { error } = orientacaoEditando
-    ? await supabase.from("orientacoes").update(campos).eq("id", orientacaoEditando)
-    : await supabase.from("orientacoes").insert({ ...campos, publicado: false });
-  if (error) return alert("Não foi possível salvar: " + error.message);
-  limpaFormOrientacao();
-  carregaOrientacoes();
+  const msg = $("oriMsg");
+  const salvar = $("oriSalvar");
+  salvar.disabled = true;
+  const enviadas = [];
+  try {
+    // 1) sobe as fotos novas
+    for (const [n, f] of oriFotosNovas.entries()) {
+      msg.className = "";
+      msg.textContent = `Enviando foto ${n + 1} de ${oriFotosNovas.length}...`;
+      const caminho = `${crypto.randomUUID()}.jpg`;
+      const { error } = await supabase.storage.from(BUCKET_ORI).upload(caminho, f.blob, { contentType: "image/jpeg", upsert: false });
+      if (error) throw new Error("Não consegui enviar a foto: " + error.message + " (o schema.sql novo já foi rodado no Supabase?)");
+      enviadas.push(caminho);
+    }
+    // 2) salva a orientação
+    const campos = {
+      titulo: $("oriTitulo").value.trim(),
+      texto: $("oriTexto").value.trim() || null,
+      ordem: Number($("oriOrdem").value) || 0,
+      fotos: [...oriFotosSalvas, ...enviadas],
+    };
+    let antigas = [];
+    if (orientacaoEditando) {
+      const { data: atual } = await supabase.from("orientacoes").select("fotos").eq("id", orientacaoEditando).maybeSingle();
+      antigas = (atual?.fotos ?? []).filter((c) => !campos.fotos.includes(c));
+    }
+    const { error } = orientacaoEditando
+      ? await supabase.from("orientacoes").update(campos).eq("id", orientacaoEditando)
+      : await supabase.from("orientacoes").insert({ ...campos, publicado: false });
+    if (error) throw new Error("Não foi possível salvar: " + error.message);
+    // 3) fotos tiradas da orientação não ficam ocupando espaço
+    if (antigas.length) await supabase.storage.from(BUCKET_ORI).remove(antigas);
+    limpaFormOrientacao();
+    msg.className = "sucesso";
+    msg.textContent = "Orientação salva!";
+    carregaOrientacoes();
+  } catch (e) {
+    if (enviadas.length) await supabase.storage.from(BUCKET_ORI).remove(enviadas);
+    msg.className = "erro";
+    msg.textContent = e.message;
+  } finally {
+    salvar.disabled = false;
+  }
 });
 
 // ---------- Ideias ----------
@@ -297,7 +381,7 @@ const nomeDoSite = (u) => { try { return new URL(u).hostname.replace(/^www\./, "
 
 const CAMPOS_LINK = [
   { classe: "rep-loja", chave: "loja", placeholder: "Loja (ex: Amazon)", max: 60 },
-  { classe: "rep-url", chave: "url", placeholder: "https://seu-link-de-afiliado", tipo: "url", max: 800 },
+  { classe: "rep-url", chave: "url", placeholder: "https://link-do-produto", tipo: "url", max: 800 },
 ];
 const CAMPOS_LOJA = [
   { classe: "rep-nome", chave: "nome", placeholder: "Loja (ex: Magazine Luiza)", max: 80 },
@@ -335,6 +419,7 @@ function editaPresente(p) {
   limpaFormPresente();
   presenteEditando = p.id;
   $("presNome").value = p.nome;
+  $("presSubtitulo").value = p.subtitulo || "";
   $("presPreco").value = p.preco ?? "";
   $("presPrecoMax").value = p.preco_max ?? "";
   $("presCor").value = p.cor || "";
@@ -420,6 +505,7 @@ $("formPresente").addEventListener("submit", async (ev) => {
 
   const campos = {
     nome: $("presNome").value.trim(),
+    subtitulo: $("presSubtitulo").value.trim() || null,
     preco,
     preco_max: precoMax,
     cor: $("presCor").value.trim() || null,

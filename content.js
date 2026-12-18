@@ -13,9 +13,10 @@ export const CONTENT = {
   frase:
     "“Para que todos vejam, e saibam, e considerem, e juntamente entendam que a mão do SENHOR fez isso, e o Santo de Israel o criou.”",
   fraseReferencia: "Isaías 41:20", // aparece em uma linha menor, logo abaixo do versículo ("" = não mostra)
-  // Cada \n é uma quebra de linha; \n\n deixa uma linha em branco entre as partes
+  // Texto do convite (abaixo da contagem). Antes da linha em branco (\n\n) ficam os nomes,
+  // um embaixo do outro (cada \n é uma linha). Depois da linha em branco vem o texto corrido.
   textoBoasVindas:
-    "João Vitor Sponchiado & Maria Eduarda de Oliveira\njuntamente com seus pais, têm a honra e a alegria de convidá-los para a celebração de seu casamento,\n\nem que serão celebrados o amor e as misericórdias do Senhor.",
+    "João Vitor Sponchiado\n&\nMaria Eduarda de Oliveira Lopes\n\njuntamente com seus pais, têm a honra e a alegria de convidá-los para a celebração de seu casamento, em que serão celebrados o amor e as misericórdias do Senhor.",
   textoAgradecimento: "[TEXTO DE AGRADECIMENTO PÓS-CASAMENTO]",
 
   // Botão "Adicionar à agenda" (logo abaixo da data, na capa).
@@ -39,12 +40,15 @@ export const CONTENT = {
   },
 
   // Caixinhas clicáveis da página principal. "fases" controla quando aparecem.
-  // "icone" é o nome de uma imagem em assets/icones/ (sem o .webp): local, convite, presente, traje, camera, cidade, carta.
+  // "icone": local, convite, presente, traje, camera, cidade, carta, cha-de-panela, jantar (imagens em assets/icones/).
   caixinhas: [
     { icone: "local", titulo: "Local", texto: "Como chegar", url: "https://maps.app.goo.gl/7MW7V4hc71U9BN9n8", fases: ["antes"] },
     { icone: "convite", titulo: "Confirmar presença", texto: "Responda até 10/09", url: "rsvp.html", fases: ["antes"] },
     { icone: "presente", titulo: "Lista de presentes", texto: "Sugestões de presentes", url: "presentes.html", fases: ["antes"] },
     { icone: "camera", titulo: "Galeria de fotos", texto: "Nossos momentos até aqui", url: "galeria.html", fases: ["antes", "depois"] },
+    // Chá de panela e jantar de noivado: ainda sem página (url ""), o card aparece mas não é clicável
+    { icone: "cha-de-panela", titulo: "Chá de panela", texto: "Em breve", url: "", fases: ["antes"] },
+    { icone: "jantar", titulo: "Jantar de noivado", texto: "Em breve", url: "", fases: ["antes"] },
     { icone: "cidade", titulo: "Guia da cidade", texto: "Onde se hospedar, comer e passear", url: "guia.html", fases: ["antes"] },
     { icone: "carta", titulo: "Mural de recados", texto: "Deixe uma mensagem pra gente", url: "mural.html", fases: ["antes", "depois"] },
     { icone: "fotos", titulo: "Fotos", texto: "Reviva a festa", url: "fotos.html", fases: ["depois"] },
@@ -127,12 +131,16 @@ export const CONTENT = {
         titulo: "Onde se hospedar",
         // foto: link da imagem | instagram: link do perfil ou só o @ | url: link do Google Maps
         // (sem url, o botão "Ver no mapa" busca pelo nome do lugar)
+        // whatsapp: número com DDD, ex: "62 99999-9999" (ou o link wa.me) | site: link do site do lugar
+        // Campo vazio ("") = o botão não aparece.
         itens: [
           {
             nome: "Nobile Inn London Anápolis",
             descricao: "",
             foto: "https://lh3.googleusercontent.com/gps-proxy/AKm6D5asXKSOf33EMmya0j_NFreaPljTQRIn8Qx5JH_ECoQmi3Khv4cDHytaAuDDBohjSDnA532WMkSAB6bZPtMD5qT3BSBZ9-oqORIs4a1hnrDFPc_q7cB4C01xCcmgDwrer0roAJX4l4DLL2hPIgOBYawlwuoJmQWNR7_yU79SppcLG0jmtmE6-U7p=w253-h168-k-no",
             instagram: "https://www.instagram.com/nobileinnlondon/",
+            whatsapp: "",
+            site: "",
             url: "",
           },
           {
@@ -140,6 +148,8 @@ export const CONTENT = {
             descricao: "",
             foto: "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6J5uz9GSUnnUdz6X8qI81jZiEJb7BGfeCVWA8SSSYx9TfkvIHvQZT6nLgsCsbBM9Ji5PwycgOhAYYzgfM5kdCi3u5csZBSAHjq2myyuFhBJv7pq_3-bBIPy2C6pTsJpqh56oGq=w287-h192-n-k-rw-no-v1",
             instagram: "https://www.instagram.com/intercity.anapolis/",
+            whatsapp: "",
+            site: "",
             url: "",
           },
           {
@@ -147,6 +157,8 @@ export const CONTENT = {
             descricao: "",
             foto: "https://lh3.googleusercontent.com/gps-proxy/AKm6D5YT5bmYoGrKW3roOhK_VHHsOBMGLcpawRZ5pZ9bmqwG4ve1RXHr_p1j29I6mR7A8jvJm00bpT3czsS4tLAbLOgOfhXa8Tq_dXdjE404qEdF8P4_LGm8joDG8ToTVJdN3maGkRqA2lA3mhHjLfjO2SlPp82z3QRcjF6OQL1ZMCyqQJeypsyK2pM=w253-h128-k-no",
             instagram: "https://www.instagram.com/radissonanapolis/",
+            whatsapp: "",
+            site: "",
             url: "",
           },
           {
@@ -155,6 +167,8 @@ export const CONTENT = {
             descricao: "",
             foto: "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4VV0Cxz-zq46c4xRCUGDK4rWSpBUGn1MCNleoxuRMjA48VUQBg4pM9mNaaHQsMwsBwf6qGmFf1MEZ1B5tvMNEo9LJrLTnAacaIPi1KNNhVDol6HtZnjKhmfbZdxKMEfjJY10ChlA=w253-h253-k-no",
             instagram: "https://www.instagram.com/olohotel/",
+            whatsapp: "",
+            site: "",
             url: "",
           },
         ],
@@ -168,6 +182,8 @@ export const CONTENT = {
             descricao: "Pizza BBB: boa, bonita e barata.",
             foto: "https://d2kihw5e8drjh5.cloudfront.net/eyJidWNrZXQiOiJ1dGEtaW1hZ2VzIiwia2V5IjoicGxhY2VfaW1nL2xDN3FVMmcxU2c2MFNiZkJ2bk1KZUEiLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjY0MCwiaGVpZ2h0Ijo2NDAsImZpdCI6Imluc2lkZSJ9LCJyb3RhdGUiOm51bGwsInRvRm9ybWF0IjogIndlYnAifX0=",
             instagram: "https://www.instagram.com/pizzariadomfiodoanapolis/",
+            whatsapp: "",
+            site: "",
             url: "",
           },
           {
@@ -176,6 +192,8 @@ export const CONTENT = {
             descricao: "Esse é o nosso restaurante favorito. Se for, tem que levar a gente!",
             foto: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTpYxK-BnU99Xb98j2vtpIbOvACBXYl_8Y6_Rj2Kq8pzg&s=10",
             instagram: "https://www.instagram.com/kenkyocozinha.oriental/",
+            whatsapp: "",
+            site: "",
             url: "",
           },
           {
@@ -184,6 +202,8 @@ export const CONTENT = {
             descricao: "Uma das nossas sugestões com a vista mais bonita.",
             foto: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRGJMTSQ84H3HjkA7qHWpIzusozpRgNFH57Hk3Pc6yAbbZ2BaagzCQVW-I&s=10",
             instagram: "https://www.instagram.com/burguerboxdelivery/",
+            whatsapp: "",
+            site: "",
             url: "",
           },
           {
@@ -192,6 +212,8 @@ export const CONTENT = {
             descricao: "",
             foto: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTfzbsd-Hslbh20sOEouVa6sHrbZIG3XDBoADK8yXPpdA&s=10",
             instagram: "https://www.instagram.com/casavelhasteakburguer/",
+            whatsapp: "",
+            site: "",
             url: "",
           },
           {
@@ -200,6 +222,8 @@ export const CONTENT = {
             descricao: "",
             foto: "https://d2kihw5e8drjh5.cloudfront.net/eyJidWNrZXQiOiJ1dGEtaW1hZ2VzIiwia2V5IjoicGxhY2VfaW1nL0lXM19oZHJqUmo2cEZfTnExaHMyZWciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjY0MCwiaGVpZ2h0Ijo2NDAsImZpdCI6Imluc2lkZSJ9LCJyb3RhdGUiOm51bGwsInRvRm9ybWF0IjogIndlYnAifX0=",
             instagram: "https://www.instagram.com/gertulinorestaurante/",
+            whatsapp: "",
+            site: "",
             url: "",
           },
           {
@@ -208,6 +232,8 @@ export const CONTENT = {
             descricao: "",
             foto: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTGPp8al5b6aoMjAhbFXAcWOEoanYg4BLIrFSZ0Hfn3Ww&s=10",
             instagram: "https://www.instagram.com/japamiix/",
+            whatsapp: "",
+            site: "",
             url: "",
           },
           {
@@ -216,6 +242,8 @@ export const CONTENT = {
             descricao: "Literalmente na mesma quadra da casa da noiva. Se não chamar pra jantar é sacanagem...",
             foto: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTC-tO-jGoWaD4ivKJp_h2n4ldwQZZ1Jqwr9WS8ikmxHA&s=10",
             instagram: "https://www.instagram.com/latrattoriadilana/",
+            whatsapp: "",
+            site: "",
             url: "",
           },
           {
@@ -224,6 +252,8 @@ export const CONTENT = {
             descricao: "Nosso podrão favorito!! The besttt",
             foto: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT5sVTsdqf7Rm5chViTSkqy703lejFtCNnQq9AhOHTD60GtpxLzj1WMRSg&s=10",
             instagram: "https://www.instagram.com/mrpaulo.lanches/",
+            whatsapp: "",
+            site: "",
             url: "",
           },
         ],
@@ -241,6 +271,8 @@ export const CONTENT = {
             descricao: "A manicure da noiva.",
             foto: "", // [FALTA A FOTO] link de post do Instagram não serve: precisa do arquivo da imagem
             instagram: "https://www.instagram.com/leticiamirandhanails/",
+            whatsapp: "",
+            site: "",
             url: "",
           },
           {
@@ -249,6 +281,8 @@ export const CONTENT = {
             descricao: "",
             foto: "https://mapadasfranquias.com.br/wp-content/uploads/2021/06/fastescovafachada3-1200x907.jpg",
             instagram: "https://www.instagram.com/fastescova.anapolis/",
+            whatsapp: "",
+            site: "",
             url: "",
           },
         ],
@@ -264,8 +298,16 @@ export const CONTENT = {
     vazio: "Em breve, a nossa lista vai aparecer aqui.",
     botaoPresentear: "Presentear",
     semOpcoes: "Em breve a gente coloca aqui as opções de compra.",
-    // Aparece dentro do "Presentear" quando o presente tem links online (transparência sobre links de afiliados)
-    avisoAfiliados: "Alguns links são de afiliados: se você comprar por eles, a gente ganha uma pequena comissão, sem custo extra pra você.",
+    // Pix: aparece dentro do "Presentear" de todos os presentes, pra quem preferir mandar o valor.
+    // chave: CPF, celular COM +55 (ex: "+5562999999999"), e-mail ou chave aleatória. Vazio ou [COLCHETES] = não mostra.
+    // nome e cidade: do titular da conta (vão dentro do QR Code; sem acento, até 25 e 15 letras).
+    pix: {
+      chave: "[CHAVE PIX]",
+      nome: "[NOME DO TITULAR]",
+      cidade: "ANAPOLIS",
+      banco: "", // opcional, só pra mostrar (ex: "Nubank")
+      texto: "Prefere fazer um Pix no valor do presente? Fique à vontade, a gente transforma em presente do mesmo jeito.",
+    },
     // Duas abas na página: a lista e uma aba bem discreta com o que preferimos evitar
     abas: { lista: "Lista de presentes", evitar: "Pra acertar em cheio" },
     evitar: {

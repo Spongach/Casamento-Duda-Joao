@@ -17,6 +17,8 @@ if (iniciaPagina("guia")) {
           // Fica na ordem escrita no content.js (dá pra escolher quem aparece primeiro)
           ...c.itens.map((i) => {
             const insta = urlRede("instagram", i.instagram);
+            const zap = urlRede("whatsapp", i.whatsapp);
+            const site = urlRede("site", i.site);
             const placeholder = String(i.nome).startsWith("[");
             return el("div", { className: "caixinha caixinha--guia" },
               linkOk(i.foto)
@@ -26,7 +28,9 @@ if (iniciaPagina("guia")) {
               i.descricao ? el("p", { textContent: i.descricao }) : null,
               placeholder ? null : el("div", { className: "links-rede" },
                 linkRede("mapa", urlMapa(i), "Ver no mapa"),
-                insta ? linkRede("instagram", insta, "Instagram") : null
+                insta ? linkRede("instagram", insta, "Instagram") : null,
+                zap ? linkRede("whatsapp", zap, "WhatsApp") : null,
+                site ? linkRede("site", site, "Site") : null
               )
             );
           })

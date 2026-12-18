@@ -61,6 +61,10 @@ create policy "admins editam orientacoes" on orientacoes
 drop policy if exists "admins excluem orientacoes" on orientacoes;
 create policy "admins excluem orientacoes" on orientacoes
   for delete using (is_admin());
+-- Fotos das orientações (instruções, referências, fotos dos próprios padrinhos...).
+-- Guarda o caminho de cada arquivo no bucket privado "orientacoes" (até 20 por orientação).
+alter table orientacoes
+  add column if not exists fotos text[] not null default '{}' check (cardinality(fotos) <= 20);
 
 -- ============ PERFIL DOS PADRINHOS NO SITE (cada padrinho edita o seu) ============
 -- Aparece na página "Time do casamento" (homenagens.html), grupo Padrinhos.
@@ -153,7 +157,9 @@ alter table presentes
   add column if not exists nao_gostamos text check (nao_gostamos is null or char_length(nao_gostamos) <= 400),
   add column if not exists links jsonb not null default '[]'::jsonb check (jsonb_typeof(links) = 'array' and jsonb_array_length(links) <= 20),
   add column if not exists lojas_fisicas jsonb not null default '[]'::jsonb check (jsonb_typeof(lojas_fisicas) = 'array' and jsonb_array_length(lojas_fisicas) <= 20),
-  add column if not exists preco_max numeric(12,2) check (preco_max is null or preco_max >= 0);
+  add column if not exists preco_max numeric(12,2) check (preco_max is null or preco_max >= 0),
+  add column if not exists subtitulo text check (subtitulo is null or char_length(subtitulo) <= 120);
+-- subtitulo = linha curta embaixo do nome do presente (opcional).
 -- preco = valor fixo ou o mínimo da faixa; preco_max = o máximo da faixa (vazio = preço fixo).
 -- links:         [{"loja": "Amazon", "url": "https://..."}]  (links de afiliados)
 -- lojas_fisicas: [{"nome": "Loja X", "endereco": "Shopping Y, Anápolis"}]
@@ -464,6 +470,25 @@ create policy "padrinho troca a propria foto" on storage.objects
 drop policy if exists "padrinho apaga a propria foto" on storage.objects;
 create policy "padrinho apaga a propria foto" on storage.objects
   for delete to authenticated using (bucket_id = 'padrinhos' and public.pasta_do_padrinho(name));
+
+-- Bucket PRIVADO "orientacoes": fotos das orientações para os padrinhos.
+-- Só o casal envia/apaga. Quem vê: o casal e os padrinhos logados (links temporários).
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('orientacoes', 'orientacoes', false, 5242880, array['image/jpeg', 'image/webp', 'image/png'])
+on conflict (id) do update set
+  public = excluded.public,
+  file_size_limit = excluded.file_size_limit,
+  allowed_mime_types = excluded.allowed_mime_types;
+
+drop policy if exists "casal e padrinhos veem fotos das orientacoes" on storage.objects;
+create policy "casal e padrinhos veem fotos das orientacoes" on storage.objects
+  for select to authenticated using (bucket_id = 'orientacoes' and (public.is_admin() or public.papel_atual() = 'padrinho'));
+drop policy if exists "casal envia fotos das orientacoes" on storage.objects;
+create policy "casal envia fotos das orientacoes" on storage.objects
+  for insert to authenticated with check (bucket_id = 'orientacoes' and public.is_admin());
+drop policy if exists "casal apaga fotos das orientacoes" on storage.objects;
+create policy "casal apaga fotos das orientacoes" on storage.objects
+  for delete to authenticated using (bucket_id = 'orientacoes' and public.is_admin());
 
 -- ============ AVISOS POR E-MAIL (novo RSVP e novo recado) ============
 -- Os e-mails que recebem os avisos ficam SÓ aqui no banco (o casal cadastra pelo

@@ -52,6 +52,17 @@ button.ok { background: #4c7a4c; }
 .orientacoes li { background: var(--cor-card); border: 1px solid var(--cor-borda); border-radius: var(--raio); padding: 1.1rem 1.25rem; box-shadow: var(--sombra); }
 .orientacoes h4 { font-family: var(--fonte-menu); font-weight: 600; letter-spacing: .05em; color: var(--bordo); margin-bottom: .4rem; }
 .orientacoes p { white-space: pre-line; overflow-wrap: anywhere; }
+.orientacoes .ori-galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: .6rem; margin-top: .8rem; }
+.orientacoes .ori-galeria a { display: block; border: 1px solid var(--cor-borda); border-radius: 4px; overflow: hidden; background: #fff; }
+.orientacoes .ori-galeria img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+/* Painel: fotos da orientação no formulário e miniaturas na lista */
+.ori-fotos { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; }
+.ori-fotos:empty { display: none; }
+.ori-fotos li { position: relative; }
+.ori-fotos img { width: 84px; height: 84px; object-fit: cover; border-radius: 6px; border: 1px solid var(--cor-borda); background: #f3e9d8; display: block; }
+.ori-fotos button { position: absolute; top: -6px; right: -6px; padding: 0 .4rem; line-height: 1.5; font-size: .8rem; border-radius: 999px; }
+.ori-miniaturas { display: flex; flex-wrap: wrap; gap: .35rem; margin: .4rem 0; }
+.lista .ori-miniaturas img { width: 48px; height: 48px; border-radius: 4px; }
 details.conta { margin-top: 2.5rem; background: #fff; border-radius: var(--raio); padding: .9rem 1.1rem; box-shadow: var(--sombra); }
 details.conta summary { cursor: pointer; font-family: var(--fonte-menu); letter-spacing: .05em; }
 details.conta .form { margin: 1rem 0 0; }
@@ -143,3 +154,4 @@ label.check input { width: auto; }
 .perfil-foto__escolher { display: inline-flex; align-items: center; cursor: pointer; font-family: var(--fonte-menu); letter-spacing: .05em; color: var(--marsala); border: 1px dashed var(--cor-secundaria); border-radius: var(--raio); padding: .55rem .9rem; background: #fff; }
 .perfil-foto__escolher input { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .perfil-foto__escolher:focus-within { outline: 2px solid var(--marsala); outline-offset: 2px; }
+fieldset.repetidor .perfil-foto__escolher { justify-self: start; }

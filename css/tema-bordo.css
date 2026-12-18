@@ -220,12 +220,12 @@ body.tema-bordo {
 
 /* ---------- Seção Traje ---------- */
 .tema-bordo #traje { padding-top: .5rem; padding-bottom: 1.5rem; }
-.traje-icone { width: auto; height: clamp(120px, 22vw, 170px); margin: 0 auto .25rem; }
+.traje-icone { width: auto; max-width: 100%; height: clamp(130px, 26vw, 200px); margin: 0 auto .25rem; }
 .tema-bordo #traje h2 { font-size: clamp(2rem, 6vw, 2.8rem); margin-bottom: .25rem; }
 .tema-bordo .traje-tipo { font-size: clamp(1.8rem, 5vw, 2.4rem); margin: .35rem 0 .5rem; }
 .tema-bordo #trajeTexto { max-width: 620px; margin: 0 auto; }
 
-/* Selo "Evite ...": cartucho ilustrado (pontas não esticam, só o miolo) */
+/* Selo "Evite ...": cartucho liso (sem folhas) (pontas não esticam, só o miolo) */
 .selo-wrap { margin: 1.4rem 0 .25rem; }
 .selo {
   display: inline-block;
@@ -236,12 +236,13 @@ body.tema-bordo {
   color: var(--cor-texto);
   border-style: solid;
   border-color: transparent;
-  border-width: 16px 72px;
-  border-image: url("../assets/ornamentos/selo.webp") 46 200 fill / 16px 72px stretch;
+  padding-inline: 1.2rem;
+  border-width: 16px 18px;
+  border-image: url("../assets/ornamentos/botao-liso-creme.svg") 40 44 fill / 16px 18px stretch;
   filter: drop-shadow(0 2px 3px rgba(70, 20, 30, .12));
 }
 @media (max-width: 600px) {
-  .selo { font-size: 1rem; border-width: 12px 50px; border-image-width: 12px 50px; padding: .25rem .2rem; }
+  .selo { font-size: 1rem; border-width: 12px 14px; border-image-width: 12px 14px; padding: .25rem .7rem; }
 }
 
 /* ---------- Páginas internas: conteúdo num grande painel creme ---------- */
@@ -278,7 +279,7 @@ body.tema-bordo {
 .agenda__icone { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
 .agenda[open] > summary {
   color: #f8ecd9;
-  border-image: url("../assets/ornamentos/botao-bordo.webp") 46 200 fill / 15px 66px stretch;
+  border-image: url("../assets/ornamentos/botao-liso-bordo.svg") 40 44 fill / 15px 17px stretch;
 }
 .agenda > summary, .agenda__opcoes .botao { white-space: nowrap; }
 .agenda__opcoes {
@@ -291,9 +292,9 @@ body.tema-bordo {
   .tema-bordo .agenda .agenda__opcoes .botao.sec {
     font-size: .74rem;
     letter-spacing: .04em;
-    padding-inline: .15rem;
-    border-width: 11px 36px;
-    border-image-width: 11px 36px;
+    padding-inline: .7rem;
+    border-width: 11px 13px;
+    border-image-width: 11px 13px;
   }
   .agenda__opcoes { flex-direction: column; align-items: center; }
   .tema-bordo .agenda .agenda__opcoes .botao.sec { min-width: 0; }
@@ -311,10 +312,26 @@ body.tema-bordo {
 /* Texto do convite (abaixo da contagem): nomes em destaque + texto com as quebras de linha do content.js */
 .boas-vindas__nomes {
   display: block;
-  margin-bottom: .35rem;
+  margin-bottom: .6rem;
   font-family: var(--fonte-subtitulo);
   font-style: normal;
   font-size: clamp(1.9rem, 5vw, 2.6rem);
   line-height: 1.2;
 }
 .boas-vindas__texto { display: block; white-space: pre-line; }
+.boas-vindas__nomes > span { display: block; }
+.boas-vindas__nomes > .boas-vindas__e { font-size: .7em; line-height: 1; margin: .1rem 0; }
+
+/* Presentes: subtítulo embaixo do nome + Pix dentro do "Presentear" */
+.presente-card__sub, .modal__sub {
+  font-family: var(--fonte-subtitulo); font-style: normal;
+  font-size: 1.35rem; line-height: 1.2; color: var(--marsala);
+  margin-top: -.35rem;
+}
+.modal__sub { text-align: center; }
+.pix { display: grid; justify-items: center; gap: .55rem; text-align: center; }
+.pix__qr { width: min(210px, 62vw); height: auto; border: 1px solid var(--cor-borda); border-radius: 6px; padding: 6px; background: #fff; }
+.pix__valor { font-family: var(--fonte-menu); font-weight: 600; color: var(--bordo); }
+.pix__valor:empty { display: none; }
+.pix__chave { overflow-wrap: anywhere; font-size: .95rem; }
+.pix .botoes--coluna { align-items: center; }
