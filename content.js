@@ -49,7 +49,7 @@ export const CONTENT = {
     { icone: "camera", titulo: "Galeria de fotos", texto: "Nossos momentos até aqui", url: "galeria.html", fases: ["antes", "depois"] },
     // Chá de panela e jantar de noivado: ainda sem página (url ""), o card aparece mas não é clicável
     { icone: "cha-de-panela", titulo: "Chá de panela", texto: "Em breve", url: "", fases: ["antes"] },
-    { icone: "jantar", titulo: "Jantar de noivado", texto: "Às 19h no Residencial San Marco", url: "jantar.html", fases: ["antes"] },
+    { icone: "jantar", titulo: "Jantar de noivado", texto: "20/02, às 19h, no Residencial San Marco", url: "jantar.html", fases: ["antes"] },
     { icone: "cidade", titulo: "Guia da cidade", texto: "Onde se hospedar, comer e passear", url: "guia.html", fases: ["antes"] },
     { icone: "carta", titulo: "Mural de recados", texto: "Deixe uma mensagem pra gente", url: "mural.html", fases: ["antes", "depois"] },
     { icone: "fotos", titulo: "Fotos", texto: "Reviva a festa", url: "fotos.html", fases: ["depois"] },
@@ -60,7 +60,7 @@ export const CONTENT = {
   // painel, aba Presentes, escolhendo a lista "Jantar de noivado".
   jantar: {
     titulo: "Jantar de noivado: é patodavida <3",
-    data: "", // [FALTA] ex: "Sábado, 20 de fevereiro de 2027" ("" = não mostra)
+    data: "Sábado, 20 de fevereiro de 2027", // "" = não mostra
     horario: "19h",
     textoHorario:
       "Solicitamos a gentileza de seguir o horário: neste jantar, os convites oficiais para o nosso amado time de casamento serão entregues, então não falte nem se atrase.",
