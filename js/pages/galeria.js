@@ -1,5 +1,5 @@
 import { CONTENT } from "../../content.js";
-import { $, el, iniciaPagina, cabecalho } from "../site.js";
+import { $, el, iniciaPagina, cabecalho, iconeRede } from "../site.js";
 import { supabase } from "../supabase.js";
 
 if (iniciaPagina("galeria")) {
@@ -67,7 +67,13 @@ if (iniciaPagina("galeria")) {
       s.data_texto ? el("p", { className: "galeria__data texto-centro", textContent: s.data_texto }) : null,
       s.texto ? el("p", { className: "texto-centro", textContent: s.texto }) : null,
       grade,
-      vazio
+      vazio,
+      /^https:\/\//i.test(s.drive_url || "")
+        ? el("a", { className: "caixinha caixinha--drive", href: s.drive_url, target: "_blank", rel: "noopener noreferrer" },
+            el("div", { className: "icone" }, iconeRede("download")),
+            el("h3", { textContent: G.drive.titulo }),
+            el("p", { textContent: G.drive.texto }))
+        : null
     );
   }
 
@@ -76,7 +82,7 @@ if (iniciaPagina("galeria")) {
   if (!supabase) semFotos();
   else {
     const [s, f] = await Promise.all([
-      supabase.from("galeria_secoes").select("id, titulo, data_texto, texto").order("ordem").order("created_at"),
+      supabase.from("galeria_secoes").select("*").order("ordem").order("created_at"),
       supabase.from("galeria_fotos").select("secao_id, caminho, miniatura, legenda").eq("publicado", true).order("ordem").order("created_at"),
     ]);
     if (s.error || f.error || !s.data.length) semFotos();

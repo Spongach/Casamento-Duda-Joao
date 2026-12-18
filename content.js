@@ -8,6 +8,7 @@ export const CONTENT = {
   fase: "antes",
 
   noivos: "Maria & João",
+  noivosTopo: "João Vitor & Maria Eduarda", // nomes no topo de todas as páginas
   dataISO: "2027-10-10T15:30:00-03:00", // data e hora da cerimônia (o contador conta até aqui, horário de Brasília)
   dataTexto: "10 de outubro de 2027, às 15h30",
   frase:
@@ -66,12 +67,17 @@ export const CONTENT = {
 
   historia: {
     titulo: "Nossa história",
-    texto: "[TEXTO CURTO E BEM-HUMORADO DE COMO VOCÊS SE CONHECERAM E DO PEDIDO]",
-    // Adicione/remova marcos à vontade. foto: "assets/historia-1.jpg" (opcional)
+    texto: "Nossos caminhos foram desenhados carinhosamente pelas mãos de Deus até aqui",
+    // Adicione/remova marcos à vontade. foto: "assets/historia-1.jpg" (opcional). \n = quebra de linha
     linhaDoTempo: [
-      { data: "[DATA]", titulo: "[Quando nos conhecemos]", texto: "[TEXTO]", foto: "" },
-      { data: "[DATA]", titulo: "[Primeiro encontro]", texto: "[TEXTO]", foto: "" },
-      { data: "[DATA]", titulo: "[O pedido]", texto: "[TEXTO]", foto: "" },
+      { data: "2022", titulo: "Quando nos conhecemos", texto: "Conhecidos, mas distantes...", foto: "" },
+      { data: "30/03/2025", titulo: "Primeiro encontro", texto: "Amigos, mas Maria Eduarda já era apaixonada...", foto: "" },
+      {
+        data: "27/11/2026",
+        titulo: "O pedido",
+        texto: "Rapidamente os planos ficaram alinhados e o desejo de crescer como casal surgiu.\nEm uma sala de cinema, o pedido ocorreu.",
+        foto: "",
+      },
     ],
   },
 
@@ -119,13 +125,17 @@ export const CONTENT = {
   // painel dos noivos, aba "Galeria". Aqui ficam só os textos fixos da página.
   galeria: {
     titulo: "Galeria de fotos",
-    texto: "[TEXTO: momentos especiais da nossa caminhada até o grande dia]",
+    texto:
+      "Nesta aba você vai encontrar as fotos dos eventos que aconteceram até o grande dia, prontas para o download. Posteriormente, o link para as fotos do casamento também estará aqui.",
     vazio: "As fotos vão aparecer aqui em breve.",
+    // Card de download no fim de cada seção (o link do Drive de cada uma é colado no painel, aba Galeria > Seções)
+    drive: { titulo: "Baixar as fotos", texto: "Pasta no Google Drive" },
   },
 
   guia: {
     titulo: "Guia secreto da cidade",
-    intro: "[TEXTO: dicas de quem conhece a cidade pra quem vem de fora]",
+    intro:
+      "Ficamos tão honrados em saber que sairão pessoas que amamos de diversos cantos do país para nos prestigiar neste dia tão esperado! Abaixo, sugestões do casal para aqueles que não conhecem a \"Dubai de Goiás\".",
     categorias: [
       {
         titulo: "Onde se hospedar",
@@ -364,6 +374,6 @@ export const CONTENT = {
 
   // Rodapé de todas as páginas (fonte Amoresa). A referência aparece numa linha menor embaixo.
   rodape:
-    "“Então a nossa boca se encheu de riso, e a nossa língua, de cântico; então se dizia entre as nações: Grandes coisas fez o Senhor a estes. Grandes coisas fez o Senhor por nós, pelas quais estamos alegres. Traze-nos outra vez, ó Senhor, do cativeiro, como as correntes das águas no sul. Os que semeiam em lágrimas ceifarão com alegria.”",
-  rodapeReferencia: "Salmo 126:2-5",
+    "“Então a nossa boca se encheu de riso, e a nossa língua, de cântico; então se dizia entre as nações: Grandes coisas fez o Senhor a estes. Grandes coisas fez o Senhor por nós, pelas quais estamos alegres.”",
+  rodapeReferencia: "Salmo 126:2-4",
 };

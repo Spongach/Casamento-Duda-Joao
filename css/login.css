@@ -5,7 +5,7 @@
    ============================================================ */
 .login {
   --login-fundo: #6b1622;
-  --login-creme: #f8f1e3;
+  --login-creme: #efebe5;
   --login-ouro: #b9975b;
   position: relative;
   min-height: 100vh;
@@ -30,7 +30,7 @@
   width: min(100%, 560px);
   padding: clamp(2.5rem, 7vw, 3.25rem) clamp(2rem, 9vw, 4.5rem) clamp(2.25rem, 6vw, 3rem);
   background:
-    radial-gradient(ellipse at center, #fffaf0 0%, var(--login-creme) 60%, #f1e6d0 100%);
+    var(--login-creme);
   border: 1px solid var(--login-ouro);
   outline: 1px solid rgba(185, 151, 91, .55);
   outline-offset: -9px;

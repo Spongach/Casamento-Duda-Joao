@@ -45,6 +45,7 @@ const ICONES_REDE = {
   mapa: [["path", { d: "M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z" }], ["circle", { cx: 12, cy: 10, r: 2.3 }]],
   whatsapp: [["path", { d: "M4.5 19.5l1.2-3.6A7.8 7.8 0 1 1 8.4 18.4z" }], ["path", { d: "M9.3 8.6c-.2 1.6 1.9 4.6 4.3 5.4.6.2 1.2-.1 1.5-.6l.3-.6-1.6-.9-.7.7c-.9-.4-1.8-1.3-2.2-2.2l.7-.7-.9-1.6-.6.3c-.4.2-.7.6-.8 1.2z" }]],
   site: [["circle", { cx: 12, cy: 12, r: 8.5 }], ["path", { d: "M3.5 12h17M12 3.5c2.4 2.4 3.4 5.3 3.4 8.5s-1 6.1-3.4 8.5M12 3.5C9.6 5.9 8.6 8.8 8.6 12s1 6.1 3.4 8.5" }]],
+  download: [["path", { d: "M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14" }]],
   link: [["path", { d: "M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" }]],
 };
 export function iconeRede(tipo) {
@@ -115,11 +116,12 @@ const MENU = [
 
 function montaNav(paginaId) {
   const header = el("header", { className: "topo" });
-  // Marca: nomes + monograma (iniciais tiradas de CONTENT.noivos, ex: "Maria & João" -> "MJ")
-  const iniciais = CONTENT.noivos.split("&").map((n) => n.trim()[0] || "").join("");
-  const marca = el("a", { className: "marca", href: "index.html", "aria-label": `${CONTENT.noivos}: início` },
-    el("span", { className: "marca__nomes", textContent: CONTENT.noivos }),
-    el("span", { className: "marca__mono", "aria-hidden": "true", textContent: iniciais }));
+  // Marca: nomes + monograma MJ desenhado (assets/mj-topo.webp)
+  const nomesTopo = CONTENT.noivosTopo || CONTENT.noivos;
+  const raiz = new URL("../", import.meta.url).href; // funciona também em /admin e /padrinhos
+  const marca = el("a", { className: "marca", href: "index.html", "aria-label": `${nomesTopo}: início` },
+    el("span", { className: "marca__nomes", textContent: nomesTopo }),
+    el("span", { className: "marca__mono", "aria-hidden": "true" }, el("img", { src: `${raiz}assets/mj-topo.webp`, alt: "" })));
   const hamb = el("button", { type: "button", className: "hamb", "aria-label": "Abrir menu", "aria-expanded": "false" },
     el("span"), el("span"), el("span"));
   const cantos = ["se", "sd", "ie", "id"].map((c) => el("span", { className: `topo__canto topo__canto--${c}`, "aria-hidden": "true" }));

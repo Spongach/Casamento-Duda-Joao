@@ -400,6 +400,13 @@ create policy "admins gerenciam secoes da galeria" on galeria_secoes
 insert into galeria_secoes (titulo, ordem)
 select t, o from (values ('Jantar de noivado', 1), ('Chá de panela', 2)) v(t, o)
 where not exists (select 1 from galeria_secoes);
+-- Link da pasta do Google Drive de cada seção (vira o card "Baixar as fotos")
+alter table galeria_secoes
+  add column if not exists drive_url text check (drive_url is null or (drive_url ~ '^https://' and char_length(drive_url) <= 500));
+-- Seção das fotos do casamento (entra uma vez só; dá pra editar/renomear no painel)
+insert into galeria_secoes (titulo, texto, ordem)
+select 'Fotos do casamento', 'Depois do grande dia, as fotos do casamento vão estar aqui.', 3
+where not exists (select 1 from galeria_secoes where titulo = 'Fotos do casamento');
 
 -- Fotos: o arquivo fica no Storage (bucket "galeria"); aqui fica só o caminho.
 -- "caminho" = foto grande (abre ampliada), "miniatura" = versão leve da grade.

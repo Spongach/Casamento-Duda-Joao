@@ -6,7 +6,7 @@
    ============================================================ */
 body.tema-bordo {
   --tb-fundo: #6b1622;
-  --tb-creme: #f8f1e3;
+  --tb-creme: #efebe5; /* bege do Canva */
   --tb-texto-claro: #f6e8d4;
   --tb-ouro: #b9975b;
   background:
@@ -26,7 +26,7 @@ body.tema-bordo {
 .tema-bordo #traje,
 .tema-bordo .caixinha {
   background:
-    radial-gradient(ellipse at center, #fffaf0 0%, var(--tb-creme) 60%, #f1e6d0 100%) border-box;
+    var(--tb-creme) border-box;
   /* Moldura ilustrada (cantos com arabescos); estica só as linhas retas */
   border: var(--tb-orn, 44px) solid transparent;
   border-image: url("../assets/ornamentos/moldura-cartilha.webp") 150 / var(--tb-orn, 44px) stretch;
@@ -154,7 +154,7 @@ body.tema-bordo {
   position: relative;
   margin: 2rem 0 1rem;
   padding: 1.4rem 1.5rem 1.1rem;
-  background: #fbf4ea;
+  background: var(--tb-creme);
   border: 1px solid #b5727a;
   border-radius: 4px;
   outline: 1px solid rgba(181, 114, 122, .55);
@@ -169,7 +169,7 @@ body.tema-bordo {
   width: 190px;
   height: 28px;
   transform: translateX(-50%);
-  background: url("../assets/ornamentos/divisor.webp") no-repeat center / contain, #fbf4ea;
+  background: url("../assets/ornamentos/divisor.webp") no-repeat center / contain, var(--tb-creme);
   background-clip: content-box;
   padding: 0 .6rem;
   box-sizing: content-box;
@@ -258,7 +258,7 @@ body.tema-bordo {
 .tema-bordo .recado,
 .tema-bordo .presente-card,
 .tema-bordo .presente {
-  background: radial-gradient(ellipse at center, #fffaf0 0%, var(--tb-creme) 65%, #f1e6d0 100%) border-box;
+  background: var(--tb-creme) border-box;
   border: 26px solid transparent;
   border-image: url("../assets/ornamentos/moldura-cartilha.webp") 150 / 26px stretch;
   box-shadow: 0 6px 18px rgba(60, 10, 20, .18);
@@ -335,3 +335,7 @@ body.tema-bordo {
 .pix__valor:empty { display: none; }
 .pix__chave { overflow-wrap: anywhere; font-size: .95rem; }
 .pix .botoes--coluna { align-items: center; }
+
+/* Galeria: card "Baixar as fotos" (link do Drive) no fim de cada seção */
+.caixinha--drive { display: block; max-width: 340px; margin: 1.25rem auto 0; text-align: center; text-decoration: none; }
+.caixinha--drive .icone-rede { width: 46px; height: 46px; color: var(--marsala); stroke-width: 1.4; }
