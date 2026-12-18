@@ -103,7 +103,7 @@ a.caixinha:hover { transform: translateY(-3px); }
 .caixinha small { color: var(--cor-destaque); }
 
 /* ---------- Presentes / Achados ---------- */
-.grid-presentes { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
+.grid-presentes { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
 .presente { background: var(--cor-card); border-radius: var(--raio); overflow: hidden; box-shadow: var(--sombra); text-decoration: none; color: inherit; display: flex; flex-direction: column; }
 .presente img { width: 100%; aspect-ratio: 1; object-fit: cover; background: #e8e0d4; }
 .presente > div { padding: 1rem; }

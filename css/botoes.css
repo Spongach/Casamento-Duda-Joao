@@ -95,3 +95,18 @@
   border-image-width: 13px 15px;
   padding-inline: .6rem;
 }
+
+/* Botão "Presentear": moldura oval desenhada à mão (deitada), sem o cartucho bordô */
+.tema-bordo .presente-card__botao {
+  border: 0 !important;
+  border-image: none !important;
+  background: url("../assets/ornamentos/moldura-oval-botao.webp") no-repeat center / 100% 100%;
+  color: var(--marsala);
+  filter: none;
+  width: auto;
+  min-width: 11.5rem;
+  padding: 1.4rem 2.3rem;
+  font-size: .86rem;
+  letter-spacing: .12em;
+}
+.tema-bordo .presente-card__botao:hover { color: var(--bordo); background-color: transparent; filter: none; transform: scale(1.04); }
