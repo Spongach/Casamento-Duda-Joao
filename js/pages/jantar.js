@@ -1,10 +1,11 @@
 import { CONTENT } from "../../content.js";
-import { $, iniciaPagina, cabecalho, linkOk } from "../site.js";
+import { $, el, iniciaPagina, cabecalho, linkOk } from "../site.js";
 import { montaListaPresentes } from "../lista-presentes.js";
 
 if (iniciaPagina("jantar")) {
   const J = CONTENT.jantar;
   cabecalho(J.titulo);
+  if (J.subtitulo) $("titulo").append(el("span", { className: "titulo-pagina__linha2", textContent: J.subtitulo }));
   if (J.data && !J.data.startsWith("[")) { $("jantarData").textContent = J.data; $("jantarData").hidden = false; }
   $("jantarHorario").textContent = J.horario;
   $("jantarTextoHorario").textContent = J.textoHorario;
