@@ -7,6 +7,7 @@ import { iniciaGaleria, carregaGaleria } from "./galeria-admin.js";
 import { iniciaAvisos, carregaAvisos } from "./avisos-admin.js";
 import { iniciaAcesso, iniciaTrocaSenha, geraSenha } from "./auth.js";
 import { iniciaQrCode } from "./qrcode-admin.js";
+import { iniciaSobre, carregaSobre } from "./sobre-admin.js";
 import { abreImagem, reduz } from "./reduz-foto.js";
 
 const botao = (texto, onClick, classe = "") =>
@@ -23,7 +24,7 @@ iniciaAcesso({
     $("linkPadrinhos").textContent = new URL("../padrinhos/", location.href).href;
     await Promise.all([
       carregaPadrinhos(), carregaOrientacoes(), carregaIdeias(), carregaPresentes(),
-      carregaRsvp(), carregaRecados(), carregaAchados(), carregaFinanceiro(), carregaConvidados(), carregaGaleria(), carregaAvisos(),
+      carregaRsvp(), carregaRecados(), carregaAchados(), carregaFinanceiro(), carregaConvidados(), carregaGaleria(), carregaAvisos(), carregaSobre(),
     ]);
   },
 });
@@ -33,6 +34,7 @@ iniciaConvidados();
 iniciaGaleria();
 iniciaQrCode();
 iniciaAvisos();
+iniciaSobre();
 
 // ---------- Abas ----------
 document.querySelectorAll(".abas button").forEach((b) =>
@@ -420,6 +422,7 @@ function editaPresente(p) {
   presenteEditando = p.id;
   $("presNome").value = p.nome;
   $("presSubtitulo").value = p.subtitulo || "";
+  $("presLista").value = p.lista || "casamento";
   $("presPreco").value = p.preco ?? "";
   $("presPrecoMax").value = p.preco_max ?? "";
   $("presCor").value = p.cor || "";
@@ -462,6 +465,7 @@ async function carregaPresentes() {
           el("strong", { textContent: p.nome }),
           " ",
           el("span", { className: `badge ${p.publicado ? "ativo" : "inativo"}`, textContent: p.publicado ? "Na lista" : "Oculto" }),
+          p.lista === "jantar" ? el("span", { className: "badge inativo", textContent: "Jantar" }) : null,
           detalhes ? el("p", { textContent: detalhes }) : null,
           p.nao_gostamos ? el("small", { textContent: `Dica: ${p.nao_gostamos}` }) : null
         ),
@@ -506,6 +510,7 @@ $("formPresente").addEventListener("submit", async (ev) => {
   const campos = {
     nome: $("presNome").value.trim(),
     subtitulo: $("presSubtitulo").value.trim() || null,
+    lista: $("presLista").value,
     preco,
     preco_max: precoMax,
     cor: $("presCor").value.trim() || null,

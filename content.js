@@ -49,12 +49,41 @@ export const CONTENT = {
     { icone: "camera", titulo: "Galeria de fotos", texto: "Nossos momentos até aqui", url: "galeria.html", fases: ["antes", "depois"] },
     // Chá de panela e jantar de noivado: ainda sem página (url ""), o card aparece mas não é clicável
     { icone: "cha-de-panela", titulo: "Chá de panela", texto: "Em breve", url: "", fases: ["antes"] },
-    { icone: "jantar", titulo: "Jantar de noivado", texto: "Em breve", url: "", fases: ["antes"] },
+    { icone: "jantar", titulo: "Jantar de noivado", texto: "Às 19h no Residencial San Marco", url: "jantar.html", fases: ["antes"] },
     { icone: "cidade", titulo: "Guia da cidade", texto: "Onde se hospedar, comer e passear", url: "guia.html", fases: ["antes"] },
     { icone: "carta", titulo: "Mural de recados", texto: "Deixe uma mensagem pra gente", url: "mural.html", fases: ["antes", "depois"] },
     { icone: "fotos", titulo: "Fotos", texto: "Reviva a festa", url: "fotos.html", fases: ["depois"] },
     { icone: "lupa", titulo: "Achados e perdidos", texto: "Esqueceu algo?", url: "achados.html", fases: ["depois"] },
   ],
+
+  // Página do Jantar de noivado (jantar.html). Os presentes do jantar são cadastrados no
+  // painel, aba Presentes, escolhendo a lista "Jantar de noivado".
+  jantar: {
+    titulo: "Jantar de noivado: é patodavida <3",
+    data: "", // [FALTA] ex: "Sábado, 20 de fevereiro de 2027" ("" = não mostra)
+    horario: "19h",
+    textoHorario:
+      "Solicitamos a gentileza de seguir o horário: neste jantar, os convites oficiais para o nosso amado time de casamento serão entregues, então não falte nem se atrase.",
+    local: {
+      nome: "Residencial San Marco",
+      endereco: "R. 3 - Anápolis City, Anápolis - GO, 75094-230",
+      foto: "assets/jantar-local.jpg",
+      mapsUrl: "https://www.google.com/maps/search/?api=1&query=Residencial%20San%20Marco%2C%20R.%203%20-%20An%C3%A1polis%20City%2C%20An%C3%A1polis%20-%20GO%2C%2075094-230",
+      wazeUrl: "https://waze.com/ul?q=R.%203%20-%20An%C3%A1polis%20City%2C%20An%C3%A1polis%20-%20GO%2C%2075094-230&navigate=yes",
+    },
+    traje: {
+      titulo: "Dress code",
+      tipo: "All Black",
+      texto:
+        "Pedimos, encarecidamente, que não se vista de branco em nenhuma peça de roupa, nem a sua criança, e que compareça de preto.",
+    },
+    presentes: {
+      titulo: "Presentes",
+      texto:
+        "A nossa maior alegria é celebrar esse novo capítulo ao lado de vocês. Como os presentes para a casa ficarão para o chá de panela, neste jantar, para quem desejar nos mimar, a nossa dica são presentes que rendam boas memórias quando vocês forem nos visitar: um jogo, um vinho ou uma planta para o nosso futuro lar.",
+      vazio: "Em breve, as sugestões vão aparecer aqui.",
+    },
+  },
 
   traje: {
     titulo: "Traje",
@@ -65,8 +94,14 @@ export const CONTENT = {
     pinterestUrl: "", // [OPCIONAL] link de pasta do Pinterest com inspirações
   },
 
+  // Página "Sobre o casal" (historia.html). Os textos e fotos de cada um e o link da
+  // playlist são editados no painel, aba "Sobre o casal".
   historia: {
-    titulo: "Nossa história",
+    titulo: "Sobre o casal",
+    tituloHistoria: "Nossa história",
+    tituloPlaylist: "Nossa playlist",
+    textoPlaylist: "As músicas que contam um pouquinho da nossa história.",
+    botaoPlaylist: "Ouvir no Spotify",
     texto: "Nossos caminhos foram desenhados carinhosamente pelas mãos de Deus até aqui",
     // Adicione/remova marcos à vontade. foto: "assets/historia-1.jpg" (opcional). \n = quebra de linha
     linhaDoTempo: [

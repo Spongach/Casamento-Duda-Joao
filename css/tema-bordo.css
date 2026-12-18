@@ -353,3 +353,22 @@ body.tema-bordo {
 /* Galeria: card "Baixar as fotos" (link do Drive) no fim de cada seção */
 .caixinha--drive { display: block; max-width: 340px; margin: 1.25rem auto 0; text-align: center; text-decoration: none; }
 .caixinha--drive .icone-rede { width: 46px; height: 46px; color: var(--marsala); stroke-width: 1.4; }
+
+/* Sobre o casal: um cartão pra cada um, lado a lado */
+.sobre-cada-um { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin: 1.5rem 0 2.5rem; }
+.sobre-cada-um .pessoa img { width: 160px; height: 160px; border-radius: 50%; object-fit: cover; margin: .5rem auto .75rem; display: block; }
+.sobre__texto { white-space: pre-line; }
+
+/* Presentes (lista e jantar): nomes na Awesome Lathusca, mais fácil de ler */
+.presente-card h3, .presente-card__sub, #presentear h2, #presentear h3, .modal__sub {
+  font-family: var(--fonte-titulo) !important;
+}
+.tema-bordo .presente-card h3 { font-size: 1.25rem; line-height: 1.25; }
+.tema-bordo .presente-card__sub, .modal__sub { font-size: 1.1rem; line-height: 1.25; }
+#presentear h3 { font-size: 1.15rem; color: var(--bordo); }
+
+/* Jantar de noivado */
+.jantar__data { font-family: var(--fonte-subtitulo); font-size: clamp(1.5rem, 4vw, 2rem); color: var(--marsala); margin-bottom: 0; }
+.jantar__local { text-align: center; }
+.jantar__local h3 { margin-top: .5rem; }
+.jantar__local img { width: 100%; max-height: 420px; object-fit: cover; border-radius: var(--raio); border: 1px solid var(--cor-borda); padding: 5px; background: var(--cor-card); }

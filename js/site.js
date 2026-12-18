@@ -91,13 +91,14 @@ export function linkRede(tipo, url, texto) {
 const AMBAS = ["antes", "depois"];
 const MENU = [
   { id: "casamento", rotulo: "Casamento", href: "index.html", fases: AMBAS },
-  { id: "historia", rotulo: "Nossa história", href: "historia.html", fases: AMBAS },
+  { id: "historia", rotulo: "Sobre o casal", href: "historia.html", fases: AMBAS },
   {
     id: "homenagens", rotulo: "Time do casamento", href: "homenagens.html", fases: AMBAS,
     sub: CONTENT.homenagens.grupos.map((g) => ({ rotulo: g.titulo, href: `homenagens.html#${g.id}` })),
   },
   // Galeria sem submenu: as seções agora vêm do banco (painel > Galeria)
   { id: "galeria", rotulo: "Galeria", href: "galeria.html", fases: AMBAS },
+  { id: "jantar", rotulo: "Jantar de noivado", href: "jantar.html", fases: ["antes"] },
   { id: "guia", rotulo: "Guia da cidade", href: "guia.html", fases: ["antes"] },
   { id: "presentes", rotulo: "Presentes", href: "presentes.html", fases: ["antes"] },
   { id: "mural", rotulo: "Mural de recados", href: "mural.html", fases: AMBAS },
