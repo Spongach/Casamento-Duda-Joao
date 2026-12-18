@@ -302,9 +302,10 @@ export const CONTENT = {
 
   presentes: {
     titulo: "Lista de presentes",
-    textoIntro: "[TEXTO EXPLICANDO POR QUE ESCOLHEMOS ESSES PRESENTES]",
+    textoIntro:
+      "Desde já agradecemos pela intenção de nos presentear. Nesse momento de mudança, não faltam opções para quem deseja participar da construção da nossa família. A lista abaixo são sugestões baseadas em itens que precisaremos em nossa casa.",
     textoPresencial:
-      "[TEXTO: compra presencial também é muito bem-vinda — o link é só um facilitador pra quem preferir comprar online]",
+      "Junto às sugestões de presentes, você encontrará alguns links: a compra presencial é muito bem-vinda! O link é apenas um facilitador para quem preferir comprar on-line.",
     vazio: "Em breve, a nossa lista vai aparecer aqui.",
     botaoPresentear: "Presentear",
     semOpcoes: "Em breve a gente coloca aqui as opções de compra.",
@@ -346,7 +347,7 @@ export const CONTENT = {
 
   mural: {
     titulo: "Mural de recados",
-    texto: "[TEXTO: deixe uma mensagem de carinho pra gente]",
+    texto: "Enquanto os eventos não chegam, fique à vontade para nos escrever por aqui!",
     msgEnviado: "Recado enviado! Ele aparece no mural depois que a gente aprovar.",
     vazio: "", // texto quando ainda não há recados aprovados (vazio = não mostra nada)
   },

@@ -175,18 +175,18 @@ body.tema-bordo {
   box-sizing: content-box;
 }
 
-/* Divisor dos títulos: arabesco ilustrado em vez do símbolo */
+/* Abaixo dos títulos: casal segurando o coração (desenho dos noivos) */
 .tema-bordo .titulo-pagina::after,
 .tema-bordo .grupo > h2::after,
 .tema-bordo .local h2::after,
 .tema-bordo #traje h2::after {
   content: "";
-  width: 260px;
+  width: 58px;
   max-width: 75%;
-  height: 0;
-  padding-top: min(38px, 11%);
-  margin: .45rem auto 0;
-  background: url("../assets/ornamentos/divisor.webp") no-repeat center / contain;
+  height: 80px;
+  padding-top: 0;
+  margin: .5rem auto 0;
+  background: url("../assets/ornamentos/coracao-casal.webp") no-repeat center / contain;
 }
 
 /* Caixinhas no estilo cartilha */
@@ -256,7 +256,6 @@ body.tema-bordo {
 /* Cartões internos ganham a moldura das cartilhas */
 .tema-bordo .pessoa,
 .tema-bordo .recado,
-.tema-bordo .presente-card,
 .tema-bordo .presente {
   background: var(--tb-creme) border-box;
   border: 26px solid transparent;
@@ -264,7 +263,22 @@ body.tema-bordo {
   box-shadow: 0 6px 18px rgba(60, 10, 20, .18);
 }
 .tema-bordo .pessoa, .tema-bordo .recado { padding: .4rem .5rem; }
-.tema-bordo .presente-card { padding: .3rem .2rem .4rem; }
+/* Presentes: moldura oval desenhada à mão em volta de cada presente */
+.tema-bordo .presente-card {
+  background: url("../assets/ornamentos/moldura-oval.webp") no-repeat center / 100% 100%;
+  border: 0;
+  box-shadow: none;
+  padding: 26% 23% 22%;
+  gap: .35rem;
+  min-height: 440px;
+  justify-content: center;
+}
+.tema-bordo .grid-presentes { grid-template-columns: repeat(auto-fill, minmax(240px, 290px)); justify-content: center; }
+.tema-bordo .presente-card__foto { border-radius: 50%; width: 88%; flex: none; }
+.tema-bordo .presente-card h3 { font-size: 1.35rem; min-height: 0; }
+.tema-bordo .presente-card__sub { font-size: 1.15rem; }
+.tema-bordo .presente-card__preco { font-size: 1rem; }
+.tema-bordo .presente-card__botao { margin-top: .3rem; width: auto; }
 @media (max-width: 600px) {
   .tema-bordo main.secao { margin: 1.25rem .75rem 1rem; padding-inline: .1rem; }
 }
