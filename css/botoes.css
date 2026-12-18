@@ -96,17 +96,28 @@
   padding-inline: .6rem;
 }
 
-/* Botão "Presentear": moldura oval desenhada à mão (deitada), sem o cartucho bordô */
-.tema-bordo .presente-card__botao {
+/* Botão "Presentear": moldura oval desenhada à mão, no verde oliva da paleta
+   (#6E6B38). O fundo (a moldura) é repetido com !important no hover/clique/foco
+   porque as regras gerais de botão trocam o "background" e a moldura sumia. */
+.tema-bordo .presente-card__botao,
+.tema-bordo .presente-card__botao:hover,
+.tema-bordo .presente-card__botao:focus,
+.tema-bordo .presente-card__botao:focus-visible,
+.tema-bordo .presente-card__botao:active {
   border: 0 !important;
   border-image: none !important;
-  background: url("../assets/ornamentos/moldura-oval-botao.webp") no-repeat center / 100% 100%;
-  color: var(--marsala);
+  background: url("../assets/ornamentos/moldura-oval-verde.webp") no-repeat center / 100% 100% !important;
+  box-shadow: none !important;
+  color: #6e6b38; /* verde oliva da paleta do casamento */
   filter: none;
+}
+.tema-bordo .presente-card__botao {
   width: auto;
   min-width: 11.5rem;
   padding: 1.4rem 2.3rem;
   font-size: .86rem;
   letter-spacing: .12em;
 }
-.tema-bordo .presente-card__botao:hover { color: var(--bordo); background-color: transparent; filter: none; transform: scale(1.04); }
+.tema-bordo .presente-card__botao:hover,
+.tema-bordo .presente-card__botao:focus-visible { color: #55522a; transform: scale(1.04); outline: 0; }
+.tema-bordo .presente-card__botao:active { color: #55522a; transform: scale(.98); }

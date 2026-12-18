@@ -28,10 +28,9 @@
       <span class="login__voluta login__voluta--ie" aria-hidden="true"></span>
       <span class="login__voluta login__voluta--id" aria-hidden="true"></span>
 
-      <img class="login__arabesco" src="../assets/ornamentos/arabesco.svg" alt="">
+      <img class="login__arabesco" src="../assets/ornamentos/mj-verde.webp" alt="">
       <h1>Área dos noivos</h1>
       <p class="login__sub">Maria &amp; João • 10.10.2027</p>
-      <img class="login__arabesco login__arabesco--baixo" src="../assets/ornamentos/arabesco.svg" alt="">
 
       <form id="formLogin">
         <input type="email" id="loginEmail" placeholder="E-mail" required autocomplete="username">
@@ -154,7 +153,7 @@
       <section id="aba-padrinhos" class="aba" hidden>
         <h2>Padrinhos e madrinhas</h2>
         <p class="dica">Cada pessoa tem login próprio. Crie o acesso aqui e envie o link, o e-mail e a senha pra ela. Link da área: <b id="linkPadrinhos"></b></p>
-        <p class="dica">Na área deles, cada padrinho preenche o próprio perfil (foto, recadinho, Instagram e outras redes), que aparece na página Time do casamento. Vocês também podem colocar a foto de cada um aqui: clique em “Enviar foto” e escolha a imagem do computador ou do celular. Se quiserem tirar alguém do site, usem “Esconder do site”.</p>
+        <p class="dica">Depois de criar o acesso, o formulário do perfil abre aqui embaixo: coloquem a foto (do computador ou do celular), o nome, quem a pessoa é pra vocês, um recadinho e as redes sociais. É isso que aparece na página Time do casamento. Só vocês mexem no perfil: os padrinhos apenas veem como ficou. Pra mudar depois, cliquem em “Editar perfil” na lista.</p>
         <form id="formPadrinho" class="form">
           <input id="padNome" placeholder="Nome (ex: Carlos Silva)" required maxlength="80" autocomplete="off">
           <input id="padEmail" type="email" placeholder="E-mail da pessoa" required autocomplete="off">
@@ -170,6 +169,35 @@
           <pre id="credenciaisTexto"></pre>
           <button type="button" id="btnCopiar" class="sec">Copiar</button>
         </div>
+        <section id="perfilPadrinhoBox" class="perfil-site" hidden>
+          <h3 id="ppTitulo">Perfil no site</h3>
+          <form id="formPerfilPadrinho" class="form">
+            <div class="perfil-foto">
+              <img id="ppFotoPrevia" alt="" hidden>
+              <label class="perfil-foto__escolher">
+                <span id="ppFotoRotulo">Enviar foto do computador ou celular</span>
+                <input type="file" id="ppFoto" accept="image/*">
+              </label>
+              <button type="button" id="ppFotoRemover" class="sec" hidden>Remover foto</button>
+            </div>
+            <input id="ppNome" placeholder="Nome como vai aparecer no site" required maxlength="80">
+            <input id="ppRelacao" placeholder="Quem a pessoa é pra vocês (ex: Madrinha da noiva, amiga de infância)" maxlength="80">
+            <textarea id="ppTexto" placeholder="Um recadinho ou umas palavras sobre a pessoa (opcional)" rows="3" maxlength="600"></textarea>
+            <fieldset class="repetidor">
+              <legend>Redes sociais</legend>
+              <p class="dica dica--campo">Pode colar o link do perfil ou escrever só o @.</p>
+              <input id="ppInstagram" placeholder="Instagram (ex: @usuario)" maxlength="200" autocapitalize="off" autocomplete="off">
+              <input id="ppTiktok" placeholder="TikTok (ex: @usuario)" maxlength="200" autocapitalize="off" autocomplete="off">
+              <input id="ppFacebook" placeholder="Facebook (link ou nome de usuário)" maxlength="200" autocapitalize="off" autocomplete="off">
+              <input id="ppOutro" type="url" placeholder="Outro link (site, LinkedIn...), começando com https://" maxlength="300">
+            </fieldset>
+            <label class="check"><input type="checkbox" id="ppVisivel" checked> Mostrar este perfil no site</label>
+            <button type="submit" id="ppSalvar">Salvar perfil</button>
+            <button type="button" id="ppCancelar" class="sec">Fechar sem salvar</button>
+            <p id="ppMsg" role="alert"></p>
+          </form>
+        </section>
+        <p id="padAviso" class="sucesso" role="status"></p>
         <h3>Acessos criados</h3>
         <ul id="listaPadrinhos" class="lista"></ul>
       </section>

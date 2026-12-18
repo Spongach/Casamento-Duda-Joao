@@ -4,7 +4,7 @@ import { $, el, fase, iniciaPagina, linkOk, linkExterno } from "../site.js";
 const ICONES = {
   local: "local.webp", convite: "convite.webp", presente: "presente.webp", traje: "traje.webp",
   camera: "camera.webp", cidade: "cidade.webp", carta: "carta.webp",
-  "cha-de-panela": "cha-de-panela.webp", jantar: "jantar.webp",
+  "cha-de-panela": "cha-de-panela.webp", jantar: "jantar.webp", historia: "historia.webp",
 };
 
 if (iniciaPagina("casamento")) {

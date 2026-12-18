@@ -54,8 +54,7 @@
 .login__voluta--id { bottom: 4px; right: 4px; transform: scale(-1, -1); }
 
 /* Título */
-.login__arabesco { width: min(170px, 60%); height: auto; margin: 0 auto; opacity: .9; }
-.login__arabesco--baixo { transform: scaleY(-1); }
+.login__arabesco { display: block; width: min(250px, 80%); height: auto; margin: 0 auto .4rem; }
 .login h1 {
   font-family: var(--fonte-titulo);
   font-weight: 400;
