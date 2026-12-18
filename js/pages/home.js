@@ -1,7 +1,11 @@
 import { CONTENT } from "../../content.js";
 import { $, el, fase, iniciaPagina, linkOk, linkExterno } from "../site.js";
-// Ícones ilustrados em assets/icones/<nome>.webp (o nome vem do campo "icone" em content.js)
-const ICONES = ["local", "convite", "presente", "traje", "camera", "cidade", "carta"];
+// Ícones ilustrados em assets/icones/ (o nome vem do campo "icone" em content.js)
+const ICONES = {
+  local: "local.webp", convite: "convite.webp", presente: "presente.webp", traje: "traje.webp",
+  camera: "camera.webp", cidade: "cidade.webp", carta: "carta.webp",
+  "cha-de-panela": "cha-de-panela.webp", jantar: "jantar.webp",
+};
 
 if (iniciaPagina("casamento")) {
   const botaoLink = (id, url) => {
@@ -34,11 +38,14 @@ if (iniciaPagina("casamento")) {
     $("agendaIcs").href = A.icsUrl;
     $("agenda").hidden = false;
   }
-  // 1ª linha (nomes) em destaque com a fonte dos subtítulos; o resto respeita as quebras de linha
-  const [nomes, ...resto] = CONTENT.textoBoasVindas.split("\n");
+  // Nomes (antes da linha em branco), um por linha, em destaque com a fonte dos subtítulos.
+  // Depois da linha em branco vem o texto corrido do convite.
+  const [nomes, ...resto] = CONTENT.textoBoasVindas.split(/\n\s*\n/);
   $("boasVindas").replaceChildren(
-    el("span", { className: "boas-vindas__nomes", textContent: nomes }),
-    resto.length ? el("span", { className: "boas-vindas__texto", textContent: resto.join("\n") }) : null
+    el("span", { className: "boas-vindas__nomes" },
+      ...nomes.split("\n").map((linha) => el("span", { className: linha.trim() === "&" ? "boas-vindas__e" : "", textContent: linha.trim() }))
+    ),
+    resto.length ? el("span", { className: "boas-vindas__texto", textContent: resto.join("\n\n") }) : null
   );
 
   // Contador (antes) ou agradecimento (depois)
@@ -83,7 +90,7 @@ if (iniciaPagina("casamento")) {
       .map((c) => (rsvpEncerrado && c.url === "rsvp.html" ? { ...c, texto: CONTENT.rsvp.caixinhaEncerrado } : c))
       .map((c) => {
         const conteudo = [
-          ICONES.includes(c.icone) ? el("div", { className: "icone" }, el("img", { src: `assets/icones/${c.icone}.webp`, alt: "", loading: "lazy" })) : null,
+          ICONES[c.icone] ? el("div", { className: "icone" }, el("img", { src: `assets/icones/${ICONES[c.icone]}`, alt: "", loading: "lazy" })) : null,
           el("h3", { textContent: c.titulo }),
           el("p", { textContent: c.texto }),
         ];

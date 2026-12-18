@@ -53,6 +53,7 @@
         <button data-aba="padrinhos">Padrinhos</button>
         <button data-aba="presentes">Presentes</button>
         <button data-aba="galeria">Galeria</button>
+        <button data-aba="sobre">Sobre o casal</button>
         <button data-aba="recados">Recados</button>
         <button data-aba="achados">Achados</button>
         <button data-aba="orientacoes">Orientações</button>
@@ -176,12 +177,22 @@
       <!-- Orientações para os padrinhos -->
       <section id="aba-orientacoes" class="aba" hidden>
         <h2>Orientações para os padrinhos</h2>
-        <p class="dica">Tudo entra como <b>rascunho</b>. Os padrinhos só veem depois de clicar em “Publicar”.</p>
+        <p class="dica">Tudo entra como <b>rascunho</b>. Os padrinhos só veem depois de clicar em “Publicar”. Dá pra colocar fotos em cada orientação (só os padrinhos logados conseguem ver).</p>
         <form id="formOrientacao" class="form">
           <input id="oriTitulo" placeholder="Título (ex: Como se vestir no dia)" required maxlength="120">
           <textarea id="oriTexto" placeholder="Texto" rows="6" maxlength="5000"></textarea>
           <input id="oriOrdem" type="number" placeholder="Ordem (menor aparece primeiro)" step="1">
+          <fieldset class="repetidor">
+            <legend>Fotos (opcional)</legend>
+            <p class="dica dica--campo">Instruções, referências de roupa, fotos dos padrinhos... Pode escolher várias de uma vez. Elas sobem quando vocês clicarem em Salvar.</p>
+            <ul id="oriFotos" class="ori-fotos"></ul>
+            <label class="perfil-foto__escolher">
+              <span>Escolher fotos</span>
+              <input type="file" id="oriArquivos" accept="image/*" multiple>
+            </label>
+          </fieldset>
           <button type="submit" id="oriSalvar">Salvar rascunho</button>
+          <p id="oriMsg" role="alert"></p>
           <button type="button" id="oriCancelar" class="sec" hidden>Cancelar edição</button>
         </form>
         <h3>Rascunhos</h3>
@@ -207,6 +218,13 @@
         <p class="dica">Ao cadastrar, o presente já entra na lista dos convidados (dá pra ocultar depois). Aqui embaixo aparecem <b>todos</b> os cadastrados, visíveis ou não.</p>
         <form id="formPresente" class="form">
           <input id="presNome" placeholder="Nome do presente (ex: Adega 28 Garrafas Termo)" required maxlength="120">
+          <label class="campo-rotulo">Em qual lista ele aparece?
+            <select id="presLista">
+              <option value="casamento">Lista de presentes do casamento</option>
+              <option value="jantar">Jantar de noivado</option>
+            </select>
+          </label>
+          <input id="presSubtitulo" placeholder="Subtítulo (opcional, aparece embaixo do nome. Ex: pra brindar com a gente)" maxlength="120">
           <div class="linha-campo">
             <input id="presPreco" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Preço: de R$" aria-label="Preço mínimo (R$)">
             <input id="presPrecoMax" type="number" min="0" step="0.01" inputmode="decimal" placeholder="até R$ (opcional)" aria-label="Preço máximo (R$), opcional">
@@ -218,7 +236,7 @@
           <textarea id="presMotivo" placeholder="Por que queremos esse presente? (opcional)" rows="2"></textarea>
           <textarea id="presNaoGostamos" placeholder="Dica delicada sobre este presente (opcional). Ex: preferimos o modelo liso, sem estampa" rows="2" maxlength="400"></textarea>
           <fieldset class="repetidor">
-            <legend>Links de sites (afiliados)</legend>
+            <legend>Links de sites</legend>
             <div id="presLinks"></div>
             <button type="button" id="btnAddLink" class="sec">+ Adicionar link</button>
           </fieldset>
@@ -234,6 +252,39 @@
         </form>
         <h3>Todos os presentes cadastrados <span id="presContagem"></span></h3>
         <ul id="listaPresentes" class="lista"></ul>
+      </section>
+
+      <!-- Sobre o casal (página "Sobre o casal") -->
+      <section id="aba-sobre" class="aba" hidden>
+        <h2>Sobre o casal</h2>
+        <p class="dica">O que vocês escreverem aqui aparece no topo da página <b>Sobre o casal</b>, um cartão pra cada um. Tudo é opcional: o que ficar vazio não aparece.</p>
+        <form id="formSobre" class="form">
+          <fieldset class="repetidor">
+            <legend>Noivo</legend>
+            <div class="perfil-foto">
+              <img id="sobreNoivoPrevia" alt="" hidden>
+              <label class="perfil-foto__escolher"><span>Escolher foto</span><input type="file" id="sobreNoivoFoto" accept="image/*"></label>
+            </div>
+            <input id="sobreNoivoNome" placeholder="Nome (ex: João Vitor)" maxlength="80">
+            <textarea id="sobreNoivoTexto" rows="5" maxlength="2000" placeholder="Um pouco sobre ele"></textarea>
+          </fieldset>
+          <fieldset class="repetidor">
+            <legend>Noiva</legend>
+            <div class="perfil-foto">
+              <img id="sobreNoivaPrevia" alt="" hidden>
+              <label class="perfil-foto__escolher"><span>Escolher foto</span><input type="file" id="sobreNoivaFoto" accept="image/*"></label>
+            </div>
+            <input id="sobreNoivaNome" placeholder="Nome (ex: Maria Eduarda)" maxlength="80">
+            <textarea id="sobreNoivaTexto" rows="5" maxlength="2000" placeholder="Um pouco sobre ela"></textarea>
+          </fieldset>
+          <fieldset class="repetidor">
+            <legend>Nossa playlist</legend>
+            <p class="dica dica--campo">Cole o link da playlist do Spotify (no app: Compartilhar > Copiar link). Vira um botão na página.</p>
+            <input id="sobrePlaylist" type="url" placeholder="https://open.spotify.com/playlist/..." maxlength="500">
+          </fieldset>
+          <button type="submit" id="sobreSalvar">Salvar</button>
+          <p id="sobreMsg" role="alert"></p>
+        </form>
       </section>
 
       <!-- Galeria de fotos -->
@@ -269,6 +320,7 @@
               <input id="secOrdem" type="number" step="1" placeholder="Ordem">
             </div>
             <textarea id="secTexto" rows="2" placeholder="Texto curto sobre o evento (opcional)" maxlength="600"></textarea>
+            <input id="secDrive" type="url" placeholder="Link da pasta do Google Drive com as fotos pra baixar (opcional)" maxlength="500">
             <button type="submit" id="secSalvar">Criar seção</button>
             <button type="button" id="secCancelar" class="sec" hidden>Cancelar edição</button>
             <p id="secMsg" role="alert"></p>

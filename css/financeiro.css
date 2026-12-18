@@ -1,7 +1,7 @@
 /* Dashboard financeiro. Cores de status validadas p/ daltonismo; sempre com ícone + texto. */
 .admin {
   --fin-pago: #3f7d4a; --fin-aberto: #c58b2a; --fin-atrasado: #b3304f;
-  --fin-superficie: #fbf6ea;
+  --fin-superficie: #efebe5;
 }
 .fin-filtros { display: flex; flex-wrap: wrap; gap: .75rem; align-items: end; margin: 1rem 0 .5rem; }
 .fin-filtros label { display: grid; gap: .25rem; font-size: .9rem; }

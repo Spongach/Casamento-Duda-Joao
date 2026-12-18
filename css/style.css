@@ -18,13 +18,13 @@
   --marsala: #6a0b26;
   --espresso: #2d1810;
 
-  --cor-fundo: #f3ead6;      /* pergaminho */
+  --cor-fundo: #efebe5;      /* bege do Canva */
   --cor-texto: #2d1810;
   --cor-destaque: #6a0b26;   /* marsala */
   --cor-secundaria: #444211; /* verde musgo/oliva */
   --cor-suave: #e9dcc0;
   --cor-borda: #c9b88f;
-  --cor-card: #fbf6ea;
+  --cor-card: #efebe5;
   --raio: 6px;
   --sombra: 0 2px 12px rgba(45,24,16,.10);
   /* Fontes escolhidas pelos noivos: títulos Awesome Lathusca, subtítulos Amoresa, texto Montserrat.
@@ -103,7 +103,7 @@ a.caixinha:hover { transform: translateY(-3px); }
 .caixinha small { color: var(--cor-destaque); }
 
 /* ---------- Presentes / Achados ---------- */
-.grid-presentes { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
+.grid-presentes { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
 .presente { background: var(--cor-card); border-radius: var(--raio); overflow: hidden; box-shadow: var(--sombra); text-decoration: none; color: inherit; display: flex; flex-direction: column; }
 .presente img { width: 100%; aspect-ratio: 1; object-fit: cover; background: #e8e0d4; }
 .presente > div { padding: 1rem; }
@@ -198,11 +198,7 @@ footer { text-align: center; padding: 2rem 1rem; opacity: .7; }
    ============================================================ */
 body {
   font-size: 1.15rem;
-  background:
-    radial-gradient(ellipse at top, rgba(255,255,255,.35), transparent 60%),
-    radial-gradient(ellipse at bottom, rgba(106,11,38,.06), transparent 70%),
-    var(--cor-fundo);
-  background-attachment: fixed;
+  background: var(--cor-fundo);
 }
 h1, h2 { color: var(--bordo); letter-spacing: .04em; }
 h1 { font-size: clamp(1.9rem, 6vw, 3.4rem); line-height: 1.2; }
@@ -228,7 +224,7 @@ a { color: var(--marsala); }
 
 /* Capa */
 .hero { padding-top: 2rem; }
-.hero__logo { width: min(300px, 70vw); height: auto; margin: 0 auto 1rem; mix-blend-mode: multiply; }
+.hero__logo { width: min(230px, 56vw); height: auto; margin: 0 auto 1rem; mix-blend-mode: multiply; }
 .hero__frase { color: var(--verde-oliva); font-size: 1.2rem; }
 .contador div { border: 1px solid var(--cor-borda); outline: 1px solid var(--cor-borda); outline-offset: 3px; background: var(--cor-card); font-family: var(--fonte-menu); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; }
 .contador strong { font-family: var(--fonte-titulo); color: var(--marsala); font-size: 1.9rem; letter-spacing: 0; }
@@ -244,7 +240,13 @@ a { color: var(--marsala); }
 .caixinha small, .presente small, .marco__data { color: var(--marsala); font-family: var(--fonte-menu); letter-spacing: .06em; }
 .destaque { background: var(--cor-suave); border: 1px dashed var(--cor-borda); }
 .timeline { border-left: 2px solid var(--verde-oliva); }
-.marco::before { background: var(--marsala); box-shadow: 0 0 0 3px var(--cor-fundo); }
+/* Alianças desenhadas no lugar da bolinha da linha do tempo */
+.marco::before {
+  left: -2.65rem; top: -.15rem; width: 34px; height: 28px; border-radius: 0;
+  background: url("../assets/ornamentos/aliancas.webp") no-repeat center / contain;
+  box-shadow: none;
+}
+.marco p { white-space: pre-line; }
 
 /* Botões e formulários */
 .botao, button { font-family: var(--fonte-menu); letter-spacing: .08em; text-transform: uppercase; font-size: .85rem; border-radius: 3px; background: var(--marsala); color: #f3ead6; }

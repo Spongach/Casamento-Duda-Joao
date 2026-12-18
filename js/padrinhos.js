@@ -27,7 +27,7 @@ iniciaAcesso({
 async function carregaOrientacoes() {
   const { data, error } = await supabase
     .from("orientacoes")
-    .select("id, titulo, texto")
+    .select("id, titulo, texto, fotos")
     .eq("publicado", true)
     .order("ordem")
     .order("created_at");
@@ -37,13 +37,26 @@ async function carregaOrientacoes() {
     return;
   }
   $("orientacoesStatus").textContent = data.length ? "" : "Em breve os noivos vão colocar as orientações aqui.";
+  // Fotos ficam num bucket privado: o link é temporário (1 hora) e só funciona logado
+  const caminhos = data.flatMap((o) => o.fotos ?? []);
+  const links = new Map();
+  if (caminhos.length) {
+    const { data: assinados } = await supabase.storage.from("orientacoes").createSignedUrls(caminhos, 3600);
+    for (const a of assinados ?? []) if (a.signedUrl) links.set(a.path, a.signedUrl);
+  }
   $("listaOrientacoes").replaceChildren(
-    ...data.map((o) =>
-      el("li", {},
+    ...data.map((o) => {
+      const fotos = (o.fotos ?? []).filter((c) => links.has(c));
+      return el("li", {},
         el("h4", { textContent: o.titulo }),
-        o.texto ? el("p", { textContent: o.texto }) : null
-      )
-    )
+        o.texto ? el("p", { textContent: o.texto }) : null,
+        fotos.length
+          ? el("div", { className: "ori-galeria" },
+              ...fotos.map((c) => el("a", { href: links.get(c), target: "_blank", rel: "noopener", title: "Abrir a foto inteira" },
+                el("img", { src: links.get(c), alt: `Foto: ${o.titulo}`, loading: "lazy" }))))
+          : null
+      );
+    })
   );
 }
 

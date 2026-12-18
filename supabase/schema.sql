@@ -61,6 +61,10 @@ create policy "admins editam orientacoes" on orientacoes
 drop policy if exists "admins excluem orientacoes" on orientacoes;
 create policy "admins excluem orientacoes" on orientacoes
   for delete using (is_admin());
+-- Fotos das orientações (instruções, referências, fotos dos próprios padrinhos...).
+-- Guarda o caminho de cada arquivo no bucket privado "orientacoes" (até 20 por orientação).
+alter table orientacoes
+  add column if not exists fotos text[] not null default '{}' check (cardinality(fotos) <= 20);
 
 -- ============ PERFIL DOS PADRINHOS NO SITE (cada padrinho edita o seu) ============
 -- Aparece na página "Time do casamento" (homenagens.html), grupo Padrinhos.
@@ -153,7 +157,11 @@ alter table presentes
   add column if not exists nao_gostamos text check (nao_gostamos is null or char_length(nao_gostamos) <= 400),
   add column if not exists links jsonb not null default '[]'::jsonb check (jsonb_typeof(links) = 'array' and jsonb_array_length(links) <= 20),
   add column if not exists lojas_fisicas jsonb not null default '[]'::jsonb check (jsonb_typeof(lojas_fisicas) = 'array' and jsonb_array_length(lojas_fisicas) <= 20),
-  add column if not exists preco_max numeric(12,2) check (preco_max is null or preco_max >= 0);
+  add column if not exists preco_max numeric(12,2) check (preco_max is null or preco_max >= 0),
+  add column if not exists subtitulo text check (subtitulo is null or char_length(subtitulo) <= 120),
+  add column if not exists lista text not null default 'casamento' check (lista in ('casamento', 'jantar'));
+-- lista = em qual página o presente aparece: 'casamento' (Presentes) ou 'jantar' (Jantar de noivado).
+-- subtitulo = linha curta embaixo do nome do presente (opcional).
 -- preco = valor fixo ou o mínimo da faixa; preco_max = o máximo da faixa (vazio = preço fixo).
 -- links:         [{"loja": "Amazon", "url": "https://..."}]  (links de afiliados)
 -- lojas_fisicas: [{"nome": "Loja X", "endereco": "Shopping Y, Anápolis"}]
@@ -394,6 +402,13 @@ create policy "admins gerenciam secoes da galeria" on galeria_secoes
 insert into galeria_secoes (titulo, ordem)
 select t, o from (values ('Jantar de noivado', 1), ('Chá de panela', 2)) v(t, o)
 where not exists (select 1 from galeria_secoes);
+-- Link da pasta do Google Drive de cada seção (vira o card "Baixar as fotos")
+alter table galeria_secoes
+  add column if not exists drive_url text check (drive_url is null or (drive_url ~ '^https://' and char_length(drive_url) <= 500));
+-- Seção das fotos do casamento (entra uma vez só; dá pra editar/renomear no painel)
+insert into galeria_secoes (titulo, texto, ordem)
+select 'Fotos do casamento', 'Depois do grande dia, as fotos do casamento vão estar aqui.', 3
+where not exists (select 1 from galeria_secoes where titulo = 'Fotos do casamento');
 
 -- Fotos: o arquivo fica no Storage (bucket "galeria"); aqui fica só o caminho.
 -- "caminho" = foto grande (abre ampliada), "miniatura" = versão leve da grade.
@@ -464,6 +479,55 @@ create policy "padrinho troca a propria foto" on storage.objects
 drop policy if exists "padrinho apaga a propria foto" on storage.objects;
 create policy "padrinho apaga a propria foto" on storage.objects
   for delete to authenticated using (bucket_id = 'padrinhos' and public.pasta_do_padrinho(name));
+
+-- Bucket PRIVADO "orientacoes": fotos das orientações para os padrinhos.
+-- Só o casal envia/apaga. Quem vê: o casal e os padrinhos logados (links temporários).
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('orientacoes', 'orientacoes', false, 5242880, array['image/jpeg', 'image/webp', 'image/png'])
+on conflict (id) do update set
+  public = excluded.public,
+  file_size_limit = excluded.file_size_limit,
+  allowed_mime_types = excluded.allowed_mime_types;
+
+drop policy if exists "casal e padrinhos veem fotos das orientacoes" on storage.objects;
+create policy "casal e padrinhos veem fotos das orientacoes" on storage.objects
+  for select to authenticated using (bucket_id = 'orientacoes' and (public.is_admin() or public.papel_atual() = 'padrinho'));
+drop policy if exists "casal envia fotos das orientacoes" on storage.objects;
+create policy "casal envia fotos das orientacoes" on storage.objects
+  for insert to authenticated with check (bucket_id = 'orientacoes' and public.is_admin());
+drop policy if exists "casal apaga fotos das orientacoes" on storage.objects;
+create policy "casal apaga fotos das orientacoes" on storage.objects
+  for delete to authenticated using (bucket_id = 'orientacoes' and public.is_admin());
+
+-- ============ SOBRE O CASAL (textos e fotos editáveis pelo painel) ============
+-- Uma linha por item: 'noivo' e 'noiva' (sobre cada um) e 'playlist' (link do Spotify).
+-- foto: caminho no bucket público "site".
+create table if not exists sobre_casal (
+  chave text primary key check (chave in ('noivo', 'noiva', 'playlist')),
+  nome text check (nome is null or char_length(nome) <= 80),
+  texto text check (texto is null or char_length(texto) <= 2000),
+  foto text check (foto is null or char_length(foto) <= 200),
+  link text check (link is null or (link ~ '^https://' and char_length(link) <= 500)),
+  updated_at timestamptz not null default now()
+);
+alter table sobre_casal enable row level security;
+drop policy if exists "qualquer um ve sobre o casal" on sobre_casal;
+create policy "qualquer um ve sobre o casal" on sobre_casal for select using (true);
+drop policy if exists "casal edita sobre o casal" on sobre_casal;
+create policy "casal edita sobre o casal" on sobre_casal for all using (is_admin()) with check (is_admin());
+
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('site', 'site', true, 3145728, array['image/jpeg', 'image/webp', 'image/png'])
+on conflict (id) do update set
+  public = excluded.public,
+  file_size_limit = excluded.file_size_limit,
+  allowed_mime_types = excluded.allowed_mime_types;
+drop policy if exists "casal envia fotos do site" on storage.objects;
+create policy "casal envia fotos do site" on storage.objects
+  for insert to authenticated with check (bucket_id = 'site' and public.is_admin());
+drop policy if exists "casal apaga fotos do site" on storage.objects;
+create policy "casal apaga fotos do site" on storage.objects
+  for delete to authenticated using (bucket_id = 'site' and public.is_admin());
 
 -- ============ AVISOS POR E-MAIL (novo RSVP e novo recado) ============
 -- Os e-mails que recebem os avisos ficam SÓ aqui no banco (o casal cadastra pelo

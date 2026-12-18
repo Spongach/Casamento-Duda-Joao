@@ -7,7 +7,7 @@ import { CONTENT } from "../content.js";
 import { $ } from "./site.js";
 
 const MARSALA = "#6a0b26";
-const CREME = "#f8f1e3";
+const CREME = "#efebe5";
 const ORN = "../assets/ornamentos/";
 
 // Monta a matriz do QR (nível Q: aguenta ~25% de sujeira ou dobra no papel)
@@ -128,7 +128,7 @@ async function desenhaCartao(canvas, m) {
   ctx.save();
   ctx.shadowColor = "rgba(20,0,5,.45)"; ctx.shadowBlur = 60; ctx.shadowOffsetY = 18;
   const creme = ctx.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, ch * .75);
-  creme.addColorStop(0, "#fffaf0"); creme.addColorStop(.6, CREME); creme.addColorStop(1, "#f1e6d0");
+  creme.addColorStop(0, CREME); creme.addColorStop(1, CREME);
   ctx.fillStyle = creme;
   ctx.fillRect(cx, cy, cw, ch);
   ctx.restore();

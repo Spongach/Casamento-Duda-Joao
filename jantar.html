@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jantar de noivado</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Montserrat:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icones-site/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/icones-site/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="theme-color" content="#6b1622">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/menu.css">
+  <link rel="stylesheet" href="css/tema-bordo.css">
+  <link rel="stylesheet" href="css/botoes.css">
+</head>
+<body class="tema-bordo">
+  <div id="nav"></div>
+  <main class="secao" id="conteudo">
+    <h1 id="titulo" class="titulo-pagina"></h1>
+    <p id="jantarData" class="jantar__data texto-centro" hidden></p>
+    <p id="jantarHorario" class="traje-tipo texto-centro"></p>
+    <p id="jantarTextoHorario" class="destaque texto-centro"></p>
+
+    <section class="grupo jantar__local">
+      <h2>Local</h2>
+      <img id="jantarFoto" alt="Entrada do local do jantar">
+      <h3 id="jantarLocalNome"></h3>
+      <p id="jantarEndereco"></p>
+      <div class="botoes">
+        <a id="jantarMaps" class="botao" target="_blank" rel="noopener">Abrir no Google Maps</a>
+        <a id="jantarWaze" class="botao sec" target="_blank" rel="noopener">Abrir no Waze</a>
+      </div>
+    </section>
+
+    <section class="grupo texto-centro">
+      <h2 id="jantarTrajeTitulo"></h2>
+      <p id="jantarTrajeTipo" class="traje-tipo"></p>
+      <p id="jantarTrajeTexto" class="destaque"></p>
+    </section>
+
+    <section class="grupo">
+      <h2 id="jantarPresentesTitulo"></h2>
+      <p id="jantarPresentesTexto" class="texto-centro"></p>
+      <div class="grid-presentes" id="gridPresentes"></div>
+      <p id="vazio" class="texto-centro" hidden></p>
+    </section>
+  </main>
+
+  <!-- "Presentear": opções de compra de um presente (mesma janela da página Presentes) -->
+  <dialog id="presentear" class="modal" aria-labelledby="pTitulo">
+    <div class="modal__caixa">
+      <button type="button" id="pFechar" class="modal__x" aria-label="Fechar">✕</button>
+      <h2 id="pTitulo"></h2>
+      <p id="pSubtitulo" class="modal__sub" hidden></p>
+      <p id="pPreco" class="modal__preco"></p>
+      <p id="pMotivo" class="motivo" hidden></p>
+      <p id="pCor" class="modal__cor" hidden></p>
+      <p id="pDica" class="destaque" hidden></p>
+      <div id="pCorpo"></div>
+    </div>
+  </dialog>
+
+  <footer id="rodape"></footer>
+  <script type="module" src="js/pages/jantar.js"></script>
+</body>
+</html>

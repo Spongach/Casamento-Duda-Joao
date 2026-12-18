@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="120" viewBox="0 0 400 120">
+  <!-- Botão secundário sem as folhas/arabescos das pontas: cartucho creme com filete rosado -->
+  <path d="M34 2H366C368 30 380 48 398 60C380 72 368 90 366 118H34C32 90 20 72 2 60C20 48 32 30 34 2Z" fill="#efebe5" stroke="#8e4652" stroke-width="2.5"/>
+  <path d="M41 9H359C361 32 371 48 385 60C371 72 361 88 359 111H41C39 88 29 72 15 60C29 48 39 32 41 9Z" fill="none" stroke="#b5727a" stroke-opacity=".9" stroke-width="1.3"/>
+</svg>

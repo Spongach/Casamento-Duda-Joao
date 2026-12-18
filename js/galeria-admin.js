@@ -59,6 +59,7 @@ function desenhaSecoes() {
             $("secData").value = s.data_texto || "";
             $("secOrdem").value = s.ordem;
             $("secTexto").value = s.texto || "";
+            $("secDrive").value = s.drive_url || "";
             $("secSalvar").textContent = "Salvar alterações";
             $("secCancelar").hidden = false;
             $("secMsg").textContent = "";
@@ -252,8 +253,10 @@ export function iniciaGaleria() {
       titulo: $("secTitulo").value.trim(),
       data_texto: $("secData").value.trim() || null,
       texto: $("secTexto").value.trim() || null,
+      drive_url: $("secDrive").value.trim().replace(/^http:\/\//i, "https://") || null,
       ordem: ordemDigitada === "" ? Math.max(0, ...secoes.map((s) => s.ordem)) + 1 : Number(ordemDigitada),
     };
+    if (campos.drive_url && !/^https:\/\//i.test(campos.drive_url)) { msg.textContent = "O link do Drive precisa começar com https://"; return; }
     const { error } = secaoEditando
       ? await supabase.from("galeria_secoes").update(campos).eq("id", secaoEditando)
       : await supabase.from("galeria_secoes").insert(campos);

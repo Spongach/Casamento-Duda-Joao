@@ -6,7 +6,7 @@
    ============================================================ */
 body.tema-bordo {
   --tb-fundo: #6b1622;
-  --tb-creme: #f8f1e3;
+  --tb-creme: #efebe5; /* bege do Canva */
   --tb-texto-claro: #f6e8d4;
   --tb-ouro: #b9975b;
   background:
@@ -26,7 +26,7 @@ body.tema-bordo {
 .tema-bordo #traje,
 .tema-bordo .caixinha {
   background:
-    radial-gradient(ellipse at center, #fffaf0 0%, var(--tb-creme) 60%, #f1e6d0 100%) border-box;
+    var(--tb-creme) border-box;
   /* Moldura ilustrada (cantos com arabescos); estica só as linhas retas */
   border: var(--tb-orn, 44px) solid transparent;
   border-image: url("../assets/ornamentos/moldura-cartilha.webp") 150 / var(--tb-orn, 44px) stretch;
@@ -154,7 +154,7 @@ body.tema-bordo {
   position: relative;
   margin: 2rem 0 1rem;
   padding: 1.4rem 1.5rem 1.1rem;
-  background: #fbf4ea;
+  background: var(--tb-creme);
   border: 1px solid #b5727a;
   border-radius: 4px;
   outline: 1px solid rgba(181, 114, 122, .55);
@@ -169,24 +169,24 @@ body.tema-bordo {
   width: 190px;
   height: 28px;
   transform: translateX(-50%);
-  background: url("../assets/ornamentos/divisor.webp") no-repeat center / contain, #fbf4ea;
+  background: url("../assets/ornamentos/divisor.webp") no-repeat center / contain, var(--tb-creme);
   background-clip: content-box;
   padding: 0 .6rem;
   box-sizing: content-box;
 }
 
-/* Divisor dos títulos: arabesco ilustrado em vez do símbolo */
+/* Abaixo dos títulos: casal segurando o coração (desenho dos noivos) */
 .tema-bordo .titulo-pagina::after,
 .tema-bordo .grupo > h2::after,
 .tema-bordo .local h2::after,
 .tema-bordo #traje h2::after {
   content: "";
-  width: 260px;
+  width: 58px;
   max-width: 75%;
-  height: 0;
-  padding-top: min(38px, 11%);
-  margin: .45rem auto 0;
-  background: url("../assets/ornamentos/divisor.webp") no-repeat center / contain;
+  height: 80px;
+  padding-top: 0;
+  margin: .5rem auto 0;
+  background: url("../assets/ornamentos/coracao-casal.webp") no-repeat center / contain;
 }
 
 /* Caixinhas no estilo cartilha */
@@ -220,12 +220,12 @@ body.tema-bordo {
 
 /* ---------- Seção Traje ---------- */
 .tema-bordo #traje { padding-top: .5rem; padding-bottom: 1.5rem; }
-.traje-icone { width: auto; height: clamp(120px, 22vw, 170px); margin: 0 auto .25rem; }
+.traje-icone { width: auto; max-width: 100%; height: clamp(130px, 26vw, 200px); margin: 0 auto .25rem; }
 .tema-bordo #traje h2 { font-size: clamp(2rem, 6vw, 2.8rem); margin-bottom: .25rem; }
 .tema-bordo .traje-tipo { font-size: clamp(1.8rem, 5vw, 2.4rem); margin: .35rem 0 .5rem; }
 .tema-bordo #trajeTexto { max-width: 620px; margin: 0 auto; }
 
-/* Selo "Evite ...": cartucho ilustrado (pontas não esticam, só o miolo) */
+/* Selo "Evite ...": cartucho liso (sem folhas) (pontas não esticam, só o miolo) */
 .selo-wrap { margin: 1.4rem 0 .25rem; }
 .selo {
   display: inline-block;
@@ -236,12 +236,13 @@ body.tema-bordo {
   color: var(--cor-texto);
   border-style: solid;
   border-color: transparent;
-  border-width: 16px 72px;
-  border-image: url("../assets/ornamentos/selo.webp") 46 200 fill / 16px 72px stretch;
+  padding-inline: 1.2rem;
+  border-width: 16px 18px;
+  border-image: url("../assets/ornamentos/botao-liso-creme.svg") 40 44 fill / 16px 18px stretch;
   filter: drop-shadow(0 2px 3px rgba(70, 20, 30, .12));
 }
 @media (max-width: 600px) {
-  .selo { font-size: 1rem; border-width: 12px 50px; border-image-width: 12px 50px; padding: .25rem .2rem; }
+  .selo { font-size: 1rem; border-width: 12px 14px; border-image-width: 12px 14px; padding: .25rem .7rem; }
 }
 
 /* ---------- Páginas internas: conteúdo num grande painel creme ---------- */
@@ -255,15 +256,29 @@ body.tema-bordo {
 /* Cartões internos ganham a moldura das cartilhas */
 .tema-bordo .pessoa,
 .tema-bordo .recado,
-.tema-bordo .presente-card,
 .tema-bordo .presente {
-  background: radial-gradient(ellipse at center, #fffaf0 0%, var(--tb-creme) 65%, #f1e6d0 100%) border-box;
+  background: var(--tb-creme) border-box;
   border: 26px solid transparent;
   border-image: url("../assets/ornamentos/moldura-cartilha.webp") 150 / 26px stretch;
   box-shadow: 0 6px 18px rgba(60, 10, 20, .18);
 }
 .tema-bordo .pessoa, .tema-bordo .recado { padding: .4rem .5rem; }
-.tema-bordo .presente-card { padding: .3rem .2rem .4rem; }
+/* Presentes: moldura oval desenhada à mão em volta de cada presente */
+.tema-bordo .presente-card {
+  background: url("../assets/ornamentos/moldura-oval.webp") no-repeat center / 100% 100%;
+  border: 0;
+  box-shadow: none;
+  padding: 26% 23% 22%;
+  gap: .35rem;
+  min-height: 440px;
+  justify-content: center;
+}
+.tema-bordo .grid-presentes { grid-template-columns: repeat(auto-fill, minmax(240px, 290px)); justify-content: center; }
+.tema-bordo .presente-card__foto { border-radius: 50%; width: 88%; flex: none; }
+.tema-bordo .presente-card h3 { font-size: 1.35rem; min-height: 0; }
+.tema-bordo .presente-card__sub { font-size: 1.15rem; }
+.tema-bordo .presente-card__preco { font-size: 1rem; }
+.tema-bordo .presente-card__botao { margin-top: .3rem; width: auto; }
 @media (max-width: 600px) {
   .tema-bordo main.secao { margin: 1.25rem .75rem 1rem; padding-inline: .1rem; }
 }
@@ -278,7 +293,7 @@ body.tema-bordo {
 .agenda__icone { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
 .agenda[open] > summary {
   color: #f8ecd9;
-  border-image: url("../assets/ornamentos/botao-bordo.webp") 46 200 fill / 15px 66px stretch;
+  border-image: url("../assets/ornamentos/botao-liso-bordo.svg") 40 44 fill / 15px 17px stretch;
 }
 .agenda > summary, .agenda__opcoes .botao { white-space: nowrap; }
 .agenda__opcoes {
@@ -291,9 +306,9 @@ body.tema-bordo {
   .tema-bordo .agenda .agenda__opcoes .botao.sec {
     font-size: .74rem;
     letter-spacing: .04em;
-    padding-inline: .15rem;
-    border-width: 11px 36px;
-    border-image-width: 11px 36px;
+    padding-inline: .7rem;
+    border-width: 11px 13px;
+    border-image-width: 11px 13px;
   }
   .agenda__opcoes { flex-direction: column; align-items: center; }
   .tema-bordo .agenda .agenda__opcoes .botao.sec { min-width: 0; }
@@ -311,10 +326,49 @@ body.tema-bordo {
 /* Texto do convite (abaixo da contagem): nomes em destaque + texto com as quebras de linha do content.js */
 .boas-vindas__nomes {
   display: block;
-  margin-bottom: .35rem;
+  margin-bottom: .6rem;
   font-family: var(--fonte-subtitulo);
   font-style: normal;
   font-size: clamp(1.9rem, 5vw, 2.6rem);
   line-height: 1.2;
 }
 .boas-vindas__texto { display: block; white-space: pre-line; }
+.boas-vindas__nomes > span { display: block; }
+.boas-vindas__nomes > .boas-vindas__e { font-size: .7em; line-height: 1; margin: .1rem 0; }
+
+/* Presentes: subtítulo embaixo do nome + Pix dentro do "Presentear" */
+.presente-card__sub, .modal__sub {
+  font-family: var(--fonte-subtitulo); font-style: normal;
+  font-size: 1.35rem; line-height: 1.2; color: var(--marsala);
+  margin-top: -.35rem;
+}
+.modal__sub { text-align: center; }
+.pix { display: grid; justify-items: center; gap: .55rem; text-align: center; }
+.pix__qr { width: min(210px, 62vw); height: auto; border: 1px solid var(--cor-borda); border-radius: 6px; padding: 6px; background: #fff; }
+.pix__valor { font-family: var(--fonte-menu); font-weight: 600; color: var(--bordo); }
+.pix__valor:empty { display: none; }
+.pix__chave { overflow-wrap: anywhere; font-size: .95rem; }
+.pix .botoes--coluna { align-items: center; }
+
+/* Galeria: card "Baixar as fotos" (link do Drive) no fim de cada seção */
+.caixinha--drive { display: block; max-width: 340px; margin: 1.25rem auto 0; text-align: center; text-decoration: none; }
+.caixinha--drive .icone-rede { width: 46px; height: 46px; color: var(--marsala); stroke-width: 1.4; }
+
+/* Sobre o casal: um cartão pra cada um, lado a lado */
+.sobre-cada-um { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin: 1.5rem 0 2.5rem; }
+.sobre-cada-um .pessoa img { width: 160px; height: 160px; border-radius: 50%; object-fit: cover; margin: .5rem auto .75rem; display: block; }
+.sobre__texto { white-space: pre-line; }
+
+/* Presentes (lista e jantar): nomes na Awesome Lathusca, mais fácil de ler */
+.presente-card h3, .presente-card__sub, #presentear h2, #presentear h3, .modal__sub {
+  font-family: var(--fonte-titulo) !important;
+}
+.tema-bordo .presente-card h3 { font-size: 1.25rem; line-height: 1.25; }
+.tema-bordo .presente-card__sub, .modal__sub { font-size: 1.1rem; line-height: 1.25; }
+#presentear h3 { font-size: 1.15rem; color: var(--bordo); }
+
+/* Jantar de noivado */
+.jantar__data { font-family: var(--fonte-subtitulo); font-size: clamp(1.5rem, 4vw, 2rem); color: var(--marsala); margin-bottom: 0; }
+.jantar__local { text-align: center; }
+.jantar__local h3 { margin-top: .5rem; }
+.jantar__local img { width: 100%; max-height: 420px; object-fit: cover; border-radius: var(--raio); border: 1px solid var(--cor-borda); padding: 5px; background: var(--cor-card); }

@@ -43,6 +43,9 @@ const ICONES_REDE = {
   facebook: [["path", { d: "M14.5 8.5h2.5V5h-2.5A3.5 3.5 0 0 0 11 8.5V11H8.5v3.5H11V21h3.5v-6.5H17l.5-3.5h-3V9a.5.5 0 0 1 .5-.5z" }]],
   tiktok: [["path", { d: "M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.4 2.6 2.2 4.3 5 4.5" }]],
   mapa: [["path", { d: "M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z" }], ["circle", { cx: 12, cy: 10, r: 2.3 }]],
+  whatsapp: [["path", { d: "M4.5 19.5l1.2-3.6A7.8 7.8 0 1 1 8.4 18.4z" }], ["path", { d: "M9.3 8.6c-.2 1.6 1.9 4.6 4.3 5.4.6.2 1.2-.1 1.5-.6l.3-.6-1.6-.9-.7.7c-.9-.4-1.8-1.3-2.2-2.2l.7-.7-.9-1.6-.6.3c-.4.2-.7.6-.8 1.2z" }]],
+  site: [["circle", { cx: 12, cy: 12, r: 8.5 }], ["path", { d: "M3.5 12h17M12 3.5c2.4 2.4 3.4 5.3 3.4 8.5s-1 6.1-3.4 8.5M12 3.5C9.6 5.9 8.6 8.8 8.6 12s1 6.1 3.4 8.5" }]],
+  download: [["path", { d: "M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14" }]],
   link: [["path", { d: "M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" }]],
 };
 export function iconeRede(tipo) {
@@ -63,6 +66,13 @@ export function urlRede(tipo, valor) {
   const v = String(valor ?? "").trim();
   if (!v || v.startsWith("[")) return "";
   if (/^https?:\/\//i.test(v)) return v;
+  if (tipo === "whatsapp") {
+    // número com DDD (com ou sem +55, espaços, traço, parênteses) vira link do wa.me
+    let n = v.replace(/\D/g, "");
+    if (n.length === 10 || n.length === 11) n = `55${n}`;
+    return n.length >= 12 && n.length <= 13 ? `https://wa.me/${n}` : "";
+  }
+  if (tipo === "site") return /^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(v) ? `https://${v}` : ""; // "www.lugar.com.br" sem https
   if (/[\s/:]/.test(v)) return ""; // não é um @ válido
   const user = v.replace(/^@/, "");
   if (!user) return "";
@@ -81,13 +91,14 @@ export function linkRede(tipo, url, texto) {
 const AMBAS = ["antes", "depois"];
 const MENU = [
   { id: "casamento", rotulo: "Casamento", href: "index.html", fases: AMBAS },
-  { id: "historia", rotulo: "Nossa história", href: "historia.html", fases: AMBAS },
+  { id: "historia", rotulo: "Sobre o casal", href: "historia.html", fases: AMBAS },
   {
     id: "homenagens", rotulo: "Time do casamento", href: "homenagens.html", fases: AMBAS,
     sub: CONTENT.homenagens.grupos.map((g) => ({ rotulo: g.titulo, href: `homenagens.html#${g.id}` })),
   },
   // Galeria sem submenu: as seções agora vêm do banco (painel > Galeria)
   { id: "galeria", rotulo: "Galeria", href: "galeria.html", fases: AMBAS },
+  { id: "jantar", rotulo: "Jantar de noivado", href: "jantar.html", fases: ["antes"] },
   { id: "guia", rotulo: "Guia da cidade", href: "guia.html", fases: ["antes"] },
   { id: "presentes", rotulo: "Presentes", href: "presentes.html", fases: ["antes"] },
   { id: "mural", rotulo: "Mural de recados", href: "mural.html", fases: AMBAS },
@@ -106,11 +117,12 @@ const MENU = [
 
 function montaNav(paginaId) {
   const header = el("header", { className: "topo" });
-  // Marca: nomes + monograma (iniciais tiradas de CONTENT.noivos, ex: "Maria & João" -> "MJ")
-  const iniciais = CONTENT.noivos.split("&").map((n) => n.trim()[0] || "").join("");
-  const marca = el("a", { className: "marca", href: "index.html", "aria-label": `${CONTENT.noivos}: início` },
-    el("span", { className: "marca__nomes", textContent: CONTENT.noivos }),
-    el("span", { className: "marca__mono", "aria-hidden": "true", textContent: iniciais }));
+  // Marca: nomes + monograma MJ desenhado (assets/mj-topo.webp)
+  const nomesTopo = CONTENT.noivosTopo || CONTENT.noivos;
+  const raiz = new URL("../", import.meta.url).href; // funciona também em /admin e /padrinhos
+  const marca = el("a", { className: "marca", href: "index.html", "aria-label": `${nomesTopo}: início` },
+    el("span", { className: "marca__nomes", textContent: nomesTopo }),
+    el("span", { className: "marca__mono", "aria-hidden": "true" }, el("img", { src: `${raiz}assets/mj-topo.webp`, alt: "" })));
   const hamb = el("button", { type: "button", className: "hamb", "aria-label": "Abrir menu", "aria-expanded": "false" },
     el("span"), el("span"), el("span"));
   const cantos = ["se", "sd", "ie", "id"].map((c) => el("span", { className: `topo__canto topo__canto--${c}`, "aria-hidden": "true" }));
