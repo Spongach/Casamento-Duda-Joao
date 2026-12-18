@@ -119,16 +119,8 @@ export const CONTENT = {
   homenagens: {
     titulo: "Time do casamento",
     intro: "[TEXTO: pessoas especiais que fazem parte da nossa história]",
-    // id vira âncora (homenagens.html#padrinhos). Adicione/remova pessoas à vontade.
+    // id vira âncora (homenagens.html#padrinhos). Ordem: pais, avós, padrinhos. Adicione/remova pessoas à vontade.
     grupos: [
-      {
-        id: "padrinhos",
-        titulo: "Padrinhos e madrinhas",
-        pessoas: [
-          { nome: "[NOME]", relacao: "[Padrinho do noivo]", foto: "assets/homenagens/padrinho-1.jpg", texto: "[TEXTO CURTO SOBRE A IMPORTÂNCIA DESSA PESSOA]" },
-          { nome: "[NOME]", relacao: "[Madrinha da noiva]", foto: "assets/homenagens/madrinha-1.jpg", texto: "[TEXTO CURTO]" },
-        ],
-      },
       {
         id: "pais-noivo",
         titulo: "Pais do noivo",
@@ -150,6 +142,14 @@ export const CONTENT = {
         titulo: "Avós",
         pessoas: [
           { nome: "[NOME]", relacao: "[Avó/Avô]", foto: "assets/homenagens/avo-1.jpg", texto: "[TEXTO]" },
+        ],
+      },
+      {
+        id: "padrinhos",
+        titulo: "Padrinhos e madrinhas",
+        pessoas: [
+          { nome: "[NOME]", relacao: "[Padrinho do noivo]", foto: "assets/homenagens/padrinho-1.jpg", texto: "[TEXTO CURTO SOBRE A IMPORTÂNCIA DESSA PESSOA]" },
+          { nome: "[NOME]", relacao: "[Madrinha da noiva]", foto: "assets/homenagens/madrinha-1.jpg", texto: "[TEXTO CURTO]" },
         ],
       },
     ],
