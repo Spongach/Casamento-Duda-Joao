@@ -59,7 +59,8 @@ export const CONTENT = {
   // Página do Jantar de noivado (jantar.html). Os presentes do jantar são cadastrados no
   // painel, aba Presentes, escolhendo a lista "Jantar de noivado".
   jantar: {
-    titulo: "Jantar de noivado: é patodavida <3",
+    titulo: "Jantar de Noivado",
+    subtitulo: "É PATODAVIDA <3", // linha embaixo do título
     data: "Sábado, 20 de fevereiro de 2027", // "" = não mostra
     horario: "19h",
     textoHorario:

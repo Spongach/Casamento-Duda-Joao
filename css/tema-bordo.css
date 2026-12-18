@@ -372,3 +372,4 @@ body.tema-bordo {
 .jantar__local { text-align: center; }
 .jantar__local h3 { margin-top: .5rem; }
 .jantar__local img { width: 100%; max-height: 420px; object-fit: cover; border-radius: var(--raio); border: 1px solid var(--cor-borda); padding: 5px; background: var(--cor-card); }
+.titulo-pagina__linha2 { display: block; font-size: .72em; margin-top: .15em; }
