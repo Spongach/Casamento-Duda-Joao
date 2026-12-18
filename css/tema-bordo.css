@@ -43,10 +43,10 @@ body.tema-bordo {
 .tema-bordo .hero::before {
   content: "";
   display: block;
-  width: min(170px, 50%);
-  aspect-ratio: 200 / 30;
+  width: min(300px, 80%);
+  aspect-ratio: 1246 / 200;
   margin: 0 auto 1rem;
-  background: url("../assets/ornamentos/arabesco.svg") no-repeat center / contain;
+  background: url("../assets/ornamentos/mj-verde.webp") no-repeat center / contain;
 }
 
 /* ---------- Contagem regressiva (sobre o bordô) ---------- */
@@ -175,11 +175,8 @@ body.tema-bordo {
   box-sizing: content-box;
 }
 
-/* Abaixo dos títulos: casal segurando o coração (desenho dos noivos) */
-.tema-bordo .titulo-pagina::after,
-.tema-bordo .grupo > h2::after,
-.tema-bordo .local h2::after,
-.tema-bordo #traje h2::after {
+/* Abaixo do título da página: casal segurando o coração (desenho dos noivos) */
+.tema-bordo .titulo-pagina::after {
   content: "";
   width: 58px;
   max-width: 75%;
@@ -187,6 +184,19 @@ body.tema-bordo {
   padding-top: 0;
   margin: .5rem auto 0;
   background: url("../assets/ornamentos/coracao-casal.webp") no-repeat center / contain;
+}
+/* Abaixo dos subtítulos das seções: ornamento verde com o monograma MJ */
+.tema-bordo .grupo > h2::after,
+.tema-bordo .local h2::after,
+.tema-bordo #traje h2::after {
+  content: "";
+  width: min(260px, 80%);
+  max-width: none;
+  height: auto;
+  aspect-ratio: 1246 / 200;
+  padding-top: 0;
+  margin: .6rem auto 0;
+  background: url("../assets/ornamentos/mj-verde.webp") no-repeat center / contain;
 }
 
 /* Caixinhas no estilo cartilha */

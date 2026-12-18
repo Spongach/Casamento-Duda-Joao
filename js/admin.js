@@ -9,6 +9,8 @@ import { iniciaAcesso, iniciaTrocaSenha, geraSenha } from "./auth.js";
 import { iniciaQrCode } from "./qrcode-admin.js";
 import { iniciaSobre, carregaSobre } from "./sobre-admin.js";
 import { abreImagem, reduz } from "./reduz-foto.js";
+import { iniciaPerfilPadrinho, abrePerfilPadrinho, urlFotoPadrinho } from "./perfil-padrinho-admin.js";
+import { ligaUploadFoto, atualizaPreviaFoto } from "./foto-url.js";
 
 const botao = (texto, onClick, classe = "") =>
   el("button", { type: "button", textContent: texto, className: classe, onclick: onClick });
@@ -35,6 +37,9 @@ iniciaGaleria();
 iniciaQrCode();
 iniciaAvisos();
 iniciaSobre();
+iniciaPerfilPadrinho((aviso) => { $("padAviso").textContent = aviso; carregaPadrinhos(); });
+ligaUploadFoto($("presImagem"), "presentes");
+ligaUploadFoto($("achImagem"), "achados", { lado: 1000 });
 
 // ---------- Abas ----------
 document.querySelectorAll(".abas button").forEach((b) =>
@@ -94,19 +99,20 @@ $("formPadrinho").addEventListener("submit", async (ev) => {
   ev.target.reset();
   mostraCredenciais(nome, email, senha);
   carregaPadrinhos();
+  // Já abre o perfil pra configurar o que aparece no site
+  if (r.id) abrePerfilPadrinho({ id: r.id, nome }, null, "Acesso criado! Agora configurem o perfil que aparece no site:");
 });
 
 async function carregaPadrinhos() {
   const [{ data, error }, { data: sites }] = await Promise.all([
     supabase.from("perfis").select("*").eq("papel", "padrinho").order("nome"),
-    supabase.from("padrinhos_site").select("id, nome, visivel, oculto_pelo_casal, instagram, foto"),
+    supabase.from("padrinhos_site").select("*"),
   ]);
   if (error) return;
   const siteDe = new Map((sites ?? []).map((s) => [s.id, s]));
   const statusSite = (s) =>
-    !s ? "Perfil no site: ainda não preencheu"
-      : s.oculto_pelo_casal ? "Perfil no site: escondido por vocês"
-      : !s.visivel ? "Perfil no site: preenchido, mas a pessoa escolheu não mostrar"
+    !s ? "Perfil no site: ainda não configurado (clique em Editar perfil)"
+      : s.oculto_pelo_casal || !s.visivel ? "Perfil no site: escondido"
       : `Perfil no site: aparece como "${s.nome}"${s.instagram ? ` (Instagram ${s.instagram})` : ""}`;
   if (!data.length) {
     $("listaPadrinhos").replaceChildren(el("li", {}, el("div", { textContent: "Nenhum acesso criado ainda." })));
@@ -125,11 +131,11 @@ async function carregaPadrinhos() {
           el("p", { className: "dica", textContent: statusSite(siteDe.get(p.id)) })
         ),
         el("div", { className: "acoes" },
-          botaoFotoPadrinho(p, siteDe.get(p.id)),
+          botao("Editar perfil", () => abrePerfilPadrinho(p, siteDe.get(p.id))),
           siteDe.has(p.id)
-            ? botao(siteDe.get(p.id).oculto_pelo_casal ? "Mostrar no site" : "Esconder do site", async () => {
-                const s = siteDe.get(p.id);
-                const { error: e } = await supabase.from("padrinhos_site").update({ oculto_pelo_casal: !s.oculto_pelo_casal }).eq("id", p.id);
+            ? botao(estaNoSite(siteDe.get(p.id)) ? "Esconder do site" : "Mostrar no site", async () => {
+                const mostrar = !estaNoSite(siteDe.get(p.id));
+                const { error: e } = await supabase.from("padrinhos_site").update({ visivel: mostrar, oculto_pelo_casal: !mostrar }).eq("id", p.id);
                 if (e) return alert("Não foi possível alterar: " + e.message);
                 carregaPadrinhos();
               }, "sec")
@@ -160,40 +166,7 @@ async function carregaPadrinhos() {
   );
 }
 
-// Foto do padrinho no site: os noivos também podem enviar (o arquivo vai pro
-// Storage, bucket "padrinhos", reduzido aqui no navegador). O padrinho pode trocar depois.
-const urlFotoPadrinho = (caminho) => supabase.storage.from("padrinhos").getPublicUrl(caminho).data.publicUrl;
-
-function botaoFotoPadrinho(p, site) {
-  const entrada = el("input", { type: "file", accept: "image/*", hidden: true });
-  const rotulo = site?.foto ? "Trocar foto" : "Enviar foto";
-  const b = botao(rotulo, () => entrada.click(), "sec");
-  entrada.addEventListener("change", async () => {
-    const arquivo = entrada.files[0];
-    if (!arquivo) return;
-    b.disabled = true;
-    b.textContent = "Enviando...";
-    try {
-      const imagem = await abreImagem(arquivo);
-      const blob = await reduz(imagem, { lado: 800, qualidade: 0.82 });
-      imagem.close?.();
-      const caminho = `${p.id}/${crypto.randomUUID()}.jpg`;
-      const up = await supabase.storage.from("padrinhos").upload(caminho, blob, { contentType: "image/jpeg", cacheControl: "31536000", upsert: false });
-      if (up.error) throw up.error;
-      const { error } = site
-        ? await supabase.from("padrinhos_site").update({ foto: caminho }).eq("id", p.id)
-        : await supabase.from("padrinhos_site").insert({ id: p.id, nome: p.nome, foto: caminho });
-      if (error) { await supabase.storage.from("padrinhos").remove([caminho]); throw error; }
-      if (site?.foto) await supabase.storage.from("padrinhos").remove([site.foto]);
-      carregaPadrinhos();
-    } catch (e) {
-      alert("Não foi possível enviar a foto: " + (e.message || e));
-      b.disabled = false;
-      b.textContent = rotulo;
-    }
-  });
-  return el("span", {}, b, entrada);
-}
+const estaNoSite = (s) => s.visivel && !s.oculto_pelo_casal;
 
 // ---------- Orientações para os padrinhos ----------
 // Fotos ficam no bucket PRIVADO "orientacoes" (só casal e padrinhos logados veem, por link temporário).
@@ -411,6 +384,7 @@ function limpaFormPresente() {
   linhaRepetidor($("presLojas"), CAMPOS_LOJA);
   $("presSalvar").textContent = "Cadastrar presente";
   $("presCancelar").hidden = true;
+  atualizaPreviaFoto("presImagem");
 }
 $("btnAddLink").addEventListener("click", () => linhaRepetidor($("presLinks"), CAMPOS_LINK));
 $("btnAddLoja").addEventListener("click", () => linhaRepetidor($("presLojas"), CAMPOS_LOJA));
@@ -427,6 +401,7 @@ function editaPresente(p) {
   $("presPrecoMax").value = p.preco_max ?? "";
   $("presCor").value = p.cor || "";
   $("presImagem").value = p.imagem_url || "";
+  atualizaPreviaFoto("presImagem");
   $("presDescricao").value = p.descricao || "";
   $("presMotivo").value = p.motivo || "";
   $("presNaoGostamos").value = p.nao_gostamos || "";
@@ -665,5 +640,5 @@ $("formAchado").addEventListener("submit", async (ev) => {
     imagem_url: $("achImagem").value.trim() || null,
     descricao: $("achDescricao").value.trim() || null,
   });
-  if (!error) { ev.target.reset(); carregaAchados(); }
+  if (!error) { ev.target.reset(); atualizaPreviaFoto("achImagem"); carregaAchados(); }
 });

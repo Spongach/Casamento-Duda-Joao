@@ -47,7 +47,7 @@ Cada pessoa que faz login tem um **papel** na tabela `perfis`:
 | Papel      | Entra em       | O que pode                                                                 |
 |------------|----------------|----------------------------------------------------------------------------|
 | `casal`    | `/admin/`      | Tudo: gerir padrinhos, orientações, presentes, RSVP, recados, achados      |
-| `padrinho` | `/padrinhos/`  | Ler as orientações publicadas, editar o próprio perfil no site (foto, recado, redes sociais) e trocar a própria senha |
+| `padrinho` | `/padrinhos/`  | Ler as orientações publicadas, ver como ficou o próprio perfil no site (quem configura são os noivos) e trocar a própria senha |
 
 - Quem tenta entrar na porta errada é barrado (e a sessão é encerrada).
 - No menu do site há "Acesso" > "Área dos padrinhos" / "Área dos noivos".

@@ -50,6 +50,7 @@ export const CONTENT = {
     // Chá de panela e jantar de noivado: ainda sem página (url ""), o card aparece mas não é clicável
     { icone: "cha-de-panela", titulo: "Chá de panela", texto: "Em breve", url: "", fases: ["antes"] },
     { icone: "jantar", titulo: "Jantar de noivado", texto: "20/02, às 19h, no Residencial San Marco", url: "jantar.html", fases: ["antes"] },
+    { icone: "historia", titulo: "Nossa história", texto: "Conheça um pouco da gente", url: "historia.html", fases: ["antes", "depois"] },
     { icone: "cidade", titulo: "Guia da cidade", texto: "Onde se hospedar, comer e passear", url: "guia.html", fases: ["antes"] },
     { icone: "carta", titulo: "Mural de recados", texto: "Deixe uma mensagem pra gente", url: "mural.html", fases: ["antes", "depois"] },
     { icone: "fotos", titulo: "Fotos", texto: "Reviva a festa", url: "fotos.html", fases: ["depois"] },

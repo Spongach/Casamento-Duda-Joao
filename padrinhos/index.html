@@ -27,10 +27,9 @@
       <span class="login__voluta login__voluta--ie" aria-hidden="true"></span>
       <span class="login__voluta login__voluta--id" aria-hidden="true"></span>
 
-      <img class="login__arabesco" src="../assets/ornamentos/arabesco.svg" alt="">
+      <img class="login__arabesco" src="../assets/ornamentos/mj-verde.webp" alt="">
       <h1>Área dos padrinhos</h1>
       <p class="login__sub">Maria &amp; João • 10.10.2027</p>
-      <img class="login__arabesco login__arabesco--baixo" src="../assets/ornamentos/arabesco.svg" alt="">
       <p class="login__intro">Entre com o e-mail e a senha que os noivos enviaram.</p>
 
       <form id="formLogin">
@@ -61,32 +60,9 @@
       </section>
 
       <section class="perfil-site">
-        <h3>Meu perfil no site</h3>
-        <p class="dica">O que você preencher aqui aparece pros convidados na página <a href="../homenagens.html#padrinhos" target="_blank" rel="noopener">Time do casamento</a>. Tudo é opcional, menos o nome.</p>
-        <form id="formPerfil" class="form">
-          <div class="perfil-foto">
-            <img id="perfilFotoPrevia" alt="" hidden>
-            <label class="perfil-foto__escolher">
-              <span id="perfilFotoRotulo">Escolher foto</span>
-              <input type="file" id="perfilFoto" accept="image/*">
-            </label>
-            <button type="button" id="perfilFotoRemover" class="sec" hidden>Remover foto</button>
-          </div>
-          <input id="perfilNome" placeholder="Seu nome, como vai aparecer no site" required maxlength="80">
-          <input id="perfilRelacao" placeholder="Quem você é pros noivos (ex: Madrinha da noiva, amiga de infância)" maxlength="80">
-          <textarea id="perfilTexto" placeholder="Um recadinho ou umas palavras sobre você (opcional)" rows="3" maxlength="600"></textarea>
-          <fieldset class="repetidor">
-            <legend>Redes sociais</legend>
-            <p class="dica dica--campo">Pode colar o link do perfil ou escrever só o @.</p>
-            <input id="perfilInstagram" placeholder="Instagram (ex: @seuusuario)" maxlength="200" autocapitalize="off" autocomplete="off">
-            <input id="perfilTiktok" placeholder="TikTok (ex: @seuusuario)" maxlength="200" autocapitalize="off" autocomplete="off">
-            <input id="perfilFacebook" placeholder="Facebook (link ou nome de usuário)" maxlength="200" autocapitalize="off" autocomplete="off">
-            <input id="perfilOutro" type="url" placeholder="Outro link (site, LinkedIn...), começando com https://" maxlength="300">
-          </fieldset>
-          <label class="check"><input type="checkbox" id="perfilVisivel" checked> Mostrar meu perfil no site</label>
-          <button type="submit" id="perfilSalvar">Salvar meu perfil</button>
-          <p id="perfilMsg" role="alert"></p>
-        </form>
+        <h3>Seu perfil no site</h3>
+        <p class="dica">É assim que você aparece pros convidados na página <a href="../homenagens.html#padrinhos" target="_blank" rel="noopener">Time do casamento</a>. Quem cuida do perfil são os noivos: se quiser mudar alguma coisa (foto, texto, redes), é só falar com eles.</p>
+        <div id="meuPerfil" class="meu-perfil"></div>
       </section>
 
       <details class="conta">

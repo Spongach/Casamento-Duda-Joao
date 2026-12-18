@@ -66,10 +66,10 @@ create policy "admins excluem orientacoes" on orientacoes
 alter table orientacoes
   add column if not exists fotos text[] not null default '{}' check (cardinality(fotos) <= 20);
 
--- ============ PERFIL DOS PADRINHOS NO SITE (cada padrinho edita o seu) ============
+-- ============ PERFIL DOS PADRINHOS NO SITE (só o casal configura) ============
 -- Aparece na página "Time do casamento" (homenagens.html), grupo Padrinhos.
--- O padrinho preenche pela área dele (/padrinhos/). Ele decide se aparece
--- (visivel) e o casal pode esconder qualquer um pelo painel (oculto_pelo_casal).
+-- Os noivos criam e editam tudo pelo painel (aba Padrinhos). O padrinho só vê
+-- como ficou, na área dele (/padrinhos/). visivel/oculto_pelo_casal: aparece ou não.
 -- instagram/tiktok/facebook: "@usuario" ou o link inteiro. foto: caminho no bucket "padrinhos".
 create table if not exists padrinhos_site (
   id uuid primary key references perfis(id) on delete cascade,
@@ -99,13 +99,15 @@ create policy "ver perfis de padrinhos" on padrinhos_site
     is_admin() or id = auth.uid()
     or (visivel and not oculto_pelo_casal and padrinho_ativo(id))
   );
+-- Políticas antigas (quando o padrinho editava o próprio perfil): removidas
 drop policy if exists "padrinho cria o proprio perfil" on padrinhos_site;
-create policy "padrinho cria o proprio perfil" on padrinhos_site
-  for insert with check ((id = auth.uid() and papel_atual() = 'padrinho' and not oculto_pelo_casal) or is_admin());
 drop policy if exists "padrinho edita o proprio perfil" on padrinhos_site;
-create policy "padrinho edita o proprio perfil" on padrinhos_site
-  for update using ((id = auth.uid() and papel_atual() = 'padrinho') or is_admin())
-  with check ((id = auth.uid() and papel_atual() = 'padrinho') or is_admin());
+drop policy if exists "casal cria perfis de padrinhos" on padrinhos_site;
+create policy "casal cria perfis de padrinhos" on padrinhos_site
+  for insert with check (is_admin());
+drop policy if exists "casal edita perfis de padrinhos" on padrinhos_site;
+create policy "casal edita perfis de padrinhos" on padrinhos_site
+  for update using (is_admin()) with check (is_admin());
 drop policy if exists "casal exclui perfis de padrinhos" on padrinhos_site;
 create policy "casal exclui perfis de padrinhos" on padrinhos_site
   for delete using (is_admin());
@@ -453,8 +455,8 @@ drop policy if exists "casal apaga fotos da galeria" on storage.objects;
 create policy "casal apaga fotos da galeria" on storage.objects
   for delete to authenticated using (bucket_id = 'galeria' and public.is_admin());
 
--- Bucket público "padrinhos": foto de perfil de cada padrinho.
--- Cada padrinho só mexe na própria pasta (padrinhos/<id dele>/...). O casal mexe em tudo.
+-- Bucket público "padrinhos": foto de perfil de cada padrinho (padrinhos/<id dele>/...).
+-- Só o casal envia, troca e apaga (os padrinhos não configuram mais nada).
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('padrinhos', 'padrinhos', true, 3145728, array['image/jpeg', 'image/webp', 'image/png'])
 on conflict (id) do update set
@@ -465,7 +467,6 @@ on conflict (id) do update set
 create or replace function pasta_do_padrinho(nome_arquivo text) returns boolean
 language sql stable security definer set search_path = public as $$
   select public.is_admin()
-      or ((storage.foldername(nome_arquivo))[1] = auth.uid()::text and public.papel_atual() = 'padrinho')
 $$;
 drop policy if exists "padrinho ve a propria foto" on storage.objects;
 create policy "padrinho ve a propria foto" on storage.objects

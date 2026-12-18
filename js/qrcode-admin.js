@@ -112,7 +112,7 @@ async function desenhaCartao(canvas, m) {
     document.fonts.load(`100px ${F_SUB}`),
   ]);
   const [fundo, mold, arabesco, divisor] = await Promise.all(
-    ["fundo-bordo.webp", "moldura-cartilha.webp", "arabesco.svg", "divisor.webp"].map((f) => carrega(ORN + f))
+    ["fundo-bordo.webp", "moldura-cartilha.webp", "mj-verde.webp", "divisor.webp"].map((f) => carrega(ORN + f))
   );
 
   // Fundo bordô texturizado
@@ -136,8 +136,8 @@ async function desenhaCartao(canvas, m) {
 
   // Textos e QR
   const meio = W / 2;
-  const aw = 560, ah = aw * arabesco.naturalHeight / arabesco.naturalWidth;
-  ctx.drawImage(arabesco, meio - aw / 2, 430, aw, ah);
+  const aw = 640, ah = aw * arabesco.naturalHeight / arabesco.naturalWidth;
+  ctx.drawImage(arabesco, meio - aw / 2, 400, aw, ah);
   texto(ctx, CONTENT.noivos, meio, 690, `170px ${F_TITULO}`, MARSALA);
   texto(ctx, CONTENT.dataTexto.replace(/,.*$/, ""), meio, 805, `100px ${F_SUB}`, "#2d1810");
 
