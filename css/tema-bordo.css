@@ -40,14 +40,6 @@ body.tema-bordo {
   margin: 2.5rem auto 1.5rem;
   padding: 1rem clamp(.25rem, 3vw, 2rem) 1.25rem;
 }
-.tema-bordo .hero::before {
-  content: "";
-  display: block;
-  width: min(300px, 80%);
-  aspect-ratio: 1246 / 200;
-  margin: 0 auto 1rem;
-  background: url("../assets/ornamentos/mj-verde.webp") no-repeat center / contain;
-}
 
 /* ---------- Contagem regressiva (sobre o bordô) ---------- */
 .contagem { max-width: 900px; margin: 0 auto; padding: 1.5rem 1rem 1rem; text-align: center; }
@@ -185,6 +177,15 @@ body.tema-bordo {
   margin: .5rem auto 0;
   background: url("../assets/ornamentos/coracao-casal.webp") no-repeat center / contain;
 }
+/* Guia: título sem o desenho embaixo */
+.tema-bordo .titulo-pagina--sem-ornamento::after { content: none; }
+/* Jantar de noivado: os patinhos do card no lugar do casal com o coração */
+.tema-bordo .titulo-pagina--patinhos::after {
+  width: 110px;
+  height: 75px;
+  background-image: url("../assets/icones/jantar.webp");
+}
+
 /* Abaixo dos subtítulos das seções: ornamento verde com o monograma MJ */
 .tema-bordo .grupo > h2::after,
 .tema-bordo .local h2::after,
