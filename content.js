@@ -17,7 +17,7 @@ export const CONTENT = {
   // Texto do convite (abaixo da contagem). Antes da linha em branco (\n\n) ficam os nomes,
   // um embaixo do outro (cada \n é uma linha). Depois da linha em branco vem o texto corrido.
   textoBoasVindas:
-    "João Vitor Sponchiado\n&\nMaria Eduarda de Oliveira Lopes\n\njuntamente com seus pais, têm a honra e a alegria de convidá-los para a celebração de seu casamento, em que serão celebrados o amor e as misericórdias do Senhor.",
+    "João Vitor Sponchiado\n&\nMaria Eduarda Lopes de Oliveira\n\njuntamente com seus pais, têm a honra e a alegria de convidá-los para a celebração de seu casamento, em que serão celebrados o amor e as misericórdias do Senhor.",
   textoAgradecimento: "[TEXTO DE AGRADECIMENTO PÓS-CASAMENTO]",
 
   // Botão "Adicionar à agenda" (logo abaixo da data, na capa).
