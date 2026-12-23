@@ -162,15 +162,25 @@ html { scroll-padding-top: 90px; } /* links tipo #traje não ficam escondidos at
 
 /* Telas médias e celular: barra compacta, menu abre por baixo sem tomar a tela */
 /* Computador: duas linhas (nomes no centro, itens embaixo). Ao rolar,
-   a linha dos nomes recolhe e fica só a faixa dos itens. */
+   a linha dos nomes recolhe e fica só a faixa dos itens.
+   Os itens crescem junto com a tela (--f vai de 0 em 1320px até 1px em 1640px),
+   pra caberem numa linha só, sem encostar nos cantos florais. */
 @media (min-width: 1321px) {
-  .topo { flex-direction: column; justify-content: center; gap: .35rem; padding: .85rem 4.5rem .6rem; }
+  .topo { --f: clamp(0px, (100vw - 1320px) / 320, 1px); flex-direction: column; justify-content: center; gap: .35rem; padding: .85rem 3.75rem .6rem; }
   .marca__nomes { font-size: 2rem; }
   .marca { max-height: 90px; overflow: hidden; transition: max-height .3s ease, opacity .25s ease; }
-  .menu { flex: none; justify-content: center; }
+  /* Se ainda assim faltar espaço (ex.: fonte aumentada no navegador), quebra a linha em vez de cortar */
+  .menu { flex: none; max-width: 100%; justify-content: center; flex-wrap: wrap; gap: .15rem calc(var(--f) * 1.6); }
+  .menu > li > a, .menu .rotulo-sub {
+    font-size: calc(.75rem + var(--f) * 1.44);
+    letter-spacing: calc(.24px + var(--f) * .43);
+    padding-inline: calc(5px + var(--f) * 3);
+  }
+  .menu .caret { padding-inline: 0 calc(2px + var(--f) * 1.2); }
+  .menu a.cta { margin-left: calc(4px + var(--f) * 2.4); padding-inline: calc(12px + var(--f) * 5.6); }
   .topo.compacto { min-height: 0; padding-top: .55rem; }
   .topo.compacto .marca { max-height: 0; opacity: 0; }
-  .topo__canto { transition: width .3s ease; }
+  .topo__canto { width: calc(56px + var(--f) * 28); transition: width .3s ease; }
   .topo.compacto .topo__canto { width: 56px; }
 }
 
