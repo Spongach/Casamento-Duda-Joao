@@ -5,9 +5,6 @@ import { iniciaAcesso } from "./auth.js";
 import { loginDoUsuario } from "./usuario-padrinho.js";
 import { localPadrao } from "./geral-padrinhos-admin.js";
 
-const BUCKET = "padrinhos";
-const urlFoto = (caminho) => supabase.storage.from(BUCKET).getPublicUrl(caminho).data.publicUrl;
-
 let eu = null; // perfil (tabela perfis)
 
 iniciaAcesso({
@@ -23,7 +20,7 @@ iniciaAcesso({
     $("saudacao").textContent = `Olá, ${nome}!`;
     await pedeContato(nome);
     $("telaPainel").hidden = false;
-    await Promise.all([mostraRecado(area), carregaOrientacoes(nome, area?.orientacoes, error), carregaGeral(), carregaPerfil()]);
+    await Promise.all([mostraFotos(nome, area), carregaOrientacoes(nome, area?.orientacoes, error), carregaGeral()]);
   },
 });
 
@@ -65,21 +62,29 @@ async function pedeContato(nome) {
 }
 
 // ---------- Fotos e texto dos noivos pra este casal ----------
-async function mostraRecado(area) {
-  if (!area?.mensagem && !area?.fotos?.length) return;
+// No topo vai a foto do Time do casamento. Se não tiver, vai a primeira da Configuração
+// (que então sai do recado, pra não aparecer duas vezes).
+async function mostraFotos(nome, area) {
+  const { data: site } = await supabase.from("padrinhos_site").select("foto").eq("id", eu.id).maybeSingle();
   let links = [];
-  if (area.fotos?.length) {
+  if (area?.fotos?.length) {
     // Bucket privado: o link é temporário (1 hora) e só este casal consegue gerar
     const { data } = await supabase.storage.from("padrinhos-area").createSignedUrls(area.fotos, 3600);
     links = (data ?? []).map((a) => a.signedUrl).filter(Boolean);
   }
-  if (!area.mensagem && !links.length) return;
+  const topo = site?.foto ? supabase.storage.from("padrinhos").getPublicUrl(site.foto).data.publicUrl : links.shift();
+  if (topo) {
+    $("fotoTopo").src = topo;
+    $("fotoTopo").alt = `Foto de ${nome}`;
+    $("fotoTopo").hidden = false;
+  }
+  if (!area?.mensagem && !links.length) return;
   $("recadoFotos").classList.toggle("recado-noivos__fotos--uma", links.length === 1);
   $("recadoFotos").replaceChildren(
     ...links.map((url, n) => el("a", { href: url, target: "_blank", rel: "noopener", title: "Abrir a foto inteira" },
       el("img", { src: url, alt: `Foto ${n + 1} enviada pelos noivos` })))
   );
-  $("recadoTexto").textContent = area.mensagem ?? "";
+  $("recadoTexto").textContent = area?.mensagem ?? "";
   $("recadoNoivos").hidden = false;
 }
 
@@ -150,29 +155,4 @@ function desenhaLugar(secao, titulo, d, foto = "") {
       d.texto ? el("p", { className: "geral-padrinhos__texto", textContent: d.texto }) : null)
   );
   secao.hidden = false;
-}
-
-// ---------- O casal na página Time do casamento (só leitura: quem configura são os noivos) ----------
-async function carregaPerfil() {
-  const { data: p, error } = await supabase.from("padrinhos_site").select("*").eq("id", eu.id).maybeSingle();
-  const caixa = $("meuPerfil");
-  if (error) {
-    caixa.replaceChildren(el("p", { className: "erro", textContent: "Não foi possível carregar o perfil agora. Tente recarregar a página." }));
-    return;
-  }
-  if (!p) {
-    caixa.replaceChildren(el("p", { className: "dica", textContent: "Os noivos ainda vão montar o perfil. Logo ele aparece aqui." }));
-    return;
-  }
-  const redes = [p.instagram && `Instagram: ${p.instagram}`, p.tiktok && `TikTok: ${p.tiktok}`, p.facebook && `Facebook: ${p.facebook}`, p.outro_link && p.outro_link].filter(Boolean);
-  caixa.replaceChildren(
-    ...(p.foto ? [el("img", { src: urlFoto(p.foto), alt: `Foto de ${p.nome}` })] : []),
-    el("div", {},
-      el("strong", { textContent: p.nome }),
-      p.relacao ? el("p", { className: "meu-perfil__relacao", textContent: p.relacao }) : null,
-      p.texto ? el("p", { textContent: p.texto }) : null,
-      redes.length ? el("p", { className: "dica", textContent: redes.join(" · ") }) : null,
-      !p.visivel || p.oculto_pelo_casal ? el("p", { className: "dica", textContent: "Por enquanto o perfil está escondido do site." }) : null
-    )
-  );
 }
