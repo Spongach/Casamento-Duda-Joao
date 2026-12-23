@@ -207,7 +207,7 @@ h3 { font-family: var(--fonte-subtitulo); font-weight: 400; font-size: 1.6rem; l
 a { color: var(--marsala); }
 
 /* Divisor ornamental depois dos títulos de página e seções */
-.titulo-pagina::after, .grupo > h2::after, .local h2::after, #traje h2::after {
+.titulo-pagina::after, .grupo > h2::after, .local h2::after {
   content: "❦"; display: block; margin: .5rem auto 0; font-size: 1.2rem; color: var(--cor-secundaria); letter-spacing: 0;
 }
 
