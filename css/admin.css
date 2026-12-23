@@ -203,3 +203,4 @@ fieldset.repetidor .perfil-foto__escolher { justify-self: start; }
 .geral-padrinhos__cartao h4 { font-family: var(--fonte-menu); font-weight: 600; letter-spacing: .05em; color: var(--bordo); font-size: 1.15rem; margin-bottom: .3rem; }
 .geral-padrinhos__quando { color: var(--marsala); font-weight: 600; margin-bottom: .5rem; }
 .geral-padrinhos__texto { white-space: pre-line; max-width: 65ch; margin: 1.2rem auto 0; }
+#cfgContato { overflow-wrap: anywhere; margin-bottom: .5rem; }

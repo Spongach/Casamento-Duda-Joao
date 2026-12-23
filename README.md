@@ -31,6 +31,7 @@ js/auth.js          login compartilhado (checa o papel: casal ou padrinho), troc
 js/pages/*.js       lógica de cada página
 js/admin.js         lógica da área dos noivos
 js/padrinhos.js     lógica da área dos padrinhos (só leitura)
+js/usuario-padrinho.js  transforma o usuário dos padrinhos no login do Supabase
 js/geral-padrinhos-admin.js  painel: localização e almoço, iguais pra todos os padrinhos
 js/config-padrinho-admin.js  painel: configuração de cada casal (fotos, texto, orientações, acesso)
 js/supabase.js      cliente Supabase
@@ -49,7 +50,7 @@ Cada pessoa que faz login tem um **papel** na tabela `perfis`:
 | Papel      | Entra em       | O que pode                                                                 |
 |------------|----------------|----------------------------------------------------------------------------|
 | `casal`    | `/admin/`      | Tudo: gerir padrinhos, orientações, presentes, RSVP, recados, achados      |
-| `padrinho` | `/padrinhos/`  | Só ver: fotos, texto e orientações que os noivos colocaram pra eles, orientações gerais e como aparecem no site |
+| `padrinho` | `/padrinhos/`  | Só ver: fotos, texto e orientações que os noivos colocaram pra eles, orientações gerais e como aparecem no site. Só preenchem o e-mail de contato, uma vez |
 
 - Quem tenta entrar na porta errada é barrado (e a sessão é encerrada).
 - No menu do site há "Acesso" > "Área dos padrinhos" / "Área dos noivos".
@@ -129,8 +130,10 @@ Se o aviso falhar, a confirmação do convidado é salva normalmente. Erros apar
 
 ## Fluxos
 
-- **Padrinhos**: painel > Padrinhos > preencher nomes do casal, e-mail e senha (ou "Gerar senha") > Criar casal.
-  Aparece uma mensagem pronta com link, e-mail e senha: é só copiar e mandar (um acesso por casal).
+- **Padrinhos**: painel > Padrinhos > preencher nome (casal ou pessoa), usuário e senha (ou "Gerar senha") > Criar acesso.
+  Aparece uma mensagem pronta com link, usuário e senha: é só copiar e mandar (um acesso por casal).
+  No primeiro acesso a área pede um **e-mail de contato** (obrigatório), que aparece na lista e na Configuração.
+  O Supabase guarda o usuário como `usuario@padrinhos.invalid` (`js/usuario-padrinho.js`); ninguém vê isso na tela.
   Na lista, o botão **Configuração** abre tudo daquele casal: fotos, texto e orientações (privados, só eles veem),
   o perfil da página Time do casamento (público) e o acesso (nova senha, desativar, excluir).
   Embaixo da lista ficam a **Localização** (começa igual à da página inicial, `content.js`) e o

@@ -153,7 +153,7 @@
       <section id="aba-padrinhos" class="aba" hidden>
         <h2>Padrinhos e madrinhas</h2>
         <div id="credenciais" class="credenciais" hidden>
-          <strong>Pronto! Envie estas informações pro casal:</strong>
+          <strong>Pronto! Envie estas informações pra eles:</strong>
           <pre id="credenciaisTexto"></pre>
           <button type="button" id="btnCopiar" class="sec">Copiar</button>
         </div>
@@ -161,18 +161,18 @@
 
         <!-- Tela 1: criar casal + lista -->
         <div id="padLista">
-          <p class="dica">Criem um acesso pra cada casal de padrinhos e enviem o link, o e-mail e a senha. Depois, cliquem em “Configuração” pra colocar as fotos, o texto e as orientações que aparecem na área deles. Eles só veem, não mudam nada. Link da área: <b id="linkPadrinhos"></b></p>
+          <p class="dica">Criem um acesso pra cada casal (ou pra um padrinho sozinho) e enviem o link, o usuário e a senha. No primeiro acesso eles informam um e-mail de contato, que aparece aqui. Depois, cliquem em “Configuração” pra colocar as fotos, o texto e as orientações que aparecem na área deles. Link da área: <b id="linkPadrinhos"></b></p>
           <form id="formPadrinho" class="form">
-            <input id="padNome" placeholder="Nomes do casal (ex: Ana e Carlos)" required maxlength="80" autocomplete="off">
-            <input id="padEmail" type="email" placeholder="E-mail pra entrar (um por casal)" required autocomplete="off">
+            <input id="padNome" placeholder="Nome do casal ou da pessoa (ex: Ana e Carlos)" required maxlength="80" autocomplete="off">
+            <input id="padUsuario" placeholder="Usuário pra entrar (ex: anaecarlos)" required maxlength="30" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">
             <div class="linha-campo">
               <input id="padSenha" type="text" placeholder="Senha (mín. 8 caracteres)" required minlength="8" maxlength="72" autocomplete="off">
               <button type="button" id="btnGerarSenha" class="sec">Gerar senha</button>
             </div>
-            <button type="submit">Criar casal</button>
+            <button type="submit">Criar acesso</button>
             <p id="padMsg" role="alert"></p>
           </form>
-          <h3>Casais de padrinhos</h3>
+          <h3>Padrinhos cadastrados</h3>
           <ul id="listaPadrinhos" class="lista"></ul>
 
           <h3>Igual para todos os padrinhos</h3>
@@ -203,14 +203,15 @@
           </details>
         </div>
 
-        <!-- Tela 2: configuração de um casal -->
+        <!-- Tela 2: configuração de um cadastro -->
         <div id="padConfig" class="pad-config" hidden>
           <button type="button" id="cfgVoltar" class="sec"><span aria-hidden="true">←</span> Voltar pra lista</button>
           <h3 id="cfgTitulo" tabindex="-1"></h3>
+          <div id="cfgContato" class="linha-acoes"></div>
 
           <form id="formAreaPadrinho" class="form">
-            <p class="dica">Isto aparece na área dos padrinhos, e só este casal vê.</p>
-            <label class="campo-rotulo" for="cfgNome">Nomes do casal</label>
+            <p class="dica">Isto aparece na área dos padrinhos, e só eles veem.</p>
+            <label class="campo-rotulo" for="cfgNome">Nome (casal ou pessoa)</label>
             <input id="cfgNome" required maxlength="80" autocomplete="off">
             <fieldset class="repetidor">
               <legend>Fotos</legend>
@@ -259,7 +260,7 @@
           </details>
 
           <details class="conta">
-            <summary>Acesso (e-mail, senha, excluir)</summary>
+            <summary>Acesso (usuário, senha, excluir)</summary>
             <p id="cfgAcesso" class="pad-config__acesso"></p>
             <div id="cfgAcoes" class="linha-acoes"></div>
           </details>
@@ -269,7 +270,7 @@
       <!-- Orientações para os padrinhos -->
       <section id="aba-orientacoes" class="aba" hidden>
         <h2>Orientações para todos os padrinhos</h2>
-        <p class="dica">O que for só de um casal vai na aba Padrinhos, em “Configuração”. Aqui tudo entra como <b>rascunho</b>. Os padrinhos só veem depois de clicar em “Publicar”. Dá pra colocar fotos em cada orientação (só os padrinhos logados conseguem ver).</p>
+        <p class="dica">O que for só de um casal ou padrinho vai na aba Padrinhos, em “Configuração”. Aqui tudo entra como <b>rascunho</b>. Os padrinhos só veem depois de clicar em “Publicar”. Dá pra colocar fotos em cada orientação (só os padrinhos logados conseguem ver).</p>
         <form id="formOrientacao" class="form">
           <input id="oriTitulo" placeholder="Título (ex: Como se vestir no dia)" required maxlength="120">
           <textarea id="oriTexto" placeholder="Texto" rows="6" maxlength="5000"></textarea>

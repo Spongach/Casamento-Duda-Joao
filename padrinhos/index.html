@@ -30,15 +30,35 @@
       <img class="login__arabesco" src="../assets/ornamentos/mj-verde.webp" alt="">
       <h1>Área dos padrinhos</h1>
       <p class="login__sub">Maria &amp; João • 10.10.2027</p>
-      <p class="login__intro">Entre com o e-mail e a senha que os noivos enviaram.</p>
+      <p class="login__intro">Entre com o usuário e a senha que os noivos enviaram.</p>
 
       <form id="formLogin">
-        <input type="email" id="loginEmail" placeholder="E-mail" required autocomplete="username">
+        <input type="text" id="loginEmail" placeholder="Usuário" aria-label="Usuário" required autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false">
         <input type="password" id="loginSenha" placeholder="Senha" required autocomplete="current-password">
         <button type="submit">Entrar</button>
         <p id="loginErro" class="erro" role="alert"></p>
       </form>
       <p class="voltar"><a href="../index.html"><span aria-hidden="true">←</span> Voltar ao site</a></p>
+    </div>
+  </section>
+
+  <!-- Primeiro acesso: pede o e-mail de contato antes de abrir a área -->
+  <section id="telaContato" class="login" hidden>
+    <div class="login__cartao">
+      <span class="login__voluta login__voluta--se" aria-hidden="true"></span>
+      <span class="login__voluta login__voluta--sd" aria-hidden="true"></span>
+      <span class="login__voluta login__voluta--ie" aria-hidden="true"></span>
+      <span class="login__voluta login__voluta--id" aria-hidden="true"></span>
+
+      <img class="login__arabesco" src="../assets/ornamentos/mj-verde.webp" alt="">
+      <h1 id="contatoSaudacao" tabindex="-1"></h1>
+      <p class="login__intro">Antes de entrar, deixe um e-mail de contato. É por ele que os noivos vão enviar avisos e novidades do casamento.</p>
+
+      <form id="formContato">
+        <input type="email" id="contatoEmail" placeholder="E-mail de contato" aria-label="E-mail de contato" required maxlength="254" autocomplete="email">
+        <button type="submit">Continuar</button>
+        <p id="contatoErro" class="erro" role="alert"></p>
+      </form>
     </div>
   </section>
 
@@ -69,8 +89,8 @@
       <section id="geralAlmoco" class="geral-padrinhos" hidden></section>
 
       <section class="perfil-site">
-        <h3>Vocês no site</h3>
-        <p class="dica">É assim que vocês aparecem pros convidados na página <a href="../homenagens.html#padrinhos" target="_blank" rel="noopener">Time do casamento</a>. Se quiserem mudar alguma coisa, é só falar com os noivos.</p>
+        <h3>Perfil no site</h3>
+        <p class="dica">É isto que aparece pros convidados na página <a href="../homenagens.html#padrinhos" target="_blank" rel="noopener">Time do casamento</a>. Pra mudar alguma coisa, é só falar com os noivos.</p>
         <div id="meuPerfil" class="meu-perfil"></div>
       </section>
     </main>

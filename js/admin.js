@@ -10,6 +10,7 @@ import { iniciaQrCode } from "./qrcode-admin.js";
 import { iniciaSobre, carregaSobre } from "./sobre-admin.js";
 import { abreImagem, reduz } from "./reduz-foto.js";
 import { iniciaConfigPadrinho, abreConfigPadrinho } from "./config-padrinho-admin.js";
+import { limpaUsuario, usuarioOk, loginDoUsuario, usuarioDoLogin } from "./usuario-padrinho.js";
 import { iniciaGeralPadrinhos, carregaGeralPadrinhos } from "./geral-padrinhos-admin.js";
 import { ligaUploadFoto, atualizaPreviaFoto } from "./foto-url.js";
 
@@ -63,10 +64,10 @@ async function gerir(acao, dados = {}) {
   return data ?? { ok: false, erro: "Resposta vazia do servidor." };
 }
 
-function mostraCredenciais(nome, email, senha) {
+function mostraCredenciais(nome, usuario, senha) {
   const link = new URL("../padrinhos/", location.href).href;
   $("credenciaisTexto").textContent =
-    `Olá, ${nome}! Este é o acesso de vocês à área dos padrinhos:\nLink: ${link}\nE-mail: ${email}\nSenha: ${senha}`;
+    `Olá, ${nome}! Este é o acesso à área dos padrinhos:\nLink: ${link}\nUsuário: ${usuario}\nSenha: ${senha}`;
   $("btnCopiar").textContent = "Copiar";
   $("credenciais").hidden = false;
   $("credenciais").scrollIntoView({ behavior: "smooth", block: "center" });
@@ -83,43 +84,60 @@ $("btnCopiar").addEventListener("click", async () => {
 
 $("btnGerarSenha").addEventListener("click", () => { $("padSenha").value = geraSenha(); });
 
+// Sugere o usuário enquanto digitam o nome ("Ana e Carlos" -> "anaecarlos"), até mexerem no campo
+let usuarioSugerido = "";
+$("padNome").addEventListener("input", () => {
+  if ($("padUsuario").value !== usuarioSugerido) return;
+  usuarioSugerido = limpaUsuario($("padNome").value).slice(0, 30);
+  $("padUsuario").value = usuarioSugerido;
+});
+
 $("formPadrinho").addEventListener("submit", async (ev) => {
   ev.preventDefault();
   const msg = $("padMsg");
   msg.textContent = "";
   msg.className = "erro";
   const enviar = ev.target.querySelector("button[type=submit]");
-  enviar.disabled = true;
 
   const nome = $("padNome").value.trim();
-  const email = $("padEmail").value.trim().toLowerCase();
+  const usuario = limpaUsuario($("padUsuario").value);
+  $("padUsuario").value = usuario; // mostra como ficou, sem espaço nem acento
+  if (!usuarioOk(usuario)) { msg.textContent = "O usuário precisa ter de 3 a 30 letras ou números, sem espaço (pode usar ponto, traço e _ no meio)."; return; }
+  const email = loginDoUsuario(usuario);
+  enviar.disabled = true;
   const senha = $("padSenha").value;
   const r = await gerir("criar", { nome, email, senha });
   enviar.disabled = false;
-  if (!r.ok) { msg.textContent = r.erro; return; }
+  if (!r.ok) {
+    msg.textContent = /já existe/i.test(r.erro) ? `O usuário "${usuario}" já existe. Escolham outro.` : r.erro;
+    return;
+  }
 
   ev.target.reset();
+  usuarioSugerido = "";
   // Já abre a configuração do casal, com os dados de acesso no topo pra copiar
-  if (r.id) abreConfigPadrinho({ perfil: { id: r.id, nome, email, ativo: true }, area: null, site: null, nome });
-  mostraCredenciais(nome, email, senha);
+  if (r.id) abreConfigPadrinho({ perfil: { id: r.id, nome, email, ativo: true }, area: null, site: null, contato: null, nome });
+  mostraCredenciais(nome, usuario, senha);
   carregaPadrinhos();
 });
 
 async function carregaPadrinhos() {
-  const [{ data, error }, { data: sites }, { data: areas }] = await Promise.all([
+  const [{ data, error }, { data: sites }, { data: areas }, { data: contatos }] = await Promise.all([
     supabase.from("perfis").select("*").eq("papel", "padrinho").order("nome"),
     supabase.from("padrinhos_site").select("*"),
     supabase.from("padrinhos_area").select("*"),
+    supabase.from("padrinhos_contato").select("*"),
   ]);
   if (error) return;
   const siteDe = new Map((sites ?? []).map((s) => [s.id, s]));
   const areaDe = new Map((areas ?? []).map((a) => [a.id, a]));
+  const contatoDe = new Map((contatos ?? []).map((c) => [c.id, c.email]));
   const casais = data.map((perfil) => {
     const area = areaDe.get(perfil.id) ?? null;
-    return { perfil, area, site: siteDe.get(perfil.id) ?? null, nome: area?.nome || perfil.nome };
+    return { perfil, area, site: siteDe.get(perfil.id) ?? null, contato: contatoDe.get(perfil.id) ?? null, nome: area?.nome || perfil.nome };
   });
   if (!casais.length) {
-    $("listaPadrinhos").replaceChildren(el("li", {}, el("div", { textContent: "Nenhum casal criado ainda." })));
+    $("listaPadrinhos").replaceChildren(el("li", {}, el("div", { textContent: "Nenhum acesso criado ainda." })));
     return;
   }
   const falta = ({ area }) => [
@@ -135,7 +153,8 @@ async function carregaPadrinhos() {
           el("strong", { textContent: c.nome }),
           " ",
           el("span", { className: `badge ${c.perfil.ativo ? "ativo" : "inativo"}`, textContent: c.perfil.ativo ? "Ativo" : "Desativado" }),
-          el("p", { textContent: c.perfil.email }),
+          el("p", { textContent: `Usuário: ${usuarioDoLogin(c.perfil.email)}` }),
+          el("p", { textContent: `E-mail de contato: ${c.contato ?? "ainda não informado"}` }),
           el("small", { textContent: pendente.length ? `Falta colocar: ${pendente.join(", ")}` : "Área completa" })
         ),
         el("div", { className: "acoes" }, botao("Configuração", () => abreConfigPadrinho(c)))

@@ -5,6 +5,7 @@
 import { supabase } from "./supabase.js";
 import { $, el } from "./site.js";
 import { geraSenha } from "./auth.js";
+import { usuarioDoLogin } from "./usuario-padrinho.js";
 import { abreImagem, reduz } from "./reduz-foto.js";
 import { iniciaPerfilPadrinho, preenchePerfilPadrinho } from "./perfil-padrinho-admin.js";
 
@@ -12,7 +13,7 @@ const BUCKET = "padrinhos-area";
 const FOTO = { lado: 1600, qualidade: 0.85 };
 const MAX_FOTOS = 10;
 
-let casal = null;       // { perfil, area, site, nome } do casal aberto
+let casal = null;       // { perfil, area, site, contato, nome } do cadastro aberto
 let fotosSalvas = [];   // [{ caminho, url }]
 let fotosNovas = [];    // [{ blob, url }] reduzidas aqui, ainda não enviadas
 let mudouArea = false;  // tem algo digitado/escolhido e não salvo?
@@ -32,9 +33,30 @@ function desenhaFotos() {
   );
 }
 
+// E-mail que eles informaram no primeiro acesso (tabela padrinhos_contato)
+function desenhaContato() {
+  const { contato, perfil } = casal;
+  if (!contato) {
+    $("cfgContato").replaceChildren(el("span", { textContent: "E-mail de contato: ainda não informado. Eles preenchem no primeiro acesso." }));
+    return;
+  }
+  $("cfgContato").replaceChildren(
+    el("span", {}, "E-mail de contato: ", el("a", { href: `mailto:${contato}`, textContent: contato })),
+    botao("Pedir de novo", async () => {
+      if (!confirm(`Apagar o e-mail ${contato}? No próximo acesso, ${casal.nome} vai precisar informar outro.`)) return;
+      const alvo = casal;
+      const { error } = await supabase.from("padrinhos_contato").delete().eq("id", perfil.id);
+      if (error) return alert("Não foi possível apagar: " + error.message);
+      alvo.contato = null;
+      if (casal === alvo) desenhaContato();
+      acoes.recarrega();
+    })
+  );
+}
+
 function desenhaAcesso() {
   const { perfil } = casal;
-  $("cfgAcesso").textContent = `E-mail: ${perfil.email}. ${perfil.ativo ? "Acesso ativo." : "Acesso desativado: o casal não consegue entrar."}`;
+  $("cfgAcesso").textContent = `Usuário: ${usuarioDoLogin(perfil.email)}. ${perfil.ativo ? "Acesso ativo." : "Acesso desativado: eles não conseguem entrar."}`;
   $("cfgAcoes").replaceChildren(
     botao("Nova senha", async () => {
       const digitada = prompt(`Nova senha para ${casal.nome} (mín. 8 caracteres).\nDeixe em branco para gerar uma automaticamente:`);
@@ -42,18 +64,18 @@ function desenhaAcesso() {
       const senha = digitada === "" ? geraSenha() : digitada;
       const r = await acoes.gerir("redefinir_senha", { id: perfil.id, senha });
       if (!r.ok) return alert(r.erro);
-      acoes.mostraCredenciais(casal.nome, perfil.email, senha);
+      acoes.mostraCredenciais(casal.nome, usuarioDoLogin(perfil.email), senha);
     }),
     botao(perfil.ativo ? "Desativar acesso" : "Reativar acesso", async () => {
-      if (perfil.ativo && !confirm(`Desativar o acesso de ${casal.nome}? O casal deixa de conseguir entrar (dá pra reativar depois).`)) return;
+      if (perfil.ativo && !confirm(`Desativar o acesso de ${casal.nome}? Eles deixam de conseguir entrar (dá pra reativar depois).`)) return;
       const r = await acoes.gerir("definir_ativo", { id: perfil.id, ativo: !perfil.ativo });
       if (!r.ok) return alert(r.erro);
       perfil.ativo = !perfil.ativo;
       desenhaAcesso();
       acoes.recarrega();
     }),
-    botao("Excluir casal", async () => {
-      if (!confirm(`Excluir ${casal.nome}? O acesso, as fotos e os textos deles somem. Isso não dá pra desfazer.`)) return;
+    botao("Excluir acesso", async () => {
+      if (!confirm(`Excluir ${casal.nome}? O acesso, as fotos, os textos e o e-mail de contato deles somem. Isso não dá pra desfazer.`)) return;
       const { nome } = casal;
       // Lista os arquivos do casal nos dois buckets antes, pra não sobrar foto perdida
       const arquivos = await Promise.all([BUCKET, "padrinhos"].map(async (bucket) => {
@@ -65,7 +87,7 @@ function desenhaAcesso() {
       await Promise.all(arquivos.filter((a) => a.caminhos.length).map((a) => supabase.storage.from(a.bucket).remove(a.caminhos)));
       fecha();
       $("credenciais").hidden = true;
-      $("padAviso").textContent = `${nome}: casal excluído.`;
+      $("padAviso").textContent = `${nome}: acesso excluído.`;
       acoes.recarrega();
     })
   );
@@ -92,6 +114,7 @@ export async function abreConfigPadrinho(dados) {
   mudouArea = mudouSite = false;
   desenhaFotos();
   preenchePerfilPadrinho({ id: perfil.id, nome: dados.nome }, site);
+  desenhaContato();
   desenhaAcesso();
   $("padConfig").querySelectorAll("details").forEach((d) => { d.open = false; });
   $("padLista").hidden = true;
@@ -182,7 +205,7 @@ export function iniciaConfigPadrinho(doPainel) {
     msg.textContent = "";
     for (const arquivo of arquivos) {
       if (fotosSalvas.length + fotosNovas.length >= MAX_FOTOS) {
-        msg.textContent = `Cabem até ${MAX_FOTOS} fotos por casal. Tirem alguma pra colocar outra.`;
+        msg.textContent = `Cabem até ${MAX_FOTOS} fotos por acesso. Tirem alguma pra colocar outra.`;
         break;
       }
       try {
