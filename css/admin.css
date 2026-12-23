@@ -195,3 +195,11 @@ fieldset.repetidor .perfil-foto__escolher { justify-self: start; }
 .recado-noivos__fotos--uma img { aspect-ratio: auto; max-height: 520px; object-fit: contain; }
 .recado-noivos__texto { white-space: pre-line; overflow-wrap: anywhere; max-width: 60ch; margin: 0 auto; }
 .recado-noivos__texto:empty { display: none; }
+
+/* Área dos padrinhos: localização e almoço (iguais pra todos) */
+.geral-padrinhos { margin-top: 2.5rem; }
+.geral-padrinhos__cartao { background: var(--cor-card); border: 1px solid var(--cor-borda); border-radius: var(--raio); padding: 1.1rem 1.25rem 1.4rem; box-shadow: var(--sombra); text-align: center; overflow-wrap: anywhere; }
+.geral-padrinhos__cartao img { display: block; width: 100%; max-height: 360px; object-fit: cover; border-radius: 4px; margin-bottom: 1rem; }
+.geral-padrinhos__cartao h4 { font-family: var(--fonte-menu); font-weight: 600; letter-spacing: .05em; color: var(--bordo); font-size: 1.15rem; margin-bottom: .3rem; }
+.geral-padrinhos__quando { color: var(--marsala); font-weight: 600; margin-bottom: .5rem; }
+.geral-padrinhos__texto { white-space: pre-line; max-width: 65ch; margin: 1.2rem auto 0; }

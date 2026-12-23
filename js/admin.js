@@ -10,6 +10,7 @@ import { iniciaQrCode } from "./qrcode-admin.js";
 import { iniciaSobre, carregaSobre } from "./sobre-admin.js";
 import { abreImagem, reduz } from "./reduz-foto.js";
 import { iniciaConfigPadrinho, abreConfigPadrinho } from "./config-padrinho-admin.js";
+import { iniciaGeralPadrinhos, carregaGeralPadrinhos } from "./geral-padrinhos-admin.js";
 import { ligaUploadFoto, atualizaPreviaFoto } from "./foto-url.js";
 
 const botao = (texto, onClick, classe = "") =>
@@ -26,7 +27,7 @@ iniciaAcesso({
     $("linkPadrinhos").textContent = new URL("../padrinhos/", location.href).href;
     await Promise.all([
       carregaPadrinhos(), carregaOrientacoes(), carregaIdeias(), carregaPresentes(),
-      carregaRsvp(), carregaRecados(), carregaAchados(), carregaFinanceiro(), carregaConvidados(), carregaGaleria(), carregaAvisos(), carregaSobre(),
+      carregaRsvp(), carregaRecados(), carregaAchados(), carregaFinanceiro(), carregaConvidados(), carregaGaleria(), carregaAvisos(), carregaSobre(), carregaGeralPadrinhos(),
     ]);
   },
 });
@@ -38,6 +39,7 @@ iniciaQrCode();
 iniciaAvisos();
 iniciaSobre();
 iniciaConfigPadrinho({ gerir, mostraCredenciais, recarrega: carregaPadrinhos });
+iniciaGeralPadrinhos();
 ligaUploadFoto($("presImagem"), "presentes");
 ligaUploadFoto($("achImagem"), "achados", { lado: 1000 });
 

@@ -146,6 +146,24 @@ drop policy if exists "noivos gerenciam a area dos padrinhos" on padrinhos_area;
 create policy "noivos gerenciam a area dos padrinhos" on padrinhos_area
   for all using (is_admin()) with check (is_admin());
 
+-- Igual pra TODOS os padrinhos: 'local' (localização do casamento) e 'almoco' (almoço do
+-- dia seguinte). Só padrinhos logados e os noivos leem; só os noivos escrevem.
+create table if not exists padrinhos_geral (
+  chave text primary key check (chave in ('local', 'almoco')),
+  quando text check (quando is null or char_length(quando) <= 120),
+  nome text check (nome is null or char_length(nome) <= 120),
+  endereco text check (endereco is null or char_length(endereco) <= 300),
+  maps_url text check (maps_url is null or (maps_url ~* '^https://' and char_length(maps_url) <= 800)),
+  texto text check (texto is null or char_length(texto) <= 3000)
+);
+alter table padrinhos_geral enable row level security;
+drop policy if exists "noivos e padrinhos veem o geral" on padrinhos_geral;
+create policy "noivos e padrinhos veem o geral" on padrinhos_geral
+  for select using (is_admin() or papel_atual() = 'padrinho');
+drop policy if exists "noivos gerenciam o geral" on padrinhos_geral;
+create policy "noivos gerenciam o geral" on padrinhos_geral
+  for all using (is_admin()) with check (is_admin());
+
 -- ============ IDEIAS (privado do casal) ============
 create table if not exists ideias (
   id uuid primary key default gen_random_uuid(),

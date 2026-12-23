@@ -1,6 +1,8 @@
+import { CONTENT } from "../content.js";
 import { supabase } from "./supabase.js";
 import { $, el } from "./site.js";
 import { iniciaAcesso } from "./auth.js";
+import { localPadrao } from "./geral-padrinhos-admin.js";
 
 const BUCKET = "padrinhos";
 const urlFoto = (caminho) => supabase.storage.from(BUCKET).getPublicUrl(caminho).data.publicUrl;
@@ -14,7 +16,7 @@ iniciaAcesso({
     // Tudo aqui é só leitura: quem escreve são os noivos, pelo painel (aba Padrinhos > Configuração)
     const { data: area, error } = await supabase.from("padrinhos_area").select("*").eq("id", perfil.id).maybeSingle();
     $("saudacao").textContent = `Olá, ${area?.nome || perfil.nome}!`;
-    await Promise.all([mostraRecado(area), carregaOrientacoes(area?.orientacoes, error), carregaPerfil()]);
+    await Promise.all([mostraRecado(area), carregaOrientacoes(area?.orientacoes, error), carregaGeral(), carregaPerfil()]);
   },
 });
 
@@ -75,6 +77,35 @@ async function carregaOrientacoes(doCasal, erroCasal) {
       );
     })
   );
+}
+
+// ---------- Localização e almoço do dia seguinte (iguais pra todos os padrinhos) ----------
+async function carregaGeral() {
+  const { data } = await supabase.from("padrinhos_geral").select("*");
+  const de = new Map((data ?? []).map((r) => [r.chave, r]));
+  const local = de.get("local") ?? localPadrao();
+  // A foto é a do local da página inicial: se os noivos trocarem o local, ela sai
+  desenhaLugar($("geralLocal"), "Localização", local, local.nome === CONTENT.local.nome ? `../${CONTENT.local.foto}` : "");
+  desenhaLugar($("geralAlmoco"), "Almoço do dia seguinte", de.get("almoco"));
+}
+
+function desenhaLugar(secao, titulo, d, foto = "") {
+  if (!d || ![d.quando, d.nome, d.endereco, d.maps_url, d.texto].some(Boolean)) return;
+  const busca = encodeURIComponent([d.nome, d.endereco].filter(Boolean).join(", "));
+  const maps = d.maps_url || (d.endereco ? `https://www.google.com/maps/search/?api=1&query=${busca}` : "");
+  const waze = d.endereco === CONTENT.local.endereco ? CONTENT.local.wazeUrl : d.endereco ? `https://waze.com/ul?q=${busca}&navigate=yes` : "";
+  const link = (href, texto, classe) => (href ? el("a", { href, className: classe, textContent: texto, target: "_blank", rel: "noopener" }) : null);
+  secao.replaceChildren(
+    el("h3", { textContent: titulo }),
+    el("div", { className: "geral-padrinhos__cartao" },
+      foto ? el("img", { src: foto, alt: `Foto: ${d.nome}`, loading: "lazy" }) : null,
+      d.quando ? el("p", { className: "geral-padrinhos__quando", textContent: d.quando }) : null,
+      d.nome ? el("h4", { textContent: d.nome }) : null,
+      d.endereco ? el("p", { textContent: d.endereco }) : null,
+      maps || waze ? el("div", { className: "botoes" }, link(maps, "Abrir no Google Maps", "botao"), link(waze, "Abrir no Waze", "botao sec")) : null,
+      d.texto ? el("p", { className: "geral-padrinhos__texto", textContent: d.texto }) : null)
+  );
+  secao.hidden = false;
 }
 
 // ---------- O casal na página Time do casamento (só leitura: quem configura são os noivos) ----------

@@ -31,6 +31,7 @@ js/auth.js          login compartilhado (checa o papel: casal ou padrinho), troc
 js/pages/*.js       lógica de cada página
 js/admin.js         lógica da área dos noivos
 js/padrinhos.js     lógica da área dos padrinhos (só leitura)
+js/geral-padrinhos-admin.js  painel: localização e almoço, iguais pra todos os padrinhos
 js/config-padrinho-admin.js  painel: configuração de cada casal (fotos, texto, orientações, acesso)
 js/supabase.js      cliente Supabase
 js/qrcode-admin.js  aba "QR Code" do painel (cartão do convite + PNG/SVG pra gráfica)
@@ -132,6 +133,8 @@ Se o aviso falhar, a confirmação do convidado é salva normalmente. Erros apar
   Aparece uma mensagem pronta com link, e-mail e senha: é só copiar e mandar (um acesso por casal).
   Na lista, o botão **Configuração** abre tudo daquele casal: fotos, texto e orientações (privados, só eles veem),
   o perfil da página Time do casamento (público) e o acesso (nova senha, desativar, excluir).
+  Embaixo da lista ficam a **Localização** (começa igual à da página inicial, `content.js`) e o
+  **Almoço do dia seguinte**, iguais pra todos os padrinhos.
 - **Orientações para todos os padrinhos**: painel > Orientações > escrever (entra como rascunho) > Publicar.
   Só as publicadas aparecem na área dos padrinhos. A "Ordem" define a sequência (menor primeiro).
 - **Galeria de fotos**: painel > Galeria > escolher a seção > selecionar as fotos (várias de uma vez) > Enviar.

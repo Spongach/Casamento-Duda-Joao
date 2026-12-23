@@ -174,6 +174,33 @@
           </form>
           <h3>Casais de padrinhos</h3>
           <ul id="listaPadrinhos" class="lista"></ul>
+
+          <h3>Igual para todos os padrinhos</h3>
+          <details class="conta">
+            <summary>Localização do casamento</summary>
+            <form id="formGeralLocal" class="form">
+              <p class="dica">Já vem com o local da página inicial do site. O que mudar aqui muda só na área dos padrinhos.</p>
+              <input name="nome" aria-label="Nome do local" placeholder="Nome do local" required maxlength="120">
+              <input name="endereco" aria-label="Endereço" placeholder="Endereço" required maxlength="300">
+              <input name="maps_url" type="url" aria-label="Link do Google Maps" placeholder="Link do Google Maps (se deixar vazio, o botão usa o endereço)" maxlength="800">
+              <textarea name="texto" aria-label="Observações sobre o local" placeholder="Observações sobre o local (opcional)" rows="4" maxlength="3000"></textarea>
+              <button type="submit">Salvar localização</button>
+              <p role="alert"></p>
+            </form>
+          </details>
+          <details class="conta">
+            <summary>Almoço do dia seguinte</summary>
+            <form id="formGeralAlmoco" class="form">
+              <p class="dica">Só aparece pros padrinhos depois que vocês preencherem alguma coisa e salvarem.</p>
+              <input name="quando" aria-label="Quando" placeholder="Quando (ex: 11/10/2027, às 12h)" maxlength="120">
+              <input name="nome" aria-label="Onde" placeholder="Onde (ex: nome do restaurante ou casa)" maxlength="120">
+              <input name="endereco" aria-label="Endereço" placeholder="Endereço" maxlength="300">
+              <input name="maps_url" type="url" aria-label="Link do Google Maps" placeholder="Link do Google Maps (se deixar vazio, o botão usa o endereço)" maxlength="800">
+              <textarea name="texto" aria-label="Informações do almoço" placeholder="Informações do almoço" rows="5" maxlength="3000"></textarea>
+              <button type="submit">Salvar almoço</button>
+              <p role="alert"></p>
+            </form>
+          </details>
         </div>
 
         <!-- Tela 2: configuração de um casal -->
