@@ -128,6 +128,11 @@ label.check input { width: auto; }
   border: 1px solid rgba(192, 138, 144, .55);
 }
 
+/* No celular o menu de abas ocupa quase a tela toda: rola junto em vez de ficar fixo */
+@media (max-width: 700px) {
+  #telaPainel .admin__topo:has(.abas) { position: static; }
+}
+
 /* QR Code do convite */
 .qr-form label { font-family: var(--fonte-menu); font-size: .85rem; letter-spacing: .05em; }
 .qr-form .linha-campo { flex-wrap: wrap; }
@@ -140,6 +145,17 @@ label.check input { width: auto; }
 .qr-item small { opacity: .75; }
 .qr-aviso { margin-top: 1.25rem; }
 #qrDestino { overflow-wrap: anywhere; }
+
+/* Time do casamento */
+#formTime h3 { margin-top: 0; }
+#formTime, #cfgPerfilSite { scroll-margin-top: 12rem; } /* não ficar embaixo do menu fixo */
+.time-sem-foto { flex: 0 0 56px; height: 56px; display: grid; place-items: center; text-align: center; font-size: .7rem; line-height: 1.2; border: 1px dashed var(--cor-borda); border-radius: 8px; opacity: .75; }
+#aba-time .acoes button:disabled { opacity: .35; cursor: default; }
+@media (max-width: 700px) {
+  #formTime, #cfgPerfilSite { scroll-margin-top: 1rem; }
+  #aba-time .lista li { flex-wrap: wrap; }
+  #aba-time .lista .acoes { flex: 1 0 100%; justify-content: flex-start; }
+}
 
 /* Avisos por e-mail */
 #avMsg, #avTesteMsg { min-height: 1.2em; }

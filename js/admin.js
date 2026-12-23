@@ -11,6 +11,7 @@ import { iniciaSobre, carregaSobre } from "./sobre-admin.js";
 import { abreImagem, reduz } from "./reduz-foto.js";
 import { iniciaConfigPadrinho, abreConfigPadrinho } from "./config-padrinho-admin.js";
 import { limpaUsuario, usuarioOk, loginDoUsuario, usuarioDoLogin } from "./usuario-padrinho.js";
+import { iniciaTime, carregaTime, desenhaPadrinhosTime } from "./time-admin.js";
 import { iniciaGeralPadrinhos, carregaGeralPadrinhos } from "./geral-padrinhos-admin.js";
 import { ligaUploadFoto, atualizaPreviaFoto } from "./foto-url.js";
 
@@ -28,7 +29,7 @@ iniciaAcesso({
     $("linkPadrinhos").textContent = new URL("../padrinhos/", location.href).href;
     await Promise.all([
       carregaPadrinhos(), carregaOrientacoes(), carregaIdeias(), carregaPresentes(),
-      carregaRsvp(), carregaRecados(), carregaAchados(), carregaFinanceiro(), carregaConvidados(), carregaGaleria(), carregaAvisos(), carregaSobre(), carregaGeralPadrinhos(),
+      carregaRsvp(), carregaRecados(), carregaAchados(), carregaFinanceiro(), carregaConvidados(), carregaGaleria(), carregaAvisos(), carregaSobre(), carregaGeralPadrinhos(), carregaTime(),
     ]);
   },
 });
@@ -41,6 +42,7 @@ iniciaAvisos();
 iniciaSobre();
 iniciaConfigPadrinho({ gerir, mostraCredenciais, recarrega: carregaPadrinhos });
 iniciaGeralPadrinhos();
+iniciaTime({ recarregaPadrinhos: carregaPadrinhos });
 ligaUploadFoto($("presImagem"), "presentes");
 ligaUploadFoto($("achImagem"), "achados", { lado: 1000 });
 
@@ -136,6 +138,7 @@ async function carregaPadrinhos() {
     const area = areaDe.get(perfil.id) ?? null;
     return { perfil, area, site: siteDe.get(perfil.id) ?? null, contato: contatoDe.get(perfil.id) ?? null, nome: area?.nome || perfil.nome };
   });
+  desenhaPadrinhosTime(casais);
   if (!casais.length) {
     $("listaPadrinhos").replaceChildren(el("li", {}, el("div", { textContent: "Nenhum acesso criado ainda." })));
     return;

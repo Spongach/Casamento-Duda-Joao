@@ -121,39 +121,13 @@ export const CONTENT = {
   homenagens: {
     titulo: "Time do casamento",
     intro: "[TEXTO: pessoas especiais que fazem parte da nossa história]",
-    // id vira âncora (homenagens.html#padrinhos). Ordem: pais, avós, padrinhos. Adicione/remova pessoas à vontade.
+    // id vira âncora (homenagens.html#padrinhos). A ordem aqui é a ordem na página.
+    // As pessoas e as fotos vêm do painel (aba Time do casamento); grupo vazio não aparece.
     grupos: [
-      {
-        id: "pais-noivo",
-        titulo: "Pais do noivo",
-        pessoas: [
-          { nome: "[NOME]", relacao: "Pai", foto: "assets/homenagens/pai-noivo.jpg", texto: "[TEXTO]" },
-          { nome: "[NOME]", relacao: "Mãe", foto: "assets/homenagens/mae-noivo.jpg", texto: "[TEXTO]" },
-        ],
-      },
-      {
-        id: "pais-noiva",
-        titulo: "Pais da noiva",
-        pessoas: [
-          { nome: "[NOME]", relacao: "Pai", foto: "assets/homenagens/pai-noiva.jpg", texto: "[TEXTO]" },
-          { nome: "[NOME]", relacao: "Mãe", foto: "assets/homenagens/mae-noiva.jpg", texto: "[TEXTO]" },
-        ],
-      },
-      {
-        id: "avos",
-        titulo: "Avós",
-        pessoas: [
-          { nome: "[NOME]", relacao: "[Avó/Avô]", foto: "assets/homenagens/avo-1.jpg", texto: "[TEXTO]" },
-        ],
-      },
-      {
-        id: "padrinhos",
-        titulo: "Padrinhos e madrinhas",
-        pessoas: [
-          { nome: "[NOME]", relacao: "[Padrinho do noivo]", foto: "assets/homenagens/padrinho-1.jpg", texto: "[TEXTO CURTO SOBRE A IMPORTÂNCIA DESSA PESSOA]" },
-          { nome: "[NOME]", relacao: "[Madrinha da noiva]", foto: "assets/homenagens/madrinha-1.jpg", texto: "[TEXTO CURTO]" },
-        ],
-      },
+      { id: "pais-noivo", titulo: "Pais do noivo" },
+      { id: "pais-noiva", titulo: "Pais da noiva" },
+      { id: "avos", titulo: "Avós" },
+      { id: "padrinhos", titulo: "Padrinhos e madrinhas" },
     ],
   },
 

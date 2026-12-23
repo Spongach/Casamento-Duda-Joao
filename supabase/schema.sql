@@ -146,6 +146,24 @@ drop policy if exists "noivos gerenciam a area dos padrinhos" on padrinhos_area;
 create policy "noivos gerenciam a area dos padrinhos" on padrinhos_area
   for all using (is_admin()) with check (is_admin());
 
+-- Todo acesso de padrinhos já entra na página Time do casamento, só com o nome. Foto, texto
+-- e "esconder" ficam no painel. Usuário e e-mail NÃO são copiados: padrinhos_site é pública.
+create or replace function padrinho_entra_no_time() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  insert into padrinhos_site (id, nome) values (new.id, new.nome) on conflict (id) do nothing;
+  return new;
+end
+$$;
+drop trigger if exists padrinho_entra_no_time on perfis;
+create trigger padrinho_entra_no_time after insert on perfis
+  for each row when (new.papel = 'padrinho') execute function padrinho_entra_no_time();
+-- Acessos criados antes deste gatilho
+insert into padrinhos_site (id, nome)
+select p.id, coalesce(a.nome, p.nome) from perfis p left join padrinhos_area a on a.id = p.id
+where p.papel = 'padrinho'
+on conflict (id) do nothing;
+
 -- E-mail de contato que os padrinhos informam no primeiro acesso (obrigatório pra abrir a
 -- área). Não é o login: eles entram com usuário e senha. É a ÚNICA coisa que o padrinho
 -- grava, uma vez só. Se estiver errado, os noivos apagam no painel e a tela pede de novo.
@@ -606,6 +624,33 @@ create policy "casal envia fotos do site" on storage.objects
 drop policy if exists "casal apaga fotos do site" on storage.objects;
 create policy "casal apaga fotos do site" on storage.objects
   for delete to authenticated using (bucket_id = 'site' and public.is_admin());
+
+-- O Storage só apaga um arquivo se quem apaga também puder "ver" o registro dele
+drop policy if exists "casal ve arquivos do site" on storage.objects;
+create policy "casal ve arquivos do site" on storage.objects
+  for select to authenticated using (bucket_id = 'site' and public.is_admin());
+
+-- ============ TIME DO CASAMENTO: PAIS E AVÓS (editáveis pelo painel) ============
+-- Página homenagens.html. Os padrinhos não ficam aqui: vêm de padrinhos_site.
+-- grupo = id do grupo em content.js (homenagens.grupos). foto: caminho no bucket público "site".
+create table if not exists time_casamento (
+  id uuid primary key default gen_random_uuid(),
+  grupo text not null check (grupo in ('pais-noivo', 'pais-noiva', 'avos')),
+  nome text not null check (char_length(nome) between 1 and 80),
+  relacao text check (relacao is null or char_length(relacao) <= 80),
+  texto text check (texto is null or char_length(texto) <= 600),
+  foto text check (foto is null or char_length(foto) <= 200),
+  ordem int not null default 0,
+  visivel boolean not null default true,
+  created_at timestamptz not null default now()
+);
+alter table time_casamento enable row level security;
+drop policy if exists "ver time do casamento" on time_casamento;
+create policy "ver time do casamento" on time_casamento
+  for select using (visivel or is_admin());
+drop policy if exists "casal edita time do casamento" on time_casamento;
+create policy "casal edita time do casamento" on time_casamento
+  for all using (is_admin()) with check (is_admin());
 
 -- ============ AVISOS POR E-MAIL (novo RSVP e novo recado) ============
 -- Os e-mails que recebem os avisos ficam SÓ aqui no banco (o casal cadastra pelo

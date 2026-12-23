@@ -34,6 +34,7 @@ js/padrinhos.js     lógica da área dos padrinhos (só leitura)
 js/usuario-padrinho.js  transforma o usuário dos padrinhos no login do Supabase
 js/geral-padrinhos-admin.js  painel: localização e almoço, iguais pra todos os padrinhos
 js/config-padrinho-admin.js  painel: configuração de cada casal (fotos, texto, orientações, acesso)
+js/time-admin.js    painel: aba Time do casamento (pais e avós; padrinhos vêm dos acessos)
 js/supabase.js      cliente Supabase
 js/qrcode-admin.js  aba "QR Code" do painel (cartão do convite + PNG/SVG pra gráfica)
 js/vendor/qrcode.mjs gerador de QR Code (qrcode-generator, licença MIT), sem depender de CDN
@@ -140,6 +141,9 @@ Se o aviso falhar, a confirmação do convidado é salva normalmente. Erros apar
   **Almoço do dia seguinte**, iguais pra todos os padrinhos.
 - **Orientações para todos os padrinhos**: painel > Orientações > escrever (entra como rascunho) > Publicar.
   Só as publicadas aparecem na área dos padrinhos. A "Ordem" define a sequência (menor primeiro).
+- **Time do casamento**: painel > Time do casamento. Pais e avós são cadastrados ali (foto, nome, quem é, texto, ordem).
+  Os padrinhos entram sozinhos: cada acesso criado já aparece na página só com o nome (gatilho `padrinho_entra_no_time`);
+  "Foto e texto" completa o cartão e "Esconder" tira do site. Grupo sem ninguém não aparece na página.
 - **Galeria de fotos**: painel > Galeria > escolher a seção > selecionar as fotos (várias de uma vez) > Enviar.
   O navegador reduz cada foto (1600 px + miniatura de 600 px) antes de subir pro Storage do Supabase
   (bucket `galeria`, criado pelo `schema.sql`). Na lista dá pra pôr legenda, mudar a ordem, ocultar e excluir.
@@ -170,13 +174,13 @@ Se o aviso falhar, a confirmação do convidado é salva normalmente. Erros apar
 
 ## Ordem alfabética
 
-Presentes, lista de padrinhos/time, guia e achados são ordenados em A–Z automaticamente (função `ordena` em `js/site.js`).
-Menu, linha do tempo e seções da galeria seguem a ordem lógica de propósito.
+Presentes, lista de padrinhos, guia e achados são ordenados em A–Z automaticamente (função `ordena` em `js/site.js`).
+Pais e avós seguem a ordem escolhida no painel. Menu, linha do tempo e seções da galeria seguem a ordem lógica de propósito.
 
 ## Atualizou o código? Rode o schema de novo
 
 Sempre que o `supabase/schema.sql` mudar, cole ele inteiro no SQL Editor e rode (é seguro repetir).
-Esta versão adiciona as tabelas `avisos_emails` e `avisos_enviados` e os gatilhos de aviso por e-mail.
+Esta versão adiciona a tabela `time_casamento` e o gatilho que coloca cada acesso de padrinhos na página Time do casamento.
 
 ## Segurança
 
