@@ -18,6 +18,7 @@ let fotosSalvas = [];   // [{ caminho, url }]
 let fotosNovas = [];    // [{ blob, url }] reduzidas aqui, ainda não enviadas
 let mudouArea = false;  // tem algo digitado/escolhido e não salvo?
 let mudouSite = false;
+let veioDoTime = false; // aberto pela aba Time do casamento? (ao fechar, volta pra lá)
 let acoes = {};         // { gerir, mostraCredenciais, recarrega } vindos do admin.js
 
 const botao = (texto, onClick) => el("button", { type: "button", className: "sec", textContent: texto, onclick: onClick });
@@ -97,9 +98,17 @@ function fecha() {
   casal = null;
   $("padConfig").hidden = true;
   $("padLista").hidden = false;
+  if (veioDoTime) mostraAba("time");
+  veioDoTime = false;
 }
 
-export async function abreConfigPadrinho(dados) {
+const mostraAba = (aba) => document.querySelector(`.abas [data-aba="${aba}"]`).click();
+
+export async function abreConfigPadrinho(dados, { peloTime = false } = {}) {
+  if (casal && (mudouArea || mudouSite) && !confirm(`Tem coisa de ${casal.nome} que ainda não foi salva. Abrir ${dados.nome} mesmo assim?`)) return;
+  if (peloTime) mostraAba("padrinhos");
+  veioDoTime = peloTime;
+  $("cfgVoltarTexto").textContent = peloTime ? "Voltar pro Time do casamento" : "Voltar pra lista";
   casal = dados;
   const { perfil, area, site } = dados;
   $("credenciais").hidden = true; // pode ser de outro casal
@@ -121,6 +130,10 @@ export async function abreConfigPadrinho(dados) {
   $("padConfig").hidden = false;
   $("cfgTitulo").focus({ preventScroll: true });
   window.scrollTo({ top: 0 });
+  if (peloTime) {
+    $("cfgPerfilSite").open = true;
+    $("cfgPerfilSite").scrollIntoView({ block: "start" });
+  }
 
   if (fotosSalvas.length) {
     const destas = fotosSalvas;
@@ -164,8 +177,14 @@ async function salvaArea(ev) {
     const tiradas = (alvo.area?.fotos ?? []).filter((c) => !area.fotos.includes(c));
     if (tiradas.length) await supabase.storage.from(BUCKET).remove(tiradas);
 
+    // Na página Time do casamento, o nome acompanha (se vocês não tiverem posto outro lá)
+    const nomeAntigo = alvo.nome;
     alvo.area = area;
     alvo.nome = area.nome || alvo.perfil.nome;
+    if (alvo.nome !== nomeAntigo) {
+      await supabase.from("padrinhos_site").update({ nome: alvo.nome }).eq("id", alvo.perfil.id).eq("nome", nomeAntigo);
+      if (casal === alvo && $("ppNome").value === nomeAntigo) $("ppNome").value = alvo.nome;
+    }
     fotosSalvas = fotos;
     fotosNovas = [];
     mudouArea = false;

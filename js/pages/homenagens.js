@@ -2,7 +2,7 @@ import { CONTENT } from "../../content.js";
 import { $, el, iniciaPagina, cabecalho, ordena, linkRede, urlRede } from "../site.js";
 import { supabase } from "../supabase.js";
 
-// Botõezinhos das redes sociais de uma pessoa (vale pro content.js e pro perfil dos padrinhos)
+// Botõezinhos das redes sociais de uma pessoa (só os padrinhos têm)
 function redesDe(p) {
   const links = [
     ["instagram", urlRede("instagram", p.instagram), "Instagram"],
@@ -23,39 +23,44 @@ function cartao(p) {
   );
 }
 
-// Perfis que os próprios padrinhos preencheram na área deles
-async function padrinhosDoBanco() {
-  if (!supabase) return [];
-  const { data, error } = await supabase
+const urlFoto = (bucket, caminho) => (caminho ? supabase.storage.from(bucket).getPublicUrl(caminho).data.publicUrl : "");
+
+// Pais e avós: cadastrados no painel, na ordem que os noivos escolheram
+async function familia() {
+  const { data } = await supabase
+    .from("time_casamento")
+    .select("grupo, nome, relacao, texto, foto")
+    .eq("visivel", true)
+    .order("ordem").order("created_at");
+  return (data ?? []).map((p) => ({ ...p, foto: urlFoto("site", p.foto) }));
+}
+
+// Padrinhos: todo acesso ativo tem uma linha em padrinhos_site (só o que é público)
+async function padrinhos() {
+  const { data } = await supabase
     .from("padrinhos_site")
     .select("nome, relacao, texto, foto, instagram, tiktok, facebook, outro_link")
     .eq("visivel", true)
     .eq("oculto_pelo_casal", false);
-  if (error || !data) return [];
-  return data.map((p) => ({
-    ...p,
-    foto: p.foto ? supabase.storage.from("padrinhos").getPublicUrl(p.foto).data.publicUrl : "",
-  }));
+  return ordena(data ?? [], (p) => p.nome).map((p) => ({ ...p, grupo: "padrinhos", foto: urlFoto("padrinhos", p.foto) }));
 }
 
 if (iniciaPagina("homenagens")) {
   const H = CONTENT.homenagens;
   cabecalho(H.titulo, H.intro);
-  const doBanco = await padrinhosDoBanco();
+  const pessoas = supabase ? (await Promise.all([familia(), padrinhos()])).flat() : [];
 
+  const grupos = H.grupos
+    .map((g) => ({ ...g, pessoas: pessoas.filter((p) => p.grupo === g.id) }))
+    .filter((g) => g.pessoas.length);
   $("grupos").replaceChildren(
-    ...H.grupos.map((g) => {
-      let pessoas = g.pessoas;
-      if (g.id === "padrinhos" && doBanco.length) {
-        // Os perfis do banco entram junto com quem já está preenchido no content.js
-        // (os exemplos com [COLCHETES] somem assim que o primeiro padrinho se cadastra)
-        pessoas = [...doBanco, ...g.pessoas.filter((p) => !String(p.nome).startsWith("["))];
-      }
-      return el("section", { id: g.id, className: "grupo" },
-        el("h2", { textContent: g.titulo }),
-        el("div", { className: "pessoas" }, ...ordena(pessoas, (p) => p.nome).map(cartao))
-      );
-    })
+    ...(grupos.length
+      ? grupos.map((g) =>
+          el("section", { id: g.id, className: "grupo" },
+            el("h2", { textContent: g.titulo }),
+            el("div", { className: "pessoas" }, ...g.pessoas.map(cartao))
+          ))
+      : [el("p", { className: "texto-centro", textContent: "Em breve, as pessoas do nosso time vão aparecer aqui." })])
   );
   // Se a pessoa chegou por um link com #padrinhos, rola até lá depois de desenhar
   if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();

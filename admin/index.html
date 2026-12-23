@@ -50,6 +50,7 @@
         <button data-aba="convidados" class="ativa">Convidados</button>
         <button data-aba="rsvp">Confirmados</button>
         <button data-aba="padrinhos">Padrinhos</button>
+        <button data-aba="time">Time do casamento</button>
         <button data-aba="presentes">Presentes</button>
         <button data-aba="galeria">Galeria</button>
         <button data-aba="sobre">Sobre o casal</button>
@@ -205,7 +206,7 @@
 
         <!-- Tela 2: configuração de um cadastro -->
         <div id="padConfig" class="pad-config" hidden>
-          <button type="button" id="cfgVoltar" class="sec"><span aria-hidden="true">←</span> Voltar pra lista</button>
+          <button type="button" id="cfgVoltar" class="sec"><span aria-hidden="true">←</span> <span id="cfgVoltarTexto">Voltar pra lista</span></button>
           <h3 id="cfgTitulo" tabindex="-1"></h3>
           <div id="cfgContato" class="linha-acoes"></div>
 
@@ -265,6 +266,37 @@
             <div id="cfgAcoes" class="linha-acoes"></div>
           </details>
         </div>
+      </section>
+
+      <!-- Time do casamento: pais, avós e padrinhos -->
+      <section id="aba-time" class="aba" hidden>
+        <h2>Time do casamento</h2>
+        <p class="dica">Aqui vocês montam a página <b>Time do casamento</b>, que todos os convidados veem. Pais e avós são cadastrados aqui. Os padrinhos vêm sozinhos dos acessos criados na aba Padrinhos.</p>
+        <form id="formTime" class="form">
+          <h3 id="timeFormTitulo"></h3>
+          <label class="campo-rotulo">Grupo
+            <select id="timeGrupo" required></select>
+          </label>
+          <div class="perfil-foto">
+            <img id="timeFotoPrevia" alt="" hidden>
+            <label class="perfil-foto__escolher">
+              <span id="timeFotoRotulo">Enviar foto do computador ou celular</span>
+              <input type="file" id="timeFoto" accept="image/*">
+            </label>
+            <button type="button" id="timeFotoRemover" class="sec" hidden>Remover foto</button>
+          </div>
+          <input id="timeNome" aria-label="Nome" placeholder="Nome" required maxlength="80" autocomplete="off">
+          <input id="timeRelacao" aria-label="Quem é" placeholder="Quem é (ex: Pai do noivo, Avó materna da noiva)" maxlength="80">
+          <textarea id="timeTexto" aria-label="Umas palavras" placeholder="Umas palavras sobre a pessoa (opcional)" rows="3" maxlength="600"></textarea>
+          <label class="check"><input type="checkbox" id="timeVisivel" checked> Mostrar no site</label>
+          <button type="submit" id="timeSalvar">Adicionar</button>
+          <button type="button" id="timeCancelar" class="sec" hidden>Cancelar edição</button>
+          <p id="timeMsg" role="alert"></p>
+        </form>
+        <div id="timeListas"></div>
+        <h3>Padrinhos e madrinhas</h3>
+        <p class="dica">Todo acesso ativo já entra na página com o nome. Em “Foto e texto” vocês escolhem a foto e o que os convidados vão ler. As fotos e textos da área privada deles não aparecem aqui nem no site.</p>
+        <ul id="timePadrinhos" class="lista"></ul>
       </section>
 
       <!-- Orientações para os padrinhos -->
