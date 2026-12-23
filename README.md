@@ -30,7 +30,8 @@ js/site.js          menu, rodapé e helpers compartilhados
 js/auth.js          login compartilhado (checa o papel: casal ou padrinho), troca de senha
 js/pages/*.js       lógica de cada página
 js/admin.js         lógica da área dos noivos
-js/padrinhos.js     lógica da área dos padrinhos
+js/padrinhos.js     lógica da área dos padrinhos (só leitura)
+js/config-padrinho-admin.js  painel: configuração de cada casal (fotos, texto, orientações, acesso)
 js/supabase.js      cliente Supabase
 js/qrcode-admin.js  aba "QR Code" do painel (cartão do convite + PNG/SVG pra gráfica)
 js/vendor/qrcode.mjs gerador de QR Code (qrcode-generator, licença MIT), sem depender de CDN
@@ -47,7 +48,7 @@ Cada pessoa que faz login tem um **papel** na tabela `perfis`:
 | Papel      | Entra em       | O que pode                                                                 |
 |------------|----------------|----------------------------------------------------------------------------|
 | `casal`    | `/admin/`      | Tudo: gerir padrinhos, orientações, presentes, RSVP, recados, achados      |
-| `padrinho` | `/padrinhos/`  | Ler as orientações publicadas, ver como ficou o próprio perfil no site (quem configura são os noivos) e trocar a própria senha |
+| `padrinho` | `/padrinhos/`  | Só ver: fotos, texto e orientações que os noivos colocaram pra eles, orientações gerais e como aparecem no site |
 
 - Quem tenta entrar na porta errada é barrado (e a sessão é encerrada).
 - No menu do site há "Acesso" > "Área dos padrinhos" / "Área dos noivos".
@@ -127,10 +128,11 @@ Se o aviso falhar, a confirmação do convidado é salva normalmente. Erros apar
 
 ## Fluxos
 
-- **Padrinhos**: painel > Padrinhos > preencher nome, e-mail e senha (ou "Gerar senha") > Criar acesso.
-  Aparece uma mensagem pronta com link, e-mail e senha: é só copiar e mandar pela pessoa.
-  Na lista dá pra **Desativar** (impede o acesso, reversível), **Nova senha** e **Excluir** (definitivo).
-- **Orientações para os padrinhos**: painel > Orientações > escrever (entra como rascunho) > Publicar.
+- **Padrinhos**: painel > Padrinhos > preencher nomes do casal, e-mail e senha (ou "Gerar senha") > Criar casal.
+  Aparece uma mensagem pronta com link, e-mail e senha: é só copiar e mandar (um acesso por casal).
+  Na lista, o botão **Configuração** abre tudo daquele casal: fotos, texto e orientações (privados, só eles veem),
+  o perfil da página Time do casamento (público) e o acesso (nova senha, desativar, excluir).
+- **Orientações para todos os padrinhos**: painel > Orientações > escrever (entra como rascunho) > Publicar.
   Só as publicadas aparecem na área dos padrinhos. A "Ordem" define a sequência (menor primeiro).
 - **Galeria de fotos**: painel > Galeria > escolher a seção > selecionar as fotos (várias de uma vez) > Enviar.
   O navegador reduz cada foto (1600 px + miniatura de 600 px) antes de subir pro Storage do Supabase
@@ -174,7 +176,8 @@ Esta versão adiciona as tabelas `avisos_emails` e `avisos_enviados` e os gatilh
 
 - A proteção real é a RLS do Supabase (`schema.sql`), não esconder as páginas `/admin/` e `/padrinhos/`.
 - Convidados só conseguem: enviar RSVP, enviar recado (pendente), ler o que foi publicado.
-- Padrinhos só leem as orientações publicadas e o próprio perfil; não leem RSVP, ideias nem nada dos noivos.
+- Cada casal de padrinhos só lê a própria área (tabela `padrinhos_area` e pasta própria no bucket privado `padrinhos-area`),
+  as orientações publicadas e o próprio perfil; não leem RSVP, ideias nem nada dos noivos.
 - Ninguém altera `perfis` pelo navegador: só o SQL Editor e a função `gerir-usuarios`, que confere no servidor
   se quem chama é do casal e só mexe em padrinhos (nunca nos noivos).
 - RSVP e recados: o banco só aceita acompanhantes como lista de nomes (até 10, até 100 letras cada), ignora a data

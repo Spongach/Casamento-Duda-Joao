@@ -53,27 +53,23 @@
     <main class="admin__corpo">
       <h2 id="saudacao"></h2>
 
+      <section id="recadoNoivos" class="recado-noivos" hidden>
+        <h3>Um recado dos noivos</h3>
+        <div id="recadoFotos" class="recado-noivos__fotos"></div>
+        <p id="recadoTexto" class="recado-noivos__texto"></p>
+      </section>
+
       <section>
-        <h3>Orientações dos noivos</h3>
+        <h3>Orientações sobre o casamento</h3>
         <p id="orientacoesStatus" class="dica"></p>
         <ul id="listaOrientacoes" class="orientacoes"></ul>
       </section>
 
       <section class="perfil-site">
-        <h3>Seu perfil no site</h3>
-        <p class="dica">É assim que você aparece pros convidados na página <a href="../homenagens.html#padrinhos" target="_blank" rel="noopener">Time do casamento</a>. Quem cuida do perfil são os noivos: se quiser mudar alguma coisa (foto, texto, redes), é só falar com eles.</p>
+        <h3>Vocês no site</h3>
+        <p class="dica">É assim que vocês aparecem pros convidados na página <a href="../homenagens.html#padrinhos" target="_blank" rel="noopener">Time do casamento</a>. Se quiserem mudar alguma coisa, é só falar com os noivos.</p>
         <div id="meuPerfil" class="meu-perfil"></div>
       </section>
-
-      <details class="conta">
-        <summary>Minha conta — trocar senha</summary>
-        <form id="formSenha" class="form">
-          <input type="password" id="senhaNova" placeholder="Nova senha (mín. 8 caracteres)" required minlength="8" maxlength="72" autocomplete="new-password">
-          <input type="password" id="senhaNova2" placeholder="Repita a nova senha" required minlength="8" maxlength="72" autocomplete="new-password">
-          <button type="submit">Trocar senha</button>
-          <p id="senhaMsg" role="alert"></p>
-        </form>
-      </details>
     </main>
   </div>
 

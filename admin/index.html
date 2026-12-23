@@ -152,60 +152,97 @@
       <!-- Padrinhos (gestão de acessos) -->
       <section id="aba-padrinhos" class="aba" hidden>
         <h2>Padrinhos e madrinhas</h2>
-        <p class="dica">Cada pessoa tem login próprio. Crie o acesso aqui e envie o link, o e-mail e a senha pra ela. Link da área: <b id="linkPadrinhos"></b></p>
-        <p class="dica">Depois de criar o acesso, o formulário do perfil abre aqui embaixo: coloquem a foto (do computador ou do celular), o nome, quem a pessoa é pra vocês, um recadinho e as redes sociais. É isso que aparece na página Time do casamento. Só vocês mexem no perfil: os padrinhos apenas veem como ficou. Pra mudar depois, cliquem em “Editar perfil” na lista.</p>
-        <form id="formPadrinho" class="form">
-          <input id="padNome" placeholder="Nome (ex: Carlos Silva)" required maxlength="80" autocomplete="off">
-          <input id="padEmail" type="email" placeholder="E-mail da pessoa" required autocomplete="off">
-          <div class="linha-campo">
-            <input id="padSenha" type="text" placeholder="Senha (mín. 8 caracteres)" required minlength="8" maxlength="72" autocomplete="off">
-            <button type="button" id="btnGerarSenha" class="sec">Gerar senha</button>
-          </div>
-          <button type="submit">Criar acesso</button>
-          <p id="padMsg" role="alert"></p>
-        </form>
         <div id="credenciais" class="credenciais" hidden>
-          <strong>Pronto! Envie estas informações pra pessoa:</strong>
+          <strong>Pronto! Envie estas informações pro casal:</strong>
           <pre id="credenciaisTexto"></pre>
           <button type="button" id="btnCopiar" class="sec">Copiar</button>
         </div>
-        <section id="perfilPadrinhoBox" class="perfil-site" hidden>
-          <h3 id="ppTitulo">Perfil no site</h3>
-          <form id="formPerfilPadrinho" class="form">
-            <div class="perfil-foto">
-              <img id="ppFotoPrevia" alt="" hidden>
-              <label class="perfil-foto__escolher">
-                <span id="ppFotoRotulo">Enviar foto do computador ou celular</span>
-                <input type="file" id="ppFoto" accept="image/*">
-              </label>
-              <button type="button" id="ppFotoRemover" class="sec" hidden>Remover foto</button>
-            </div>
-            <input id="ppNome" placeholder="Nome como vai aparecer no site" required maxlength="80">
-            <input id="ppRelacao" placeholder="Quem a pessoa é pra vocês (ex: Madrinha da noiva, amiga de infância)" maxlength="80">
-            <textarea id="ppTexto" placeholder="Um recadinho ou umas palavras sobre a pessoa (opcional)" rows="3" maxlength="600"></textarea>
-            <fieldset class="repetidor">
-              <legend>Redes sociais</legend>
-              <p class="dica dica--campo">Pode colar o link do perfil ou escrever só o @.</p>
-              <input id="ppInstagram" placeholder="Instagram (ex: @usuario)" maxlength="200" autocapitalize="off" autocomplete="off">
-              <input id="ppTiktok" placeholder="TikTok (ex: @usuario)" maxlength="200" autocapitalize="off" autocomplete="off">
-              <input id="ppFacebook" placeholder="Facebook (link ou nome de usuário)" maxlength="200" autocapitalize="off" autocomplete="off">
-              <input id="ppOutro" type="url" placeholder="Outro link (site, LinkedIn...), começando com https://" maxlength="300">
-            </fieldset>
-            <label class="check"><input type="checkbox" id="ppVisivel" checked> Mostrar este perfil no site</label>
-            <button type="submit" id="ppSalvar">Salvar perfil</button>
-            <button type="button" id="ppCancelar" class="sec">Fechar sem salvar</button>
-            <p id="ppMsg" role="alert"></p>
-          </form>
-        </section>
         <p id="padAviso" class="sucesso" role="status"></p>
-        <h3>Acessos criados</h3>
-        <ul id="listaPadrinhos" class="lista"></ul>
+
+        <!-- Tela 1: criar casal + lista -->
+        <div id="padLista">
+          <p class="dica">Criem um acesso pra cada casal de padrinhos e enviem o link, o e-mail e a senha. Depois, cliquem em “Configuração” pra colocar as fotos, o texto e as orientações que aparecem na área deles. Eles só veem, não mudam nada. Link da área: <b id="linkPadrinhos"></b></p>
+          <form id="formPadrinho" class="form">
+            <input id="padNome" placeholder="Nomes do casal (ex: Ana e Carlos)" required maxlength="80" autocomplete="off">
+            <input id="padEmail" type="email" placeholder="E-mail pra entrar (um por casal)" required autocomplete="off">
+            <div class="linha-campo">
+              <input id="padSenha" type="text" placeholder="Senha (mín. 8 caracteres)" required minlength="8" maxlength="72" autocomplete="off">
+              <button type="button" id="btnGerarSenha" class="sec">Gerar senha</button>
+            </div>
+            <button type="submit">Criar casal</button>
+            <p id="padMsg" role="alert"></p>
+          </form>
+          <h3>Casais de padrinhos</h3>
+          <ul id="listaPadrinhos" class="lista"></ul>
+        </div>
+
+        <!-- Tela 2: configuração de um casal -->
+        <div id="padConfig" class="pad-config" hidden>
+          <button type="button" id="cfgVoltar" class="sec"><span aria-hidden="true">←</span> Voltar pra lista</button>
+          <h3 id="cfgTitulo" tabindex="-1"></h3>
+
+          <form id="formAreaPadrinho" class="form">
+            <p class="dica">Isto aparece na área dos padrinhos, e só este casal vê.</p>
+            <label class="campo-rotulo" for="cfgNome">Nomes do casal</label>
+            <input id="cfgNome" required maxlength="80" autocomplete="off">
+            <fieldset class="repetidor">
+              <legend>Fotos</legend>
+              <p class="dica dica--campo">Até 10 fotos. Elas sobem quando vocês clicarem em Salvar.</p>
+              <ul id="cfgFotos" class="ori-fotos"></ul>
+              <label class="perfil-foto__escolher">
+                <span>Enviar fotos do computador ou celular</span>
+                <input type="file" id="cfgArquivos" accept="image/*" multiple>
+              </label>
+            </fieldset>
+            <label class="campo-rotulo" for="cfgMensagem">Texto pra eles</label>
+            <textarea id="cfgMensagem" placeholder="Algo bonito ou um agradecimento" rows="6" maxlength="3000"></textarea>
+            <label class="campo-rotulo" for="cfgOrientacoes">Orientações sobre o casamento</label>
+            <textarea id="cfgOrientacoes" placeholder="Horário de chegada, roupa, lugar na cerimônia..." rows="8" maxlength="5000"></textarea>
+            <p class="dica dica--campo">O que vale pra todos os padrinhos pode ser escrito uma vez só, na aba “Orientações”.</p>
+            <button type="submit" id="cfgSalvar">Salvar</button>
+            <p id="cfgMsg" role="alert"></p>
+          </form>
+
+          <details id="cfgPerfilSite" class="conta">
+            <summary>Página Time do casamento (os convidados veem)</summary>
+            <form id="formPerfilPadrinho" class="form">
+              <div class="perfil-foto">
+                <img id="ppFotoPrevia" alt="" hidden>
+                <label class="perfil-foto__escolher">
+                  <span id="ppFotoRotulo">Enviar foto do computador ou celular</span>
+                  <input type="file" id="ppFoto" accept="image/*">
+                </label>
+                <button type="button" id="ppFotoRemover" class="sec" hidden>Remover foto</button>
+              </div>
+              <input id="ppNome" placeholder="Nome como vai aparecer no site" required maxlength="80">
+              <input id="ppRelacao" placeholder="Quem eles são pra vocês (ex: Padrinhos da noiva, amigos de infância)" maxlength="80">
+              <textarea id="ppTexto" placeholder="Umas palavras sobre eles (opcional)" rows="3" maxlength="600"></textarea>
+              <fieldset class="repetidor">
+                <legend>Redes sociais</legend>
+                <p class="dica dica--campo">Pode colar o link do perfil ou escrever só o @.</p>
+                <input id="ppInstagram" placeholder="Instagram (ex: @usuario)" maxlength="200" autocapitalize="off" autocomplete="off">
+                <input id="ppTiktok" placeholder="TikTok (ex: @usuario)" maxlength="200" autocapitalize="off" autocomplete="off">
+                <input id="ppFacebook" placeholder="Facebook (link ou nome de usuário)" maxlength="200" autocapitalize="off" autocomplete="off">
+                <input id="ppOutro" type="url" placeholder="Outro link (site, LinkedIn...), começando com https://" maxlength="300">
+              </fieldset>
+              <label class="check"><input type="checkbox" id="ppVisivel" checked> Mostrar este perfil no site</label>
+              <button type="submit" id="ppSalvar">Salvar perfil do site</button>
+              <p id="ppMsg" role="alert"></p>
+            </form>
+          </details>
+
+          <details class="conta">
+            <summary>Acesso (e-mail, senha, excluir)</summary>
+            <p id="cfgAcesso" class="pad-config__acesso"></p>
+            <div id="cfgAcoes" class="linha-acoes"></div>
+          </details>
+        </div>
       </section>
 
       <!-- Orientações para os padrinhos -->
       <section id="aba-orientacoes" class="aba" hidden>
-        <h2>Orientações para os padrinhos</h2>
-        <p class="dica">Tudo entra como <b>rascunho</b>. Os padrinhos só veem depois de clicar em “Publicar”. Dá pra colocar fotos em cada orientação (só os padrinhos logados conseguem ver).</p>
+        <h2>Orientações para todos os padrinhos</h2>
+        <p class="dica">O que for só de um casal vai na aba Padrinhos, em “Configuração”. Aqui tudo entra como <b>rascunho</b>. Os padrinhos só veem depois de clicar em “Publicar”. Dá pra colocar fotos em cada orientação (só os padrinhos logados conseguem ver).</p>
         <form id="formOrientacao" class="form">
           <input id="oriTitulo" placeholder="Título (ex: Como se vestir no dia)" required maxlength="120">
           <textarea id="oriTexto" placeholder="Texto" rows="6" maxlength="5000"></textarea>

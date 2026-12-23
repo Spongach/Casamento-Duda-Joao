@@ -127,6 +127,25 @@ $$;
 drop trigger if exists protege_padrinhos_site on padrinhos_site;
 create trigger protege_padrinhos_site before update on padrinhos_site for each row execute function padrinhos_site_protege();
 
+-- ============ ÁREA DE CADA CASAL DE PADRINHOS (só o casal de noivos escreve) ============
+-- Uma linha por login de padrinhos. Diferente de padrinhos_site (que os convidados
+-- veem), isto é PRIVADO: só os noivos e o próprio casal de padrinhos conseguem ler.
+-- fotos: caminhos no bucket privado "padrinhos-area" (<id do login>/arquivo.jpg).
+create table if not exists padrinhos_area (
+  id uuid primary key references perfis(id) on delete cascade,
+  nome text check (nome is null or char_length(nome) between 1 and 80),
+  mensagem text check (mensagem is null or char_length(mensagem) <= 3000),
+  orientacoes text check (orientacoes is null or char_length(orientacoes) <= 5000),
+  fotos text[] not null default '{}' check (cardinality(fotos) <= 10)
+);
+alter table padrinhos_area enable row level security;
+drop policy if exists "noivos e o proprio casal veem a area" on padrinhos_area;
+create policy "noivos e o proprio casal veem a area" on padrinhos_area
+  for select using (is_admin() or (id = auth.uid() and papel_atual() = 'padrinho'));
+drop policy if exists "noivos gerenciam a area dos padrinhos" on padrinhos_area;
+create policy "noivos gerenciam a area dos padrinhos" on padrinhos_area
+  for all using (is_admin()) with check (is_admin());
+
 -- ============ IDEIAS (privado do casal) ============
 create table if not exists ideias (
   id uuid primary key default gen_random_uuid(),
@@ -499,6 +518,28 @@ create policy "casal envia fotos das orientacoes" on storage.objects
 drop policy if exists "casal apaga fotos das orientacoes" on storage.objects;
 create policy "casal apaga fotos das orientacoes" on storage.objects
   for delete to authenticated using (bucket_id = 'orientacoes' and public.is_admin());
+
+-- Bucket PRIVADO "padrinhos-area": fotos que os noivos mandam pra cada casal de padrinhos.
+-- Só os noivos enviam/apagam. Cada casal só vê as fotos da própria pasta.
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('padrinhos-area', 'padrinhos-area', false, 5242880, array['image/jpeg', 'image/webp', 'image/png'])
+on conflict (id) do update set
+  public = excluded.public,
+  file_size_limit = excluded.file_size_limit,
+  allowed_mime_types = excluded.allowed_mime_types;
+
+drop policy if exists "noivos e o proprio casal veem as fotos da area" on storage.objects;
+create policy "noivos e o proprio casal veem as fotos da area" on storage.objects
+  for select to authenticated using (
+    bucket_id = 'padrinhos-area'
+    and (public.is_admin() or (public.papel_atual() = 'padrinho' and split_part(name, '/', 1) = auth.uid()::text))
+  );
+drop policy if exists "noivos enviam fotos da area" on storage.objects;
+create policy "noivos enviam fotos da area" on storage.objects
+  for insert to authenticated with check (bucket_id = 'padrinhos-area' and public.is_admin());
+drop policy if exists "noivos apagam fotos da area" on storage.objects;
+create policy "noivos apagam fotos da area" on storage.objects
+  for delete to authenticated using (bucket_id = 'padrinhos-area' and public.is_admin());
 
 -- ============ SOBRE O CASAL (textos e fotos editáveis pelo painel) ============
 -- Uma linha por item: 'noivo' e 'noiva' (sobre cada um) e 'playlist' (link do Spotify).
