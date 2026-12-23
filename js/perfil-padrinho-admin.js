@@ -1,7 +1,7 @@
 // ---------- Perfil de cada padrinho no site (só os noivos configuram) ----------
 // Aparece na página "Time do casamento". Tabela padrinhos_site, foto no bucket
 // público "padrinhos" (padrinhos/<id do padrinho>/...), reduzida aqui no navegador.
-// Os padrinhos não editam nada: na área deles só veem como o perfil ficou.
+// Os padrinhos não editam nada. A foto daqui também aparece no topo da área deles.
 // O formulário fica dentro da configuração do casal (js/config-padrinho-admin.js).
 import { supabase } from "./supabase.js";
 import { $ } from "./site.js";
