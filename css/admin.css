@@ -60,7 +60,7 @@ button.ok { background: #4c7a4c; }
 .ori-fotos:empty { display: none; }
 .ori-fotos li { position: relative; }
 .ori-fotos img { width: 84px; height: 84px; object-fit: cover; border-radius: 6px; border: 1px solid var(--cor-borda); background: #f3e9d8; display: block; }
-.ori-fotos button { position: absolute; top: -6px; right: -6px; padding: 0 .4rem; line-height: 1.5; font-size: .8rem; border-radius: 999px; }
+.ori-fotos button.sec { background: #fff; position: absolute; top: -6px; right: -6px; padding: 0 .4rem; line-height: 1.5; font-size: .8rem; border-radius: 999px; }
 .ori-miniaturas { display: flex; flex-wrap: wrap; gap: .35rem; margin: .4rem 0; }
 .lista .ori-miniaturas img { width: 48px; height: 48px; border-radius: 4px; }
 details.conta { margin-top: 2.5rem; background: #fff; border-radius: var(--raio); padding: .9rem 1.1rem; box-shadow: var(--sombra); }
@@ -168,3 +168,38 @@ fieldset.repetidor .perfil-foto__escolher { justify-self: start; }
 .foto-url__previa { width: 84px; height: 84px; object-fit: cover; border-radius: var(--raio); border: 1px solid var(--cor-borda); background: #fff; }
 .foto-url__msg { flex-basis: 100%; }
 .foto-url__msg:empty { display: none; }
+
+/* Painel: configuração de um casal de padrinhos */
+.pad-config .campo-rotulo { margin-top: .4rem; }
+.pad-config h3:focus { outline: 0; }
+.pad-config details.conta { margin-top: 1.25rem; }
+.pad-config__acesso { margin: .9rem 0; overflow-wrap: anywhere; }
+
+/* Área dos padrinhos: fotos e texto que os noivos escreveram pro casal */
+.recado-noivos {
+  margin: 1.5rem 0 2.5rem;
+  text-align: center;
+  background: #efebe5 border-box;
+  border: clamp(30px, 8vw, 56px) solid transparent;
+  border-image: url("../assets/ornamentos/moldura-cartilha.webp") 150 / clamp(30px, 8vw, 56px) stretch;
+  box-shadow: 0 6px 20px rgba(40, 5, 12, .18);
+}
+.recado-noivos[hidden] { display: none; }
+.recado-noivos h3 { margin-top: 0; }
+.recado-noivos__fotos { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin: 1rem 0; }
+.recado-noivos__fotos:empty { display: none; }
+.recado-noivos__fotos a { flex: 0 1 220px; }
+.recado-noivos__fotos img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 4px; border: 1px solid var(--cor-borda); }
+/* Uma foto só: aparece inteira, sem cortar */
+.recado-noivos__fotos--uma a { flex-basis: 420px; }
+.recado-noivos__fotos--uma img { aspect-ratio: auto; max-height: 520px; object-fit: contain; }
+.recado-noivos__texto { white-space: pre-line; overflow-wrap: anywhere; max-width: 60ch; margin: 0 auto; }
+.recado-noivos__texto:empty { display: none; }
+
+/* Área dos padrinhos: localização e almoço (iguais pra todos) */
+.geral-padrinhos { margin-top: 2.5rem; }
+.geral-padrinhos__cartao { background: var(--cor-card); border: 1px solid var(--cor-borda); border-radius: var(--raio); padding: 1.1rem 1.25rem 1.4rem; box-shadow: var(--sombra); text-align: center; overflow-wrap: anywhere; }
+.geral-padrinhos__cartao img { display: block; width: 100%; max-height: 360px; object-fit: cover; border-radius: 4px; margin-bottom: 1rem; }
+.geral-padrinhos__cartao h4 { font-family: var(--fonte-menu); font-weight: 600; letter-spacing: .05em; color: var(--bordo); font-size: 1.15rem; margin-bottom: .3rem; }
+.geral-padrinhos__quando { color: var(--marsala); font-weight: 600; margin-bottom: .5rem; }
+.geral-padrinhos__texto { white-space: pre-line; max-width: 65ch; margin: 1.2rem auto 0; }

@@ -2,6 +2,7 @@
 // Aparece na página "Time do casamento". Tabela padrinhos_site, foto no bucket
 // público "padrinhos" (padrinhos/<id do padrinho>/...), reduzida aqui no navegador.
 // Os padrinhos não editam nada: na área deles só veem como o perfil ficou.
+// O formulário fica dentro da configuração do casal (js/config-padrinho-admin.js).
 import { supabase } from "./supabase.js";
 import { $ } from "./site.js";
 import { abreImagem, reduz } from "./reduz-foto.js";
@@ -9,7 +10,7 @@ import { limpaRede } from "./redes.js";
 
 const BUCKET = "padrinhos";
 const FOTO = { lado: 800, qualidade: 0.82 };
-export const urlFotoPadrinho = (caminho) => supabase.storage.from(BUCKET).getPublicUrl(caminho).data.publicUrl;
+const urlFotoPadrinho = (caminho) => supabase.storage.from(BUCKET).getPublicUrl(caminho).data.publicUrl;
 
 let atual = null;      // { id, nome } do padrinho em edição
 let fotoAtual = null;  // caminho da foto já salva
@@ -25,18 +26,10 @@ function mostraFoto(src) {
   $("ppFotoRemover").hidden = !src;
 }
 
-function fecha() {
-  atual = null;
-  $("perfilPadrinhoBox").hidden = true;
-  $("formPerfilPadrinho").reset();
-  $("ppMsg").textContent = "";
-}
-
 // perfil = linha de "perfis" (id, nome); site = linha de padrinhos_site (ou null)
-export function abrePerfilPadrinho(perfil, site, aviso = "") {
+export function preenchePerfilPadrinho(perfil, site) {
   atual = { id: perfil.id, nome: perfil.nome };
   const s = site ?? {};
-  $("ppTitulo").textContent = `Perfil de ${perfil.nome} no site`;
   $("ppNome").value = s.nome ?? perfil.nome;
   $("ppRelacao").value = s.relacao ?? "";
   $("ppTexto").value = s.texto ?? "";
@@ -49,10 +42,7 @@ export function abrePerfilPadrinho(perfil, site, aviso = "") {
   fotoNova = null;
   removerFoto = false;
   mostraFoto(fotoAtual ? urlFotoPadrinho(fotoAtual) : "");
-  $("ppMsg").className = "sucesso";
-  $("ppMsg").textContent = aviso;
-  $("perfilPadrinhoBox").hidden = false;
-  $("perfilPadrinhoBox").scrollIntoView({ behavior: "smooth", block: "start" });
+  $("ppMsg").textContent = "";
 }
 
 export function iniciaPerfilPadrinho(aoSalvar) {
@@ -70,7 +60,7 @@ export function iniciaPerfilPadrinho(aoSalvar) {
       removerFoto = false;
       mostraFoto(URL.createObjectURL(fotoNova));
       msg.className = "";
-      msg.textContent = "Foto escolhida. Clique em \"Salvar perfil\" pra ela ir pro site.";
+      msg.textContent = "Foto escolhida. Clique em \"Salvar perfil do site\" pra ela ir pro site.";
     } catch {
       msg.className = "erro";
       msg.textContent = "Não consegui abrir essa imagem. Tente uma foto JPG ou PNG.";
@@ -82,8 +72,6 @@ export function iniciaPerfilPadrinho(aoSalvar) {
     removerFoto = true;
     mostraFoto("");
   });
-
-  $("ppCancelar").addEventListener("click", fecha);
 
   $("formPerfilPadrinho").addEventListener("submit", async (ev) => {
     ev.preventDefault();
@@ -137,11 +125,14 @@ export function iniciaPerfilPadrinho(aoSalvar) {
 
       // foto antiga (trocada ou removida) não fica ocupando espaço
       if (antiga && antiga !== foto) await supabase.storage.from(BUCKET).remove([antiga]);
-      const nome = $("ppNome").value.trim();
-      fecha();
-      depoisDeSalvar(mostrar
-        ? `Perfil de ${nome} salvo! Já aparece na página Time do casamento.`
-        : `Perfil de ${nome} salvo, mas escondido do site.`);
+      fotoAtual = foto;
+      fotoNova = null;
+      removerFoto = false;
+      msg.className = "sucesso";
+      msg.textContent = mostrar
+        ? "Perfil salvo! Já aparece na página Time do casamento."
+        : "Perfil salvo, mas escondido do site.";
+      depoisDeSalvar();
     } catch (e) {
       if (enviada) await supabase.storage.from(BUCKET).remove([enviada]);
       msg.className = "erro";

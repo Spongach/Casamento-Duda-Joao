@@ -9,7 +9,8 @@ import { iniciaAcesso, iniciaTrocaSenha, geraSenha } from "./auth.js";
 import { iniciaQrCode } from "./qrcode-admin.js";
 import { iniciaSobre, carregaSobre } from "./sobre-admin.js";
 import { abreImagem, reduz } from "./reduz-foto.js";
-import { iniciaPerfilPadrinho, abrePerfilPadrinho, urlFotoPadrinho } from "./perfil-padrinho-admin.js";
+import { iniciaConfigPadrinho, abreConfigPadrinho } from "./config-padrinho-admin.js";
+import { iniciaGeralPadrinhos, carregaGeralPadrinhos } from "./geral-padrinhos-admin.js";
 import { ligaUploadFoto, atualizaPreviaFoto } from "./foto-url.js";
 
 const botao = (texto, onClick, classe = "") =>
@@ -26,7 +27,7 @@ iniciaAcesso({
     $("linkPadrinhos").textContent = new URL("../padrinhos/", location.href).href;
     await Promise.all([
       carregaPadrinhos(), carregaOrientacoes(), carregaIdeias(), carregaPresentes(),
-      carregaRsvp(), carregaRecados(), carregaAchados(), carregaFinanceiro(), carregaConvidados(), carregaGaleria(), carregaAvisos(), carregaSobre(),
+      carregaRsvp(), carregaRecados(), carregaAchados(), carregaFinanceiro(), carregaConvidados(), carregaGaleria(), carregaAvisos(), carregaSobre(), carregaGeralPadrinhos(),
     ]);
   },
 });
@@ -37,7 +38,8 @@ iniciaGaleria();
 iniciaQrCode();
 iniciaAvisos();
 iniciaSobre();
-iniciaPerfilPadrinho((aviso) => { $("padAviso").textContent = aviso; carregaPadrinhos(); });
+iniciaConfigPadrinho({ gerir, mostraCredenciais, recarrega: carregaPadrinhos });
+iniciaGeralPadrinhos();
 ligaUploadFoto($("presImagem"), "presentes");
 ligaUploadFoto($("achImagem"), "achados", { lado: 1000 });
 
@@ -64,7 +66,7 @@ async function gerir(acao, dados = {}) {
 function mostraCredenciais(nome, email, senha) {
   const link = new URL("../padrinhos/", location.href).href;
   $("credenciaisTexto").textContent =
-    `Olá, ${nome}! Este é o seu acesso à área dos padrinhos:\nLink: ${link}\nE-mail: ${email}\nSenha: ${senha}\n(Depois de entrar, você pode trocar a senha.)`;
+    `Olá, ${nome}! Este é o acesso de vocês à área dos padrinhos:\nLink: ${link}\nE-mail: ${email}\nSenha: ${senha}`;
   $("btnCopiar").textContent = "Copiar";
   $("credenciais").hidden = false;
   $("credenciais").scrollIntoView({ behavior: "smooth", block: "center" });
@@ -97,76 +99,50 @@ $("formPadrinho").addEventListener("submit", async (ev) => {
   if (!r.ok) { msg.textContent = r.erro; return; }
 
   ev.target.reset();
+  // Já abre a configuração do casal, com os dados de acesso no topo pra copiar
+  if (r.id) abreConfigPadrinho({ perfil: { id: r.id, nome, email, ativo: true }, area: null, site: null, nome });
   mostraCredenciais(nome, email, senha);
   carregaPadrinhos();
-  // Já abre o perfil pra configurar o que aparece no site
-  if (r.id) abrePerfilPadrinho({ id: r.id, nome }, null, "Acesso criado! Agora configurem o perfil que aparece no site:");
 });
 
 async function carregaPadrinhos() {
-  const [{ data, error }, { data: sites }] = await Promise.all([
+  const [{ data, error }, { data: sites }, { data: areas }] = await Promise.all([
     supabase.from("perfis").select("*").eq("papel", "padrinho").order("nome"),
     supabase.from("padrinhos_site").select("*"),
+    supabase.from("padrinhos_area").select("*"),
   ]);
   if (error) return;
   const siteDe = new Map((sites ?? []).map((s) => [s.id, s]));
-  const statusSite = (s) =>
-    !s ? "Perfil no site: ainda não configurado (clique em Editar perfil)"
-      : s.oculto_pelo_casal || !s.visivel ? "Perfil no site: escondido"
-      : `Perfil no site: aparece como "${s.nome}"${s.instagram ? ` (Instagram ${s.instagram})` : ""}`;
-  if (!data.length) {
-    $("listaPadrinhos").replaceChildren(el("li", {}, el("div", { textContent: "Nenhum acesso criado ainda." })));
+  const areaDe = new Map((areas ?? []).map((a) => [a.id, a]));
+  const casais = data.map((perfil) => {
+    const area = areaDe.get(perfil.id) ?? null;
+    return { perfil, area, site: siteDe.get(perfil.id) ?? null, nome: area?.nome || perfil.nome };
+  });
+  if (!casais.length) {
+    $("listaPadrinhos").replaceChildren(el("li", {}, el("div", { textContent: "Nenhum casal criado ainda." })));
     return;
   }
+  const falta = ({ area }) => [
+    !area?.fotos?.length && "fotos",
+    !area?.mensagem && "texto",
+    !area?.orientacoes && "orientações",
+  ].filter(Boolean);
   $("listaPadrinhos").replaceChildren(
-    ...ordena(data, (p) => p.nome).map((p) =>
-      el("li", {},
-        siteDe.get(p.id)?.foto ? el("img", { src: urlFotoPadrinho(siteDe.get(p.id).foto), alt: "" }) : null,
+    ...ordena(casais, (c) => c.nome).map((c) => {
+      const pendente = falta(c);
+      return el("li", {},
         el("div", {},
-          el("strong", { textContent: p.nome }),
+          el("strong", { textContent: c.nome }),
           " ",
-          el("span", { className: `badge ${p.ativo ? "ativo" : "inativo"}`, textContent: p.ativo ? "Ativo" : "Desativado" }),
-          el("p", { textContent: p.email }),
-          el("small", { textContent: `Criado em ${dataBR(p.created_at)}` }),
-          el("p", { className: "dica", textContent: statusSite(siteDe.get(p.id)) })
+          el("span", { className: `badge ${c.perfil.ativo ? "ativo" : "inativo"}`, textContent: c.perfil.ativo ? "Ativo" : "Desativado" }),
+          el("p", { textContent: c.perfil.email }),
+          el("small", { textContent: pendente.length ? `Falta colocar: ${pendente.join(", ")}` : "Área completa" })
         ),
-        el("div", { className: "acoes" },
-          botao("Editar perfil", () => abrePerfilPadrinho(p, siteDe.get(p.id))),
-          siteDe.has(p.id)
-            ? botao(estaNoSite(siteDe.get(p.id)) ? "Esconder do site" : "Mostrar no site", async () => {
-                const mostrar = !estaNoSite(siteDe.get(p.id));
-                const { error: e } = await supabase.from("padrinhos_site").update({ visivel: mostrar, oculto_pelo_casal: !mostrar }).eq("id", p.id);
-                if (e) return alert("Não foi possível alterar: " + e.message);
-                carregaPadrinhos();
-              }, "sec")
-            : null,
-          botao(p.ativo ? "Desativar" : "Reativar", async () => {
-            if (p.ativo && !confirm(`Desativar o acesso de ${p.nome}? A pessoa deixa de conseguir entrar (dá pra reativar depois).`)) return;
-            const r = await gerir("definir_ativo", { id: p.id, ativo: !p.ativo });
-            if (!r.ok) return alert(r.erro);
-            carregaPadrinhos();
-          }, "sec"),
-          botao("Nova senha", async () => {
-            const digitada = prompt(`Nova senha para ${p.nome} (mín. 8 caracteres).\nDeixe em branco para gerar uma automaticamente:`);
-            if (digitada === null) return;
-            const senha = digitada === "" ? geraSenha() : digitada;
-            const r = await gerir("redefinir_senha", { id: p.id, senha });
-            if (!r.ok) return alert(r.erro);
-            mostraCredenciais(p.nome, p.email, senha);
-          }, "sec"),
-          botao("Excluir", async () => {
-            if (!confirm(`Excluir o acesso de ${p.nome}? Isso não dá pra desfazer.`)) return;
-            const r = await gerir("excluir", { id: p.id });
-            if (!r.ok) return alert(r.erro);
-            carregaPadrinhos();
-          }, "sec")
-        )
-      )
-    )
+        el("div", { className: "acoes" }, botao("Configuração", () => abreConfigPadrinho(c)))
+      );
+    })
   );
 }
-
-const estaNoSite = (s) => s.visivel && !s.oculto_pelo_casal;
 
 // ---------- Orientações para os padrinhos ----------
 // Fotos ficam no bucket PRIVADO "orientacoes" (só casal e padrinhos logados veem, por link temporário).
