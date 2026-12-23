@@ -188,8 +188,7 @@ body.tema-bordo {
 
 /* Abaixo dos subtítulos das seções: ornamento verde com o monograma MJ */
 .tema-bordo .grupo > h2::after,
-.tema-bordo .local h2::after,
-.tema-bordo #traje h2::after {
+.tema-bordo .local h2::after {
   content: "";
   width: min(260px, 80%);
   max-width: none;
@@ -199,6 +198,9 @@ body.tema-bordo {
   margin: .6rem auto 0;
   background: url("../assets/ornamentos/mj-verde.webp") no-repeat center / contain;
 }
+
+/* Traje: título e tipo se leem juntos ("Traje Esporte Fino"), sem divisória no meio */
+.tema-bordo .grupo > h2.titulo-traje::after { content: none; }
 
 /* Caixinhas no estilo cartilha */
 .tema-bordo .secao:has(> .caixinhas) { max-width: 1060px; }
