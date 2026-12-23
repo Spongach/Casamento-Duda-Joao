@@ -12,7 +12,8 @@ const PORTA_ERRADA = {
 };
 
 // Espera no HTML: #telaLogin, #formLogin, #loginEmail, #loginSenha, #loginErro, #telaPainel, #btnSair
-export function iniciaAcesso({ papel, aoEntrar }) {
+// paraEmail: transforma o que foi digitado no login no e-mail do Supabase (padrinhos entram com usuário)
+export function iniciaAcesso({ papel, aoEntrar, paraEmail = (v) => v.trim(), erroLogin = "E-mail ou senha incorretos." }) {
   const erro = (msg) => { $("loginErro").textContent = msg; };
 
   if (!supabaseConfigurado) return erro("Preencha SUPABASE_URL e SUPABASE_ANON_KEY em config.js.");
@@ -51,11 +52,11 @@ export function iniciaAcesso({ papel, aoEntrar }) {
     const botao = ev.submitter ?? ev.target.querySelector("button[type=submit]");
     botao.disabled = true;
     const { error } = await supabase.auth.signInWithPassword({
-      email: $("loginEmail").value.trim(),
+      email: paraEmail($("loginEmail").value),
       password: $("loginSenha").value,
     });
     botao.disabled = false;
-    if (error) return erro("E-mail ou senha incorretos.");
+    if (error) return erro(erroLogin);
     await abre();
   });
 

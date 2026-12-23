@@ -146,6 +146,24 @@ drop policy if exists "noivos gerenciam a area dos padrinhos" on padrinhos_area;
 create policy "noivos gerenciam a area dos padrinhos" on padrinhos_area
   for all using (is_admin()) with check (is_admin());
 
+-- E-mail de contato que os padrinhos informam no primeiro acesso (obrigatório pra abrir a
+-- área). Não é o login: eles entram com usuário e senha. É a ÚNICA coisa que o padrinho
+-- grava, uma vez só. Se estiver errado, os noivos apagam no painel e a tela pede de novo.
+create table if not exists padrinhos_contato (
+  id uuid primary key references perfis(id) on delete cascade,
+  email text not null check (char_length(email) <= 254 and email ~ '^[^\s@]+@[^\s@]+\.[^\s@]+$')
+);
+alter table padrinhos_contato enable row level security;
+drop policy if exists "noivos e o proprio padrinho veem o contato" on padrinhos_contato;
+create policy "noivos e o proprio padrinho veem o contato" on padrinhos_contato
+  for select using (is_admin() or (id = auth.uid() and papel_atual() = 'padrinho'));
+drop policy if exists "padrinho informa o proprio contato" on padrinhos_contato;
+create policy "padrinho informa o proprio contato" on padrinhos_contato
+  for insert with check (id = auth.uid() and papel_atual() = 'padrinho');
+drop policy if exists "noivos apagam contatos" on padrinhos_contato;
+create policy "noivos apagam contatos" on padrinhos_contato
+  for delete using (is_admin());
+
 -- Igual pra TODOS os padrinhos: 'local' (localização do casamento) e 'almoco' (almoço do
 -- dia seguinte). Só padrinhos logados e os noivos leem; só os noivos escrevem.
 create table if not exists padrinhos_geral (
